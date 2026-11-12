@@ -2,6 +2,41 @@
 
 Una entrada por brief, la más reciente arriba: qué cambió, en qué archivos, qué se quitó y qué quedó pendiente.
 
+## Brief 02 · Movimiento, mascota y correcciones (12 nov 2026)
+
+**Qué cambió**
+- `styles.css`
+  - Parte A: barra con `--fondo` al 100 %; papeles de la portada en dos filas de dos por debajo de 768 (60 % del ancho, montados, 277 px de alto a 390); zona de cierre de 70 vh (mínimo 480 px) con el pie arriba a la izquierda.
+  - Parte B: capas de fondo y sombra de la barra (se funden con `opacity`), barra que se esconde, entrada de la silueta de la portada (animación CSS de 700 ms), papeles de la sección 3 (`.vuelo`) y fundido de los otros tres celulares en escritorio.
+  - Parte C: aparición de la línea de cierre y el botón de la sección 2; celular fijo de la sección 5 (`.visor`, solo ≥ 1024).
+  - Parte D: gestos de la mascota (`data-gesto`), su entrada en la hoja y la entrada de la silueta del cierre.
+  - Token nuevo `--dur-700` (solo la silueta).
+- `main.js`: un solo listener de scroll `passive` con `requestAnimationFrame`. Las medidas se leen al cargar y al cambiar de tamaño y se guardan; cada cuadro solo usa esos números. Bloques: barra, papeles de la sección 3, resaltador, celular fijo, mascota. Las pestañas de la sección 3 siguen igual.
+- `index.html`: las dos mascotas pasan de `<img>` a SVG en línea (la de la hoja en calma, la del cierre descansando). Nada más cambia en el HTML: los papeles de la sección 3 y el celular fijo los crea `main.js`.
+
+**Decisiones que no estaban en el brief ni en `CLAUDE.md`**
+- **Barra (acordado con Lida):** es transparente solo con la página arriba del todo y se vuelve sólida al bajar más de 8 px, no al salir de la portada. Si no, el título y los papeles se leían por debajo. Sigue sin esconderse mientras se ve la portada.
+- **Movimiento reducido (acordado con Lida):** la barra cambia de transparente a sólida sin fundido y nunca se esconde.
+- Con movimiento reducido la mascota no saluda al tocarla («nada se mueve»). Es una lectura estricta del criterio; se cambia quitando una condición en `main.js`.
+- La silueta de la portada entra con una animación CSS, sin JS, para que no parpadee al cargar. El estado final es el del Brief 01.
+- La línea «Todo eso cabe en una lista…» y el botón de la sección 2 aparecen una vez y se quedan (no se vuelven a ocultar al subir). También aparecen si reciben el foco del teclado antes.
+- Papeles de la sección 3: salen montados sobre el celular de Inicio (66 % de su ancho, con pocos píxeles por fuera), no a los lados, porque a 390 no hay sitio y a 320 desbordaban la pantalla.
+- Celular fijo: mide 390 de ancho y hasta 760 de alto (o el alto de la pantalla menos la barra y 16 px, arriba y abajo). Las capturas van con 16 px de relleno y 12 px entre ellas. El paso 6 muestra el mismo recorte de la mitad de arriba que en celular.
+- Valores fuera de la escala de espacios: relleno de 12 en los papeles de la portada en celular (era 16), y los 280 px de abajo del cierre en celular, que reservan el sitio de la silueta y la mascota (vienen del Brief 01).
+- Las «z» de la mascota van en (150, 48) y (174, 26) del viewBox; el brief solo da tamaños.
+- `.claude/launch.json` (servidor local para revisar) está excluido en `.git/info/exclude` y no entra al repositorio.
+
+**Revisión (una pasada por parte)**
+- Parte A, con medidas a 390 y 1280: portada de 924 px (1,09 veces una pantalla de 844), sin desborde horizontal, el pie no se cruza con la mascota.
+- Partes B a D, a 390 y 1280, sin errores en la consola. Se comprobó con un temporizador en lugar de `requestAnimationFrame`, porque el panel del navegador estaba oculto: la barra (sólida, se esconde, vuelve, no se esconde con el foco dentro ni sobre la portada), los papeles y el resaltador (avanzan y se deshacen al subir), el celular fijo (`sticky`, pasos de 70 vh, capturas escaladas en los pasos 5 y 7) y los gestos de la mascota.
+- **No se pudo comprobar** (dependen de `IntersectionObserver`, que no corre con el panel oculto): el cambio de captura del celular fijo al pasar de un paso a otro, el fundido de los otros tres celulares, la entrada de la mascota de la hoja y la de la silueta del cierre, y la regla de las dos mascotas.
+- No se vio ninguna parte en pantalla: las capturas del navegador no funcionaron. Falta la prueba de Lida en Chrome y en Safari de iPhone, y con movimiento reducido y con el JS desactivado.
+
+**Pendiente**
+- Sesión 3: envío de los comentarios, que la mascota celebre al responder, analítica de Vercel, vista previa de LinkedIn y publicación.
+- Entre 768 y 1023 los papeles de la portada siguen uno debajo del otro (el brief solo pide el cambio por debajo de 768).
+- La barra puede verse sólida un instante al cargar, antes de que corra `main.js`.
+
 ## Brief 01 · La página completa, sin movimiento (12 nov 2026)
 
 **Qué cambió**

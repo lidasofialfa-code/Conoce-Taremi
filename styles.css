@@ -74,6 +74,7 @@
   --dur-100: 100ms;
   --dur-200: 200ms;
   --dur-300: 300ms;
+  --dur-700: 700ms; /* solo la entrada de la silueta */
   --curva-normal: cubic-bezier(.2, 0, 0, 1);
   --curva-enfatica: cubic-bezier(.23, 1, .32, 1);
 
@@ -215,7 +216,38 @@ a { color: var(--teal); }
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 10;
-  background: rgba(250, 251, 252, .92);
+  background: var(--fondo); /* opaca: no deja leer lo que pasa por debajo */
+  transition: transform var(--dur-200) var(--curva-normal);
+}
+
+/* Con JS: transparente arriba del todo; al bajar, el fondo y la sombra entran con un fundido.
+   Van en dos capas para animar solo opacity. */
+.barra::before,
+.barra::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-200) var(--curva-normal);
+}
+
+.barra::before { background: var(--fondo); }
+.barra::after { box-shadow: var(--sombra-flota); }
+
+.barra-viva .barra { background: transparent; }
+
+.barra-viva .barra.es-solida::before,
+.barra-viva .barra.es-solida::after { opacity: 1; }
+
+.barra.es-oculta { transform: translateY(-100%); }
+.barra-viva .barra.es-oculta::after { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .barra,
+  .barra::before,
+  .barra::after { transition: none; }
 }
 
 .barra__fila {
@@ -248,6 +280,16 @@ a { color: var(--teal); }
   opacity: .7;
   transform: rotate(-18deg);
   pointer-events: none;
+}
+
+/* Entrada de la silueta: una vez, 700 ms (excepción con nombre propio) */
+@keyframes silueta-entra {
+  from { opacity: 0; transform: rotate(-24deg) scale(.92); }
+  to { opacity: .7; transform: rotate(-18deg) scale(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .silueta--portada { animation: silueta-entra var(--dur-700) var(--curva-enfatica) both; }
 }
 
 /* ---------- 1 · Portada ---------- */
@@ -337,6 +379,29 @@ a { color: var(--teal); }
     linear-gradient(var(--superficie-suave), var(--superficie-suave)) left bottom / 60% 6px no-repeat;
 }
 
+/* Celular: dos filas de dos, cada papel al 60 % del ancho y montados entre sí.
+   Los porcentajes de un elemento de la retícula se miden contra su columna (la mitad). */
+@media (max-width: 767.98px) {
+  .papeles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .papel {
+    width: 120%;
+    padding: var(--e-12);
+  }
+
+  .papel + .papel { margin-top: 0; }
+  .papel:nth-child(even) { margin-left: -20%; }
+  .papel:nth-child(n + 3) { margin-top: calc(-1 * var(--e-24)); }
+
+  .papel:nth-child(1) { transform: rotate(-5deg); }
+  .papel:nth-child(2) { transform: translateY(var(--e-12)) rotate(4deg); }
+  .papel:nth-child(3) { transform: translateX(var(--e-16)) rotate(-3deg); }
+  .papel:nth-child(4) { transform: translateX(calc(-1 * var(--e-8))) rotate(6deg); }
+}
+
 @media (min-width: 768px) {
   .portada__acciones {
     flex-direction: row;
@@ -412,6 +477,43 @@ a { color: var(--teal); }
   height: 96px;
 }
 
+/* Entra una vez, cuando la hoja llega a la pantalla */
+.hoja__mascota {
+  transition:
+    opacity var(--dur-300) var(--curva-enfatica),
+    transform var(--dur-300) var(--curva-enfatica);
+}
+
+.hoja-envoltura.en-espera .hoja__mascota {
+  opacity: 0;
+  transform: translateY(var(--e-24));
+}
+
+/* Nunca hay dos mascotas a la vista */
+.hoja__mascota.es-relevada { visibility: hidden; }
+
+/* ---------- Mascota: gestos ----------
+   main.js cambia el brazo y la boca (atributo d); aquí se muestran u ocultan las piezas. */
+.mascota {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.mascota__ojos-cerrados,
+.mascota__zetas { display: none; }
+
+.mascota[data-gesto="descansa"] .mascota__ojos-abiertos { display: none; }
+
+.mascota[data-gesto="descansa"] .mascota__ojos-cerrados,
+.mascota[data-gesto="descansa"] .mascota__zetas { display: inline; }
+
+.mascota__zetas {
+  fill: var(--teal);
+  font-family: var(--fuente-texto);
+  font-weight: 700;
+}
+
 .hoja {
   position: relative;
   padding-block: var(--e-16) var(--e-48);
@@ -461,6 +563,20 @@ a { color: var(--teal); }
 
 .problema__boton { margin-top: var(--e-16); }
 
+/* Aparecen cuando el resaltador termina (main.js quita «en-espera» una sola vez) */
+.problema__cierre,
+.problema__boton {
+  transition:
+    opacity var(--dur-300) var(--curva-normal),
+    transform var(--dur-300) var(--curva-normal);
+}
+
+.problema.en-espera .problema__cierre,
+.problema.en-espera .problema__boton {
+  opacity: 0;
+  transform: translateY(var(--e-12));
+}
+
 @media (min-width: 1024px) {
   .monologo { font-size: 28px; line-height: 42px; }
 }
@@ -472,7 +588,34 @@ a { color: var(--teal); }
   margin-top: var(--e-32);
 }
 
-.panel { text-align: center; }
+.panel {
+  position: relative;
+  text-align: center;
+}
+
+/* Los papeles que entran al celular de Inicio. Los crea main.js (copias de los de la portada),
+   son decorativos y main.js les mueve transform y opacity con el scroll. */
+.vuelo {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 1;
+  width: min(100%, 300px);
+  aspect-ratio: 780 / 1688;
+  margin-inline: auto;
+  pointer-events: none;
+}
+
+.vuelo .papel:nth-child(n) {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 66%;
+  margin: 0;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.3); /* estado final; main.js lo mueve desde el primer cuadro */
+  text-align: left;
+  will-change: transform, opacity;
+}
 
 .celular {
   width: min(100%, 300px);
@@ -568,6 +711,11 @@ a { color: var(--teal); }
   }
 
   .celular { width: 100%; }
+  .vuelo { width: 100%; }
+
+  /* Los otros tres celulares entran con un fundido al llegar a la sección */
+  .celulares .panel + .panel { transition: opacity var(--dur-300) var(--curva-normal); }
+  .celulares.en-espera .panel + .panel { opacity: 0; }
 
   .entradas {
     grid-template-columns: repeat(4, auto);
@@ -684,8 +832,82 @@ a { color: var(--teal); }
   color: var(--blanco);
 }
 
+/* El celular fijo: lo crea main.js y solo existe en escritorio */
+.visor { display: none; }
+
 @media (min-width: 1024px) {
   .franja { padding: var(--e-48); }
+
+  .con-visor .tramite__columna {
+    --alto-visor: min(760px, calc(100vh - 2 * (var(--alto-barra) + var(--e-16))));
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--e-24);
+    align-items: start;
+    max-width: none;
+  }
+
+  .con-visor .tramite__columna > .seccion__cabeza,
+  .con-visor .franja { grid-column: 1 / -1; }
+
+  .con-visor .visor {
+    position: sticky;
+    top: calc((100vh - var(--alto-visor)) / 2);
+    display: block;
+    grid-column: 1 / span 5;
+    width: 100%;
+    max-width: 390px;
+    height: var(--alto-visor);
+    margin-top: var(--e-48);
+    overflow: hidden;
+    border: var(--borde);
+    border-radius: var(--radio-celular);
+    background: var(--degradado-fondo);
+    box-shadow: var(--sombra-flota);
+  }
+
+  .visor__lamina {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--e-12);
+    padding: var(--e-16);
+    opacity: 0;
+    transition: opacity var(--dur-200) var(--curva-normal);
+  }
+
+  .visor__lamina.es-activa { opacity: 1; }
+
+  /* main.js les pone el ancho para que quepan juntas en el alto del marco */
+  .visor__captura {
+    flex: none;
+    max-width: none;
+    border: var(--borde);
+    border-radius: var(--radio-16);
+  }
+
+  .con-visor .pasos {
+    grid-column: 6 / span 7;
+    gap: 0;
+    margin-top: var(--e-48);
+  }
+
+  .con-visor .paso {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 70vh;
+    padding-block: var(--e-24);
+  }
+
+  .con-visor .paso > .captura { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visor__lamina { transition: none; }
 }
 
 /* ---------- 6 · Confianza ---------- */
@@ -843,7 +1065,9 @@ a { color: var(--teal); }
   position: relative;
   overflow: hidden;
   overflow: clip;
-  padding-block: var(--e-64) 280px;
+  min-height: 480px;
+  min-height: max(480px, 70vh);
+  padding-block: var(--e-32) 280px; /* abajo: el sitio de la silueta y la mascota */
   background:
     radial-gradient(90% 38% at 100% 100%, rgba(143, 200, 245, .32) 0%, rgba(143, 200, 245, 0) 70%),
     linear-gradient(0deg, #BAF1F6 0%, #D6F6F9 20%, #FAFBFC 46%);
@@ -854,6 +1078,15 @@ a { color: var(--teal); }
   bottom: -200px;
   width: 420px;
   height: 420px;
+  transition:
+    opacity var(--dur-700) var(--curva-enfatica),
+    transform var(--dur-700) var(--curva-enfatica);
+}
+
+/* Entra igual que la de la portada, una vez, cuando el cierre llega a la pantalla */
+.cierre.en-espera .silueta--cierre {
+  opacity: 0;
+  transform: rotate(-24deg) scale(.92);
 }
 
 .cierre__mascota {
@@ -873,10 +1106,7 @@ a { color: var(--teal); }
 }
 
 @media (min-width: 1024px) {
-  .cierre {
-    min-height: 480px;
-    padding-block: var(--e-128) var(--e-96);
-  }
+  .cierre { padding-block: var(--e-48) var(--e-96); }
 
   .silueta--cierre {
     right: -180px;

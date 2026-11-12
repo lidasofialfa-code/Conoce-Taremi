@@ -1,4 +1,4 @@
-Versión 2 · 12 nov 2026, 1:00 p. m.
+Versión 3 · 12 nov 2026, 1:25 p. m.
 
 # CLAUDE.md · Landing de Taremi
 
@@ -78,7 +78,7 @@ Los valores salen del Sistema de diseño de la fase 12 del prototipo. **No inven
 
 **Retícula:** se diseña primero a 390 px. Ancho máximo 1200, márgenes 16 en celular y 96 en escritorio. Cortes en 768 y 1024.
 
-**Movimiento:** 100 · 200 · 300 ms; curva normal `cubic-bezier(.2,0,0,1)` y enfática `cubic-bezier(.23,1,.32,1)`. Solo `opacity` y `transform`. Con `prefers-reduced-motion`, cada pieza en su estado final, sin animar.
+**Movimiento:** 100 · 200 · 300 ms; curva normal `cubic-bezier(.2,0,0,1)` y enfática `cubic-bezier(.23,1,.32,1)`. Solo `opacity` y `transform`. Dos excepciones con nombre propio: la entrada de la silueta dura 700 ms, y el resaltador del monólogo anima `background-size` (es texto que salta de línea: no se puede hacer con `transform`). Con `prefers-reduced-motion`, cada pieza en su estado final, sin animar.
 
 **Celulares:** las capturas van dentro de un marco simple (radio 40, borde 0,5, fondo blanco, sombra flotante), nunca dentro de un dibujo de un teléfono real.
 

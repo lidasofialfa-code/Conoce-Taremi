@@ -76,7 +76,37 @@
 
     <!-- La hoja: secciones 2 a 7 -->
     <div class="hoja-envoltura">
-      <img class="hoja__mascota" src="img/marca/taremi-mascota.svg" alt="" width="96" height="96">
+      <!-- Mascota en línea (contenido de img/marca/taremi-mascota.svg) para poder cambiarle el gesto -->
+      <svg class="mascota hoja__mascota" data-gesto="calma" viewBox="0 0 200 200" width="96" height="96" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="mascota-hoja" gradientUnits="userSpaceOnUse" cx="70" cy="55" r="150">
+            <stop offset="0" stop-color="#A6F0F6"/>
+            <stop offset=".55" stop-color="#53DBE8"/>
+            <stop offset="1" stop-color="#27B3C4"/>
+          </radialGradient>
+        </defs>
+        <path d="M34 118C18 126 14 142 24 150" fill="none" stroke="url(#mascota-hoja)" stroke-width="15" stroke-linecap="round"/>
+        <path class="mascota__brazo" d="M155 115.4C171 123.4 177 139.4 167 149.4" fill="none" stroke="url(#mascota-hoja)" stroke-width="15" stroke-linecap="round"/>
+        <path d="M100 26C130 24 166 48 170 86C174 130 148 172 104 178C60 184 26 154 20 110C15 64 52 30 100 26Z" fill="url(#mascota-hoja)"/>
+        <ellipse cx="68" cy="56" rx="22" ry="12" transform="rotate(-24 68 56)" fill="#FFFFFF" opacity=".42"/>
+        <ellipse cx="66" cy="114" rx="7.3" ry="4.7" fill="#F2B4C7" opacity=".8"/>
+        <ellipse cx="134" cy="114" rx="7.3" ry="4.7" fill="#F2B4C7" opacity=".8"/>
+        <g class="mascota__ojos-abiertos">
+          <circle cx="80" cy="97" r="9" fill="#02171C"/>
+          <circle cx="120" cy="97" r="9" fill="#02171C"/>
+          <circle cx="82.6" cy="94.4" r="3" fill="#FFFFFF"/>
+          <circle cx="122.6" cy="94.4" r="3" fill="#FFFFFF"/>
+        </g>
+        <g class="mascota__ojos-cerrados" fill="none" stroke="#02171C" stroke-width="4" stroke-linecap="round">
+          <path d="M72 98C77 104 85 104 90 98"/>
+          <path d="M110 98C115 104 123 104 128 98"/>
+        </g>
+        <path class="mascota__boca" d="M84 119C93 126 107 126 116 119" fill="none" stroke="#02171C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="mascota__zetas">
+          <text x="150" y="48" font-size="26">z</text>
+          <text x="174" y="26" font-size="18">z</text>
+        </g>
+      </svg>
 
       <div class="hoja">
 
@@ -348,7 +378,37 @@
       </defs>
       <path d="M100 26C130 24 166 48 170 86C174 130 148 172 104 178C60 184 26 154 20 110C15 64 52 30 100 26Z" fill="url(#silueta-cierre)"/>
     </svg>
-    <img class="cierre__mascota" src="img/marca/taremi-mascota.svg" alt="" width="120" height="120" loading="lazy">
+    <!-- La misma mascota, descansando: ojos cerrados, boca pequeña y dos «z» -->
+    <svg class="mascota cierre__mascota" data-gesto="descansa" viewBox="0 0 200 200" width="120" height="120" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="mascota-cierre" gradientUnits="userSpaceOnUse" cx="70" cy="55" r="150">
+          <stop offset="0" stop-color="#A6F0F6"/>
+          <stop offset=".55" stop-color="#53DBE8"/>
+          <stop offset="1" stop-color="#27B3C4"/>
+        </radialGradient>
+      </defs>
+      <path d="M34 118C18 126 14 142 24 150" fill="none" stroke="url(#mascota-cierre)" stroke-width="15" stroke-linecap="round"/>
+      <path class="mascota__brazo" d="M155 115.4C171 123.4 177 139.4 167 149.4" fill="none" stroke="url(#mascota-cierre)" stroke-width="15" stroke-linecap="round"/>
+      <path d="M100 26C130 24 166 48 170 86C174 130 148 172 104 178C60 184 26 154 20 110C15 64 52 30 100 26Z" fill="url(#mascota-cierre)"/>
+      <ellipse cx="68" cy="56" rx="22" ry="12" transform="rotate(-24 68 56)" fill="#FFFFFF" opacity=".42"/>
+      <ellipse cx="66" cy="114" rx="7.3" ry="4.7" fill="#F2B4C7" opacity=".8"/>
+      <ellipse cx="134" cy="114" rx="7.3" ry="4.7" fill="#F2B4C7" opacity=".8"/>
+      <g class="mascota__ojos-abiertos">
+        <circle cx="80" cy="97" r="9" fill="#02171C"/>
+        <circle cx="120" cy="97" r="9" fill="#02171C"/>
+        <circle cx="82.6" cy="94.4" r="3" fill="#FFFFFF"/>
+        <circle cx="122.6" cy="94.4" r="3" fill="#FFFFFF"/>
+      </g>
+      <g class="mascota__ojos-cerrados" fill="none" stroke="#02171C" stroke-width="4" stroke-linecap="round">
+        <path d="M72 98C77 104 85 104 90 98"/>
+        <path d="M110 98C115 104 123 104 128 98"/>
+      </g>
+      <path class="mascota__boca" d="M92 121C97 124 103 124 108 121" fill="none" stroke="#02171C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="mascota__zetas">
+        <text x="150" y="48" font-size="26">z</text>
+        <text x="174" y="26" font-size="18">z</text>
+      </g>
+    </svg>
 
     <div class="contenedor">
       <div class="cierre__texto secundario">
