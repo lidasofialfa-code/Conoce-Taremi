@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taremi · Te ayudo con los trámites de salud de tu familia</title>
+  <meta name="description" content="Prototipo de diseño UX/UI: un asistente que reúne las órdenes, citas y autorizaciones de tu familia y hace el trámite contigo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&family=Outfit:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+
+  <header class="barra">
+    <div class="contenedor barra__fila">
+      <a class="barra__logo" href="#portada">
+        <img src="img/marca/taremi-logo.svg" alt="Taremi" width="228" height="51">
+      </a>
+      <a class="boton boton--compacto" href="https://taremi.vercel.app" target="_blank" rel="noopener">Probar el prototipo</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 1 · Portada -->
+    <section id="portada" class="portada">
+      <svg class="silueta silueta--portada" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="silueta-portada" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#53DBE8"/>
+            <stop offset=".6" stop-color="#8FC8F5"/>
+            <stop offset="1" stop-color="#0B5C64"/>
+          </linearGradient>
+        </defs>
+        <path d="M100 26C130 24 166 48 170 86C174 130 148 172 104 178C60 184 26 154 20 110C15 64 52 30 100 26Z" fill="url(#silueta-portada)"/>
+      </svg>
+
+      <div class="contenedor portada__reticula">
+        <div class="portada__texto">
+          <p class="etiqueta">Prototipo · proyecto de diseño UX/UI</p>
+          <h1 class="display">Te ayudo con los trámites de salud de tu familia.</h1>
+          <p class="cuerpo">Órdenes, citas, autorizaciones y medicamentos. Los reúno, te aviso qué toca primero y hago el trámite contigo.</p>
+          <div class="portada__acciones">
+            <a class="boton" href="https://taremi.vercel.app" target="_blank" rel="noopener">Probar el prototipo</a>
+            <a class="boton boton--secundario" href="#todo-en-un-lugar">Ver cómo funciona</a>
+          </div>
+          <p class="secundario portada__nota">Prototipo para probar en el navegador. No se descarga.</p>
+        </div>
+
+        <ul class="papeles">
+          <li class="papel">
+            <span class="papel__origen">Correo de la EPS</span>
+            <p class="papel__contenido">Autorización de servicios · Cirugía</p>
+            <span class="papel__renglones" aria-hidden="true"></span>
+          </li>
+          <li class="papel">
+            <span class="papel__origen">Orden en papel</span>
+            <p class="papel__contenido">Orden de terapia de lenguaje</p>
+            <span class="papel__renglones" aria-hidden="true"></span>
+          </li>
+          <li class="papel">
+            <span class="papel__origen">PDF por WhatsApp</span>
+            <p class="papel__contenido">Resultado · Perfil lipídico</p>
+            <span class="papel__renglones" aria-hidden="true"></span>
+          </li>
+          <li class="papel">
+            <span class="papel__origen">Mensaje de texto</span>
+            <p class="papel__contenido">Recordatorio · Control pediátrico</p>
+            <span class="papel__renglones" aria-hidden="true"></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- La hoja: secciones 2 a 7 -->
+    <div class="hoja-envoltura">
+      <img class="hoja__mascota" src="img/marca/taremi-mascota.svg" alt="" width="96" height="96">
+
+      <div class="hoja">
+
+        <!-- 2 · El problema -->
+        <section id="el-problema" class="seccion problema">
+          <div class="contenedor">
+            <div class="seccion__cabeza">
+              <p class="etiqueta">El problema</p>
+              <h2 class="titulo-1">Hoy cada cosa está en un sitio distinto.</h2>
+              <p class="cuerpo">La orden en papel, la autorización en el correo, la cita en un mensaje y la fecha en que vence, en tu memoria. Nadie te lo entrega junto: te toca armarlo a ti.</p>
+              <p class="secundario texto-2">Sonia tiene 36 años. Lleva los trámites de sus dos hijos y de su mamá.</p>
+            </div>
+
+            <blockquote class="monologo">
+              <p>¿Ya radicaron la autorización de <span class="resalta resalta--marta">la cirugía de mi mamá</span>? ¿Y <span class="resalta resalta--marta">el resultado del perfil lipídico</span>, dónde quedó? Tengo que reclamar <span class="resalta resalta--marta">el Losartán</span>… ¿esta semana o la otra? ¿Cuántas <span class="resalta resalta--mateo">terapias le quedan a Mateo</span>? Y <span class="resalta resalta--sofia">la vacuna de los 12 meses de Sofía</span>, ¿desde cuándo era?</p>
+            </blockquote>
+
+            <p class="cuerpo problema__cierre">Todo eso cabe en una lista. La armo yo.</p>
+            <a class="boton boton--secundario problema__boton" href="#todo-en-un-lugar">Ver dónde queda</a>
+          </div>
+        </section>
+
+        <!-- 3 · Todo en un lugar -->
+        <section id="todo-en-un-lugar" class="seccion lugar">
+          <div class="contenedor">
+            <div class="seccion__cabeza">
+              <p class="etiqueta">Todo en un lugar</p>
+              <h2 class="titulo-1">Aquí queda todo junto.</h2>
+              <p class="cuerpo">Una sola cuenta para toda la familia. Cada persona tiene su color, y puedes ver a todos o a uno solo.</p>
+            </div>
+
+            <div class="celulares">
+              <div class="panel es-activo" id="panel-inicio" role="tabpanel" aria-labelledby="pestana-inicio">
+                <div class="celular">
+                  <img src="img/capturas/s3_inicio.png" alt="Inicio de Taremi con tres pendientes; arriba, la cirugía de Marta marcada como urgente." width="780" height="1688" loading="lazy" decoding="async">
+                </div>
+                <h3 class="titulo-3 panel__frase">Lo que toca primero.</h3>
+              </div>
+              <div class="panel" id="panel-calendario" role="tabpanel" aria-labelledby="pestana-calendario">
+                <div class="celular">
+                  <img src="img/capturas/s3_calendario.png" alt="Calendario de noviembre con la próxima cita y dos trámites sin agendar." width="780" height="1688" loading="lazy" decoding="async">
+                </div>
+                <h3 class="titulo-3 panel__frase">Tus citas y lo que falta agendar.</h3>
+              </div>
+              <div class="panel" id="panel-boveda" role="tabpanel" aria-labelledby="pestana-boveda">
+                <div class="celular">
+                  <img src="img/capturas/s3_boveda.png" alt="Bóveda con carpetas de órdenes, resultados, medicamentos y todos los documentos." width="780" height="1688" loading="lazy" decoding="async">
+                </div>
+                <h3 class="titulo-3 panel__frase">Todos los documentos, por persona y por consulta.</h3>
+              </div>
+              <div class="panel" id="panel-cuenta" role="tabpanel" aria-labelledby="pestana-cuenta">
+                <div class="celular">
+                  <img src="img/capturas/s3_familia.png" alt="La familia de Sonia: ella, Sofía, Mateo y Marta." width="780" height="1688" loading="lazy" decoding="async">
+                </div>
+                <h3 class="titulo-3 panel__frase">Tu familia, tus notificaciones y tus datos.</h3>
+              </div>
+            </div>
+
+            <div class="pestanas" role="tablist" aria-label="Todo en un lugar">
+              <button class="pestana" type="button" role="tab" id="pestana-inicio" aria-controls="panel-inicio" aria-selected="true">Inicio</button>
+              <button class="pestana" type="button" role="tab" id="pestana-calendario" aria-controls="panel-calendario" aria-selected="false" tabindex="-1">Calendario</button>
+              <button class="pestana" type="button" role="tab" id="pestana-boveda" aria-controls="panel-boveda" aria-selected="false" tabindex="-1">Bóveda</button>
+              <button class="pestana" type="button" role="tab" id="pestana-cuenta" aria-controls="panel-cuenta" aria-selected="false" tabindex="-1">Tu cuenta</button>
+            </div>
+
+            <ul class="entradas secundario" role="list">
+              <li>
+                <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7.5 12 13l8.5-5.5"/></svg>
+                Busco en tu correo
+              </li>
+              <li>
+                <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>
+                Le tomas una foto al papel
+              </li>
+              <li>
+                <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+                Subes un PDF
+              </li>
+              <li>
+                <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.8A8 8 0 1 1 21 12z"/></svg>
+                Pegas el mensaje de WhatsApp
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 4 · Qué puedes resolver -->
+        <section id="que-puedes-resolver" class="seccion resolver">
+          <div class="contenedor">
+            <div class="seccion__cabeza">
+              <p class="etiqueta">Qué puedes resolver</p>
+              <h2 class="titulo-1">Esto es lo que hago contigo.</h2>
+            </div>
+
+            <ul class="tarjetas" role="list">
+              <li class="tarjeta tarjeta--sofia">
+                <h3 class="titulo-3">Citas</h3>
+                <p class="cuerpo">Busco horarios en tu EPS, agendo y te digo qué llevar.</p>
+                <p class="secundario texto-2">En el prototipo: El control pediátrico de Sofía: la orden vence en 4 días.</p>
+              </li>
+              <li class="tarjeta tarjeta--marta">
+                <h3 class="titulo-3">Autorizaciones</h3>
+                <p class="cuerpo">Preparo la solicitud, la revisas, la radico y le sigo el rastro.</p>
+                <p class="secundario texto-2">En el prototipo: La cirugía de cataratas de Marta.</p>
+                <a class="enlace" href="#un-tramite">Ver el paso a paso</a>
+              </li>
+              <li class="tarjeta tarjeta--marta">
+                <h3 class="titulo-3">Medicamentos</h3>
+                <p class="cuerpo">Llevo la cuenta de las entregas y te aviso cuándo reclamar y cuándo renovar la fórmula.</p>
+                <p class="secundario texto-2">En el prototipo: El Losartán de Marta: entrega 2 de 3.</p>
+              </li>
+              <li class="tarjeta tarjeta--marta">
+                <h3 class="titulo-3">Exámenes</h3>
+                <p class="cuerpo">Agendo la toma, te recuerdo cómo prepararte y guardo el resultado.</p>
+                <p class="secundario texto-2">En el prototipo: El perfil lipídico de Marta: 12 horas de ayuno.</p>
+              </li>
+              <li class="tarjeta tarjeta--mateo">
+                <h3 class="titulo-3">Terapias y vacunas</h3>
+                <p class="cuerpo">Vigilo hasta cuándo vale la orden y desde cuándo se puede agendar.</p>
+                <p class="secundario texto-2">En el prototipo: Las terapias de lenguaje de Mateo: la orden vale seis semanas más.</p>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 5 · Un trámite de principio a fin -->
+        <section id="un-tramite" class="seccion tramite">
+          <div class="contenedor">
+            <div class="tramite__columna">
+              <div class="seccion__cabeza">
+                <p class="etiqueta">Un trámite completo</p>
+                <h2 class="titulo-1">Así autorizamos la cirugía de cataratas de Marta.</h2>
+                <p class="cuerpo">Es el trámite más difícil de la historia: tiene plazo, pide documentos y depende de la respuesta de la EPS.</p>
+              </div>
+
+              <ol class="pasos" role="list">
+                <li class="paso">
+                  <h3 class="titulo-3 paso__titulo">Leo la orden.</h3>
+                  <p class="cuerpo">Antes de agendar, la EPS tiene que autorizarla.</p>
+                </li>
+                <li class="paso">
+                  <h3 class="titulo-3 paso__titulo">Te digo el plazo.</h3>
+                  <p class="cuerpo">La EPS solo recibe órdenes de menos de un mes: hay que radicar a más tardar mañana.</p>
+                  <img class="captura" src="img/capturas/p1-2_orden_y_plazo_recorte.png" alt="Taremi dice que leyó la orden de cirugía de Marta, que la EPS tiene que autorizarla y que solo recibe órdenes de menos de un mes." width="780" height="920" loading="lazy" decoding="async">
+                </li>
+                <li class="paso">
+                  <h3 class="titulo-3 paso__titulo">Reúno los documentos.</h3>
+                  <p class="cuerpo">La orden de cirugía, la historia clínica de oftalmología y los exámenes previos. Ya estaban en la Bóveda.</p>
+                  <img class="captura" src="img/capturas/p3_documentos.png" alt="Taremi muestra los tres documentos que va a enviar a la EPS, cada uno con su chulo." width="780" height="952" loading="lazy" decoding="async">
+                </li>
+                <li class="paso">
+                  <h3 class="titulo-3 paso__titulo">Revisas y confirmas.</h3>
+                  <p class="cuerpo">Te muestro qué voy a enviar. Nunca envío nada sin que lo revises.</p>
+                  <img class="captura" src="img/capturas/p4_revisas_y_confirmas.png" alt="Taremi muestra el resumen de la solicitud, con paciente, servicio y adjuntos, y el botón para confirmar y enviar." width="780" height="908" loading="lazy" decoding="async">
+                </li>
+                <li class="paso">
+                  <h3 class="titulo-3 paso__titulo">Le sigo el rastro.</h3>
+                  <p class="cuerpo">Radicada, en revisión, aprobada. No tienes que entrar a buscar.</p>
+                  <img class="captura" src="img/capturas/p5_radicada.png" alt="Taremi avisa que radicó la autorización; el rastro va en Radicada y sigue En revisión." width="780" height="712" loading="lazy" decoding="async">
+                  <img class="captura" src="img/capturas/p5_aprobada.png" alt="Taremi avisa que la EPS aprobó la autorización y que quedó guardada en la Bóveda de Marta." width="780" height="616" loading="lazy" decoding="async">
+                </li>
+                <li class="paso">
+                  <h3 class="titulo-3 paso__titulo">Te aviso.</h3>
+                  <p class="cuerpo">Cuando la EPS responde, te llega una notificación con el siguiente paso.</p>
+                  <img class="captura captura--mitad" src="img/capturas/p6_notificaciones.png" alt="Notificaciones de Taremi; la primera dice que la EPS aprobó la autorización y que ya se puede agendar." width="780" height="1688" loading="lazy" decoding="async">
+
+                  <div class="negada">
+                    <h3 class="titulo-3">¿Y si la EPS dice que no?</h3>
+                    <p class="cuerpo">Te digo por qué la negó y que no fue tu culpa. Te ayudo a pedir que la reconsideren.</p>
+                    <img class="captura" src="img/capturas/neg_negada_recorte.png" alt="Taremi avisa que la EPS negó la autorización, que no fue culpa tuya, y ofrece pedir que la reconsideren." width="780" height="460" loading="lazy" decoding="async">
+                  </div>
+                </li>
+                <li class="paso">
+                  <h3 class="titulo-3 paso__titulo">Agendamos.</h3>
+                  <p class="cuerpo">Eliges la fecha de la cirugía y te digo qué llevar: la autorización, la cédula de Marta, ir en ayunas y con acompañante.</p>
+                  <img class="captura" src="img/capturas/p7_fechas.png" alt="Taremi ofrece dos fechas para la cirugía con el mismo médico y un botón para confirmar la fecha." width="780" height="712" loading="lazy" decoding="async">
+                  <img class="captura" src="img/capturas/p7_que_llevar.png" alt="Lista de qué llevar a la cirugía: la autorización, la cédula de Marta, ir en ayunas y con acompañante." width="780" height="1114" loading="lazy" decoding="async">
+                </li>
+              </ol>
+
+              <div class="franja">
+                <p class="titulo-2">La EPS sigue siendo compleja. Ahora esa complejidad la cargo yo.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6 · Confianza -->
+        <section id="confianza" class="seccion">
+          <div class="contenedor">
+            <div class="confianza">
+              <h2 class="titulo-2">Te muestro lo que entendí antes de hacer nada.</h2>
+              <ul class="confianza__frases cuerpo" role="list">
+                <li>Te pido permiso antes de leer tu correo. Solo busco lo que es de salud.</li>
+                <li>Nunca envío nada sin que confirmes. Cada comprobante dice qué se envió y por dónde.</li>
+                <li>Soy una IA. No reemplazo a tu médico.</li>
+              </ul>
+              <p class="secundario texto-2">Esto es un prototipo con datos de ejemplo.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7 · Pruébalo y comentarios -->
+        <section id="pruebalo" class="seccion probar">
+          <div class="contenedor">
+            <div class="seccion__cabeza">
+              <h2 class="titulo-1">Pruébalo con la historia de Sonia.</h2>
+              <p class="cuerpo">Entras con «Iniciar sesión» y ya tienes su familia cargada. Está hecho para celular: ábrelo desde el tuyo.</p>
+            </div>
+
+            <div class="probar__acciones">
+              <a class="boton" href="https://taremi.vercel.app" target="_blank" rel="noopener">Probar el prototipo</a>
+              <figure class="qr">
+                <img src="img/marca/qr-prototipo.svg" alt="Código QR que abre el prototipo de Taremi" width="140" height="140" loading="lazy">
+                <figcaption class="secundario texto-2">Escanéalo para abrirlo en tu celular</figcaption>
+              </figure>
+            </div>
+
+            <div class="comentarios">
+              <div class="comentario">
+                <p class="etiqueta">Una pregunta, un toque</p>
+                <fieldset class="opciones">
+                  <legend><h3 class="titulo-3">¿Qué te preocupa cuando piensas en los trámites de tu familia?</h3></legend>
+                  <div class="opciones__lista">
+                    <label class="pildora"><input type="radio" name="preocupacion" value="orden"><span>Que se venza una orden</span></label>
+                    <label class="pildora"><input type="radio" name="preocupacion" value="llevar"><span>Olvidar qué llevar</span></label>
+                    <label class="pildora"><input type="radio" name="preocupacion" value="eps"><span>Que la EPS no responda</span></label>
+                    <label class="pildora"><input type="radio" name="preocupacion" value="cabeza"><span>Tener todo en la cabeza</span></label>
+                    <label class="pildora"><input type="radio" name="preocupacion" value="otra"><span>Otra cosa</span></label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="comentario">
+                <p class="etiqueta">Antes de irte</p>
+                <h3 class="titulo-3">¿Qué le falta a Taremi?</h3>
+                <div class="campo">
+                  <label for="comentario">Tu comentario</label>
+                  <textarea id="comentario" name="comentario" rows="3" placeholder="Lo que cambiarías, lo que te sirvió, lo que no entendiste"></textarea>
+                </div>
+                <div class="campo">
+                  <label for="correo">Tu correo (opcional, solo si quieres respuesta)</label>
+                  <input id="correo" name="correo" type="email" autocomplete="email">
+                </div>
+                <p class="secundario texto-2">Lo que escribas solo lo lee Lida para mejorar el proyecto. No escribas datos de salud.</p>
+                <!-- Sesión 3: envío -->
+                <button class="boton" type="button">Enviar</button>
+              </div>
+            </div>
+
+            <p class="secundario texto-2 probar__sigue">Lo siguiente: un grupo familiar para repartir los trámites entre quienes cuidan.</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Cierre y pie -->
+  <footer class="cierre">
+    <svg class="silueta silueta--cierre" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="silueta-cierre" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#53DBE8"/>
+          <stop offset=".6" stop-color="#8FC8F5"/>
+          <stop offset="1" stop-color="#0B5C64"/>
+        </linearGradient>
+      </defs>
+      <path d="M100 26C130 24 166 48 170 86C174 130 148 172 104 178C60 184 26 154 20 110C15 64 52 30 100 26Z" fill="url(#silueta-cierre)"/>
+    </svg>
+    <img class="cierre__mascota" src="img/marca/taremi-mascota.svg" alt="" width="120" height="120" loading="lazy">
+
+    <div class="contenedor">
+      <div class="cierre__texto secundario">
+        <p>Taremi es un proyecto de diseño UX/UI de Lida Alfonso · Bootcamp UX/UI 2026. Diseñado por mí y construido con Claude Code bajo mi dirección.</p>
+        <ul class="cierre__enlaces" role="list">
+          <li><a class="enlace" href="https://www.linkedin.com/in/lida-alfonso-ux-designer/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a class="enlace" href="https://github.com/lidasofialfa-code/Taremi" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
