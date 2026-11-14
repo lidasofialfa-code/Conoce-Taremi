@@ -143,7 +143,12 @@
       ocultar(false);
     });
 
-    raiz.classList.add('barra-viva');
+    /* El CSS trae la barra transparente (arriba de la página). Si la página no está arriba
+       (por ejemplo, al recargar a mitad de página), pasa a sólida apenas corre esto. */
+    if (window.scrollY > UMBRAL) {
+      solida = true;
+      barra.classList.add('es-solida');
+    }
   })();
 
   /* ---------- Sección 3: los papeles entran al celular de Inicio ---------- */
@@ -357,7 +362,7 @@
       });
     });
 
-    columna.insertBefore(visor, lista);
+    lista.parentNode.insertBefore(visor, lista); /* dentro de .tramite__recorrido, que termina con el paso 7 */
     seccion.classList.add('con-visor');
     activar(laminaDelPaso[0]);
 

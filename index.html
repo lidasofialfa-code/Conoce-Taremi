@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&family=Outfit:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <!-- Sin JS la barra no cambia con el scroll: se queda sólida -->
+  <noscript><style>.barra::before, .barra::after { opacity: 1; }</style></noscript>
   <script src="main.js" defer></script>
 </head>
 <body>
@@ -242,6 +244,8 @@
                 <p class="cuerpo">Es el trámite más difícil de la historia: tiene plazo, pide documentos y depende de la respuesta de la EPS.</p>
               </div>
 
+              <!-- El recorrido termina con el paso 7: el celular fijo (lo agrega main.js) no pasa de aquí -->
+              <div class="tramite__recorrido">
               <ol class="pasos" role="list">
                 <li class="paso">
                   <h3 class="titulo-3 paso__titulo">Leo la orden.</h3>
@@ -286,6 +290,7 @@
                   <img class="captura" src="img/capturas/p7_que_llevar.png" alt="Lista de qué llevar a la cirugía: la autorización, la cédula de Marta, ir en ayunas y con acompañante." width="780" height="1114" loading="lazy" decoding="async">
                 </li>
               </ol>
+              </div>
 
               <div class="franja">
                 <p class="titulo-2">La EPS sigue siendo compleja. Ahora esa complejidad la cargo yo.</p>

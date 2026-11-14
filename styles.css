@@ -216,11 +216,11 @@ a { color: var(--teal); }
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 10;
-  background: var(--fondo); /* opaca: no deja leer lo que pasa por debajo */
   transition: transform var(--dur-200) var(--curva-normal);
 }
 
-/* Con JS: transparente arriba del todo; al bajar, el fondo y la sombra entran con un fundido.
+/* El estado de partida es el de arriba de la página: transparente, desde el primer cuadro.
+   main.js pone «es-solida» al bajar; el fondo y la sombra entran con un fundido.
    Van en dos capas para animar solo opacity. */
 .barra::before,
 .barra::after {
@@ -236,13 +236,11 @@ a { color: var(--teal); }
 .barra::before { background: var(--fondo); }
 .barra::after { box-shadow: var(--sombra-flota); }
 
-.barra-viva .barra { background: transparent; }
-
-.barra-viva .barra.es-solida::before,
-.barra-viva .barra.es-solida::after { opacity: 1; }
+.barra.es-solida::before,
+.barra.es-solida::after { opacity: 1; }
 
 .barra.es-oculta { transform: translateY(-100%); }
-.barra-viva .barra.es-oculta::after { opacity: 0; }
+.barra.es-oculta::after { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .barra,
@@ -379,27 +377,40 @@ a { color: var(--teal); }
     linear-gradient(var(--superficie-suave), var(--superficie-suave)) left bottom / 60% 6px no-repeat;
 }
 
-/* Celular: dos filas de dos, cada papel al 60 % del ancho y montados entre sí.
-   Los porcentajes de un elemento de la retícula se miden contra su columna (la mitad). */
-@media (max-width: 767.98px) {
+/* Hasta 1023: dos filas de dos, cada papel al 54 % del ancho y montados entre sí.
+   Los porcentajes de un elemento de la retícula se miden contra su columna (la mitad).
+   Se tapan renglones y bordes, nunca palabras:
+   - los de la derecha van encima y un poco más abajo; los de la izquierda dejan libre
+     (con relleno) la franja que les tapan, así su texto nunca llega hasta ahí;
+   - la segunda fila sube 32 y tapa solo los renglones de la primera. */
+@media (max-width: 1023.98px) {
   .papeles {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    padding-bottom: calc(var(--e-8) + var(--e-12)); /* el sitio de los que bajan 12 */
   }
 
   .papel {
-    width: 120%;
+    width: 108%;
     padding: var(--e-12);
   }
 
   .papel + .papel { margin-top: 0; }
-  .papel:nth-child(even) { margin-left: -20%; }
-  .papel:nth-child(n + 3) { margin-top: calc(-1 * var(--e-24)); }
+
+  .papeles > .papel:nth-child(odd) { padding-right: calc(16% + var(--e-8)); }
+
+  .papeles > .papel:nth-child(even) {
+    z-index: 1;
+    margin-left: -8%;
+  }
+
+  .papeles > .papel:nth-child(n + 3) { margin-top: calc(-1 * var(--e-32)); }
 
   .papel:nth-child(1) { transform: rotate(-5deg); }
   .papel:nth-child(2) { transform: translateY(var(--e-12)) rotate(4deg); }
-  .papel:nth-child(3) { transform: translateX(var(--e-16)) rotate(-3deg); }
-  .papel:nth-child(4) { transform: translateX(calc(-1 * var(--e-8))) rotate(6deg); }
+  .papel:nth-child(3) { transform: rotate(-3deg); }
+  .papel:nth-child(4) { transform: translateY(var(--e-12)) rotate(6deg); }
 }
 
 @media (min-width: 768px) {
@@ -840,15 +851,17 @@ a { color: var(--teal); }
 
   .con-visor .tramite__columna {
     --alto-visor: min(760px, calc(100vh - 2 * (var(--alto-barra) + var(--e-16))));
+    max-width: none;
+  }
+
+  /* El marco y los pasos van en su propio contenedor, que termina con el paso 7:
+     ahí el marco deja de estar fijo y sube con la página. La franja queda fuera, debajo. */
+  .con-visor .tramite__recorrido {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--e-24);
     align-items: start;
-    max-width: none;
   }
-
-  .con-visor .tramite__columna > .seccion__cabeza,
-  .con-visor .franja { grid-column: 1 / -1; }
 
   .con-visor .visor {
     position: sticky;

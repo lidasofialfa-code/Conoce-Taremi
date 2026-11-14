@@ -2,6 +2,31 @@
 
 Una entrada por brief, la más reciente arriba: qué cambió, en qué archivos, qué se quitó y qué quedó pendiente.
 
+## Brief 02b · Correcciones de la revisión (13 nov 2026)
+
+**Qué cambió**
+- `index.html`: los pasos de la sección 5 van dentro de `<div class="tramite__recorrido">`; la franja oscura queda fuera, debajo. Un `<noscript>` en el `<head>` deja la barra sólida cuando no hay JS.
+- `styles.css`:
+  - Sección 5 (≥ 1024): la retícula de 12 columnas pasó de `.tramite__columna` a `.tramite__recorrido`, que termina con el paso 7. Ahí el marco deja de estar fijo.
+  - Papeles: el arreglo de dos filas de dos vale ahora hasta 1023 (antes hasta 767). Cada papel mide el 54 % del ancho.
+  - Barra: transparente desde el CSS. Se quitó la clase `barra-viva`.
+- `main.js`: el marco fijo se inserta dentro de `.tramite__recorrido`; la barra pasa a sólida apenas corre el script si la página no está arriba.
+
+**Decisiones que no estaban en el brief**
+- Papeles: no se bajó el de la derecha hasta tapar solo la parte de abajo del de la izquierda, como sugería el brief, porque así los cuatro no caben en 320 px. En su lugar, los de la derecha van encima y 12 px más abajo, y los de la izquierda dejan libre con relleno la franja que les tapan: su texto nunca llega hasta ahí. La segunda fila sube 32 px y tapa solo los renglones de la primera.
+- A 390, la etiqueta «PDF por WhatsApp» queda en dos líneas, porque el papel de la izquierda tiene menos ancho para el texto.
+- El `<noscript>` de la barra: sin él, sin JS la barra quedaría transparente con el texto pasando por debajo.
+
+**Revisión (una pasada, a 390, 800 y 1280)**
+- 1280 × 800: bajando toda la sección 5 de 40 en 40 px, el marco nunca toca la franja; quedan 48 px o más entre los dos.
+- 390: los papeles miden 293 px; origen y contenido completos en los cuatro (captura revisada). Sin desborde horizontal.
+- 800: los papeles miden 230 px, en dos filas de dos, con el contenido en una línea. Sin desborde horizontal. Se midió, pero no se revisó con captura.
+- Barra transparente al cargar arriba, en los tres anchos. Sin errores en la consola.
+- No se probó recargar a mitad de página, ni la página sin JS, ni en un celular real.
+
+**Pendiente**
+- Nada nuevo de este brief. Sigue lo de la sesión 3.
+
 ## Brief 02 · Movimiento, mascota y correcciones (12 nov 2026)
 
 **Qué cambió**
