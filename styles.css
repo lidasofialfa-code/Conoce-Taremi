@@ -1000,9 +1000,13 @@ a { color: var(--teal); }
   line-height: 24px;
 }
 
-.mensaje:empty { display: none; }
 .mensaje--error { color: var(--rojo); }
 .campo .mensaje { margin-top: var(--e-8); }
+
+/* Vacíos, los avisos siguen en la página para que el lector los anuncie
+   al llenarse, pero sin alto ni margen. Va después y con más peso que
+   .campo .mensaje y .comentario__escribe > * + *, para ganarles */
+.comentario .mensaje:empty { margin: 0; }
 
 .boton[aria-disabled="true"] { cursor: default; }
 
@@ -1027,16 +1031,22 @@ a { color: var(--teal); }
 
 .opciones legend { padding: 0; }
 
+/* Entre filas no hay hueco: los 4 px de zona táctil de arriba y de abajo
+   ya dejan 8 visibles, sin que dos zonas de toque se monten */
 .opciones__lista {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--e-8);
-  margin-top: var(--e-16);
+  column-gap: var(--e-8);
+  row-gap: 0;
+  margin-top: var(--e-12);
 }
 
+/* La zona que se toca mide 44; la píldora que se ve, 36 */
 .pildora {
   position: relative;
   display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   cursor: pointer;
 }
 
@@ -1051,24 +1061,30 @@ a { color: var(--teal); }
   cursor: pointer;
 }
 
+/* Componente «Opción» del Sistema de diseño */
 .pildora__texto {
   display: inline-flex;
   align-items: center;
-  gap: var(--e-8);
-  min-height: 44px;
-  padding: var(--e-8) var(--e-16);
-  border: var(--borde-elegido) solid var(--tinta);
+  justify-content: center;
+  min-height: 36px;
+  min-width: 64px;
+  padding: 0 var(--e-16);
+  border: 0.5px solid rgba(2, 23, 28, .5);
   border-radius: var(--radio-pildora);
-  font-weight: 700;
+  background: var(--blanco);
+  color: var(--tinta);
+  font-weight: 400;
   font-size: 16px;
   line-height: 24px;
 }
 
-/* Lo elegido va en --seleccion: la tinta es solo para acciones */
-.pildora input:checked + .pildora__texto { background: var(--seleccion); }
-
-.pildora__chulo { display: none; }
-.pildora input:checked + .pildora__texto .pildora__chulo { display: inline; }
+/* Marcada: el borde queda transparente para que nada se mueva */
+.pildora input:checked + .pildora__texto {
+  border-color: transparent;
+  background: var(--tinta);
+  color: var(--blanco);
+  font-weight: 700;
+}
 
 .pildora input:focus-visible + .pildora__texto { box-shadow: var(--anillo-foco); }
 

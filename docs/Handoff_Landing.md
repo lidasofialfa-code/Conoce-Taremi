@@ -2,6 +2,26 @@
 
 Una entrada por brief, la más reciente arriba: qué cambió, en qué archivos, qué se quitó y qué quedó pendiente.
 
+## Brief 03b · Píldoras de opción, avisos y un texto del formulario (14 nov 2026)
+
+**Qué cambió**
+- `index.html`: se quitó la ✓ de las 10 píldoras. La opción «Filas, llamadas y chats» dice ahora «Perder tiempo en filas y llamadas», en la etiqueta y en el `value`.
+- `styles.css`: la píldora sigue el componente «Opción» del Sistema de diseño. Sin marcar: 36 de alto, relleno 0 16, ancho mínimo 64, borde 0,5 en `rgba(2,23,28,.5)`, fondo blanco y Figtree 400. Marcada: fondo `--tinta`, texto blanco 700 y borde transparente. La `label` mide 44 (zona táctil) y centra la píldora de 36. En la lista hay 8 entre columnas y 0 entre filas, así se ven 8 y las zonas no se montan. Se quitaron `.pildora__chulo`, sus reglas y el comentario sobre `--seleccion`.
+- `styles.css`: `.mensaje:empty { display: none; }` cambió por `.comentario .mensaje:empty { margin: 0; }`. Va después y con más peso que `.campo .mensaje` y `.comentario__escribe > * + *`. Vacíos, los avisos siguen en la página con alto 0 y sin margen. Con texto, se ven como antes.
+- `CLAUDE.md` v5 entra en este commit.
+
+**Decisiones que no estaban en el brief ni en `CLAUDE.md`**
+- El margen de la lista de píldoras bajó de 16 a 12, para que la píldora visible quede a 16 de la pregunta (la zona táctil suma 4). Debajo de la última fila quedan 4 de más, que no se compensaron.
+- El borde de 50 % (`rgba(2,23,28,.5)`) viene del brief y no está en la tabla de tokens: va escrito en la regla.
+
+**Revisión (una pasada, en local, a 390 y 1280)**
+- Píldora de 36 de alto, zona de 44, ninguna zona montada. Al marcarla, nada se mueve en vertical y solo cambia el ancho por la negrilla (267 → 275 px).
+- Avisos vacíos: alto 0. Del campo del correo a «Lo que escribas…» hay 16 px, igual que antes del Brief 03. El botón Enviar queda al final de la columna. Con texto: el aviso del correo tiene 8 de margen y el del envío 16, como antes.
+- Sin errores en la consola. No se hizo otro envío de prueba.
+
+**Pendiente**
+- Las respuestas que llegaron antes de este brief tienen el texto viejo, «Filas, llamadas y chats». Si se agrupan en la hoja, conviene unirlas a mano.
+
 ## Brief 03 · Comentarios, analítica y vista previa (14 nov 2026)
 
 **Qué cambió**

@@ -1,4 +1,4 @@
-Versión 4 · 14 nov 2026, 10:55 a. m.
+Versión 5 · 14 nov 2026, 11:15 a. m.
 
 # CLAUDE.md · Landing de Taremi
 
@@ -33,7 +33,7 @@ Landing de **Taremi** para compartir en LinkedIn: `conoce-taremi.vercel.app`. Ta
 - `styles.css`: tokens en `:root` y todos los estilos.
 - `main.js`: solo lo que necesite comportamiento. Sin frameworks, sin librerías, sin paso de compilación: la página se abre con doble clic y se publica tal cual.
 - `img/capturas/`: capturas reales del prototipo a 780 px de ancho (doble de 390). Su `LEEME.md` dice cuál va en cada sección. **No se editan ni se recrean en HTML.**
-- `img/marca/`: `taremi-logo.svg`, `taremi-mascota.svg` y `qr-prototipo.svg`.
+- `img/marca/`: `taremi-logo.svg`, `taremi-mascota.svg`, `qr-prototipo.svg` y, cuando Lida la entregue, `vista-previa.png` (1200 × 627, para LinkedIn).
 - `briefs/` y `docs/`. En `docs/` están `Guia_Google_Sheets.md` (cómo se guardan los comentarios y el contrato con la landing) y `Script_Respuestas.txt` (el código que corre en la cuenta de Google de Lida).
 
 ## Reglas visuales (tokens)
@@ -43,10 +43,10 @@ Los valores salen del Sistema de diseño de la fase 12 del prototipo. **No inven
 **Color**
 | Token | Valor | Uso |
 | --- | --- | --- |
-| `--tinta` | `#02171C` | Texto y **solo** acciones (botones sólidos, sin degradado) |
+| `--tinta` | `#02171C` | Texto, acciones (botones sólidos, sin degradado) y la píldora de opción marcada, con texto blanco en negrilla (componente «Opción» del Sistema de diseño) |
 | `--teal` | `#0B5C64` | Enlaces, etiquetas, trazos |
 | `--turquesa` | `#53DBE8` | Mascota, selección |
-| `--seleccion` | `#BAF1F6` | Elegido |
+| `--seleccion` | `#BAF1F6` | Elegido en piezas grandes (las pestañas de la sección 3). Las píldoras de opción no lo usan |
 | `--acento-suave` | `#E3F9FB` | Tarjetas turquesa dentro de la hoja |
 | `--fondo` | `#FAFBFC` | Fondo |
 | `--blanco` | `#FFFFFF` | Hoja y tarjetas |
