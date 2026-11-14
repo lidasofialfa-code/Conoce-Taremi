@@ -2,6 +2,39 @@
 
 Una entrada por brief, la más reciente arriba: qué cambió, en qué archivos, qué se quitó y qué quedó pendiente.
 
+## Brief 03 · Comentarios, analítica y vista previa (14 nov 2026)
+
+**Qué cambió**
+- `index.html`: los bloques «Una pregunta, un toque» y «Antes de irte» son ahora un solo `<form id="formulario">` con las dos preguntas en casillas, el campo de texto, el correo, el aviso, la trampa `sitio` y el botón Enviar. Debajo, el mensaje de éxito (`#envio-listo`, oculto hasta que se guarda). En el `<head>`: las etiquetas `og:` y `twitter:card` después de la descripción, y la carga de la analítica de Vercel (solo en `vercel.app`). Las dos mascotas tienen la clase `mascota__brazo-izq` en el brazo izquierdo.
+- `styles.css`: dos columnas dentro de la tarjeta desde 1024; píldora marcada en `--seleccion` con ✓; mensajes (`.mensaje`), trampa fuera de la pantalla, gesto «celebra» y los dos saltos (`mascota-salta`, solo sin movimiento reducido).
+- `main.js`: bloque nuevo del formulario (exclusión de «Por ahora, para nadie», texto de ayuda con «Otra cosa», validación, envío con corte a los 15 s y estados). En la mascota: gesto `celebra`, `poner()` maneja brazo izquierdo y ojos, la base del saludo se lee de `data-base` (pasa a «calma» al celebrar) y la celebración queda antes de la salida por movimiento reducido. Sin `IntersectionObserver`, celebra de inmediato.
+
+**Filas de prueba en la hoja (para borrar)**
+- «PRUEBA · Brief 03 · borrar» (Parte A; Para mí · Otra cosa).
+- «PRUEBA · Brief 03 · formulario» (Para mí, Para mi familia · Las autorizaciones, Otra cosa).
+
+**Decisiones que no estaban en el brief ni en `CLAUDE.md`**
+- Los tres mensajes («nada marcado», correo y falla) van en `--rojo`; el brief solo pide el color para la falla.
+- El botón está en el HTML como `type="button"` y `main.js` lo vuelve `submit`: así, sin JS, no recarga la página ni pone el correo en la dirección.
+- Con el correo mal escrito, el foco pasa al campo del correo.
+- Un correo escrito sin nada más cuenta como «algo escrito» y se envía (el script también lo guarda).
+- Durante los 2 s de la celebración, la mascota no responde al toque.
+- El mensaje de éxito va en Título 3 dentro de una tarjeta igual a la del formulario.
+- La ✓ aparece al marcar, así que la píldora se ensancha un poco y las de su fila se corren.
+
+**Revisión (una pasada, en local)**
+- Parte A: `{"ok":true}` leído desde la página. Envío real desde el formulario: se guardó y salió «Listo, lo guardé…» con el foco en el mensaje.
+- Exclusión de «Por ahora, para nadie» en los dos sentidos; envío vacío y correo mal escrito muestran su mensaje y no mandan nada.
+- Falla: se probó haciendo fallar `fetch` desde la consola, no con el modo sin conexión del navegador. Sale el mensaje, el botón vuelve a «Enviar» y no se borra nada.
+- Mascota: celebra al entrar en pantalla después de guardar, a los 2 s queda en «calma» y al tocarla saluda y vuelve a «calma». Se comprobó por el estado del SVG, con un guardado simulado (sin fila nueva).
+- Sin desborde a 375 ni a 1280; sin errores en la consola; la analítica no carga en local.
+- **No se comprobó a la vista:** los dos saltos, el movimiento reducido, el recorrido con teclado y el lector de pantalla. No se probó el corte de los 15 s.
+
+**Pendiente**
+- `img/marca/vista-previa.png` (1200 × 627) no está en la carpeta: la diseña Lida. Las etiquetas `og:image` ya apuntan a ella.
+- Publicación en Vercel y GitHub: va en su propio brief.
+- `CLAUDE.md` dice que en `img/marca/` hay tres archivos: cuando llegue la vista previa serán cuatro.
+
 ## Brief 02b · Correcciones de la revisión (13 nov 2026)
 
 **Qué cambió**

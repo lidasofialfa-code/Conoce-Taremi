@@ -1,4 +1,4 @@
-Versión 3 · 12 nov 2026, 1:25 p. m.
+Versión 4 · 14 nov 2026, 10:55 a. m.
 
 # CLAUDE.md · Landing de Taremi
 
@@ -25,7 +25,7 @@ Landing de **Taremi** para compartir en LinkedIn: `conoce-taremi.vercel.app`. Ta
 
 - **Primer brief:** si la carpeta no es un repositorio, `git init`, rama `main`, y un commit inicial `Landing · Punto de partida` con lo que hay.
 - **Al cerrar un brief:** `git add -A` y commit `Landing · <nombre del brief>: <qué cambió en una línea>`.
-- **No hagas push, ni crees ramas, ni conectes remotos** salvo que el brief lo pida. La publicación en Vercel es de la sesión 3.
+- **No hagas push, ni crees ramas, ni conectes remotos** salvo que el brief lo pida. La publicación en Vercel va en su propio brief, después de la revisión de Lida.
 
 ## Archivos
 
@@ -34,7 +34,7 @@ Landing de **Taremi** para compartir en LinkedIn: `conoce-taremi.vercel.app`. Ta
 - `main.js`: solo lo que necesite comportamiento. Sin frameworks, sin librerías, sin paso de compilación: la página se abre con doble clic y se publica tal cual.
 - `img/capturas/`: capturas reales del prototipo a 780 px de ancho (doble de 390). Su `LEEME.md` dice cuál va en cada sección. **No se editan ni se recrean en HTML.**
 - `img/marca/`: `taremi-logo.svg`, `taremi-mascota.svg` y `qr-prototipo.svg`.
-- `briefs/` y `docs/`.
+- `briefs/` y `docs/`. En `docs/` están `Guia_Google_Sheets.md` (cómo se guardan los comentarios y el contrato con la landing) y `Script_Respuestas.txt` (el código que corre en la cuenta de Google de Lida).
 
 ## Reglas visuales (tokens)
 
@@ -101,5 +101,6 @@ Los valores salen del Sistema de diseño de la fase 12 del prototipo. **No inven
 
 - Íconos de tiendas de apps, fotos de stock, pantallas de carga.
 - Botones o chips de demostración.
-- Otra analítica que no sea la de Vercel (entra en la sesión 3).
+- Otra analítica que no sea la de Vercel (entra en el Brief 03).
+- Modificar `docs/Script_Respuestas.txt`: corre en la cuenta de Google de Lida y solo ella lo puede publicar. Si hace falta un cambio, se anota en el Handoff.
 - Leer o modificar la carpeta del prototipo (`Taremi Fase 12`): todo lo que hace falta ya está aquí.

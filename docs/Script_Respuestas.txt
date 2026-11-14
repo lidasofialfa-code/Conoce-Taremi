@@ -1,0 +1,77 @@
+// Versión 1 · 14 nov 2026, 10:40 a. m. · Script de respuestas de la landing de Taremi
+/** @OnlyCurrentDoc */
+// La línea de arriba hace que el script solo pueda tocar ESTA hoja, no el resto de tu Drive.
+
+const PESTANA = 'Respuestas';
+const COLUMNAS = ['Fecha', 'Para quién', 'Qué se complica', 'Comentario', 'Correo'];
+const LIMITE = { lista: 300, comentario: 2000, correo: 200 };
+
+// Si abres la dirección en el navegador, ves esta frase: así sabes que quedó publicada.
+function doGet() {
+  return ContentService.createTextOutput('La dirección de Taremi funciona.');
+}
+
+// La landing manda aquí cada respuesta.
+function doPost(e) {
+  try {
+    const datos = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+
+    // Trampa para robots: el campo oculto «sitio» solo lo llenan ellos. Se responde bien, pero no se guarda.
+    if (datos.sitio) return responder({ ok: true });
+
+    const fila = [
+      new Date(),
+      limpiar(lista(datos.para), LIMITE.lista),
+      limpiar(lista(datos.complica), LIMITE.lista),
+      limpiar(datos.comentario, LIMITE.comentario),
+      limpiar(datos.correo, LIMITE.correo)
+    ];
+
+    // Un envío vacío no se guarda.
+    if (fila.slice(1).every(function (v) { return v === ''; })) {
+      return responder({ ok: false, error: 'vacio' });
+    }
+
+    // Si llegan dos respuestas al mismo tiempo, una espera a la otra.
+    const cerrojo = LockService.getScriptLock();
+    cerrojo.waitLock(10000);
+    try {
+      hoja().appendRow(fila);
+    } finally {
+      cerrojo.releaseLock();
+    }
+    return responder({ ok: true });
+  } catch (err) {
+    return responder({ ok: false, error: 'servidor' });
+  }
+}
+
+// Busca la pestaña «Respuestas»; si no existe, la crea con los títulos de las columnas.
+function hoja() {
+  const libro = SpreadsheetApp.getActiveSpreadsheet();
+  let h = libro.getSheetByName(PESTANA);
+  if (!h) {
+    h = libro.insertSheet(PESTANA);
+    h.appendRow(COLUMNAS);
+    h.setFrozenRows(1);
+  }
+  return h;
+}
+
+// Varias opciones marcadas se guardan en una sola celda, separadas por coma.
+function lista(v) {
+  return Array.isArray(v) ? v.join(', ') : v;
+}
+
+// Recorta textos muy largos y evita que un texto que empieza por = + - @ se lea como fórmula.
+function limpiar(v, max) {
+  if (v === undefined || v === null) return '';
+  let t = String(v).trim().slice(0, max);
+  if (/^[=+\-@]/.test(t)) t = "'" + t;
+  return t;
+}
+
+function responder(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}

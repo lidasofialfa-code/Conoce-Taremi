@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Taremi · Te ayudo con los trámites de salud de tu familia</title>
   <meta name="description" content="Prototipo de diseño UX/UI: un asistente que reúne las órdenes, citas y autorizaciones de tu familia y hace el trámite contigo.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:url" content="https://conoce-taremi.vercel.app/">
+  <meta property="og:title" content="Taremi · Te ayudo con los trámites de salud de tu familia">
+  <meta property="og:description" content="Prototipo de diseño UX/UI de Lida Alfonso. Pruébalo en tu celular.">
+  <meta property="og:image" content="https://conoce-taremi.vercel.app/img/marca/vista-previa.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="Taremi, asistente para los trámites de salud de la familia. Prototipo de diseño UX/UI.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&family=Outfit:wght@700&display=swap" rel="stylesheet">
@@ -12,6 +22,16 @@
   <!-- Sin JS la barra no cambia con el scroll: se queda sólida -->
   <noscript><style>.barra::before, .barra::after { opacity: 1; }</style></noscript>
   <script src="main.js" defer></script>
+  <!-- Brief 03: analítica de Vercel. Solo en el dominio publicado -->
+  <script>
+  if (location.hostname.endsWith('vercel.app')) {
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    var va = document.createElement('script');
+    va.defer = true;
+    va.src = '/_vercel/insights/script.js';
+    document.head.appendChild(va);
+  }
+  </script>
 </head>
 <body>
 
@@ -87,7 +107,7 @@
             <stop offset="1" stop-color="#27B3C4"/>
           </radialGradient>
         </defs>
-        <path d="M34 118C18 126 14 142 24 150" fill="none" stroke="url(#mascota-hoja)" stroke-width="15" stroke-linecap="round"/>
+        <path class="mascota__brazo-izq" d="M34 118C18 126 14 142 24 150" fill="none" stroke="url(#mascota-hoja)" stroke-width="15" stroke-linecap="round"/>
         <path class="mascota__brazo" d="M155 115.4C171 123.4 177 139.4 167 149.4" fill="none" stroke="url(#mascota-hoja)" stroke-width="15" stroke-linecap="round"/>
         <path d="M100 26C130 24 166 48 170 86C174 130 148 172 104 178C60 184 26 154 20 110C15 64 52 30 100 26Z" fill="url(#mascota-hoja)"/>
         <ellipse cx="68" cy="56" rx="22" ry="12" transform="rotate(-24 68 56)" fill="#FFFFFF" opacity=".42"/>
@@ -331,35 +351,59 @@
             </div>
 
             <div class="comentarios">
-              <div class="comentario">
-                <p class="etiqueta">Una pregunta, un toque</p>
-                <fieldset class="opciones">
-                  <legend><h3 class="titulo-3">¿Qué te preocupa cuando piensas en los trámites de tu familia?</h3></legend>
-                  <div class="opciones__lista">
-                    <label class="pildora"><input type="radio" name="preocupacion" value="orden"><span>Que se venza una orden</span></label>
-                    <label class="pildora"><input type="radio" name="preocupacion" value="llevar"><span>Olvidar qué llevar</span></label>
-                    <label class="pildora"><input type="radio" name="preocupacion" value="eps"><span>Que la EPS no responda</span></label>
-                    <label class="pildora"><input type="radio" name="preocupacion" value="cabeza"><span>Tener todo en la cabeza</span></label>
-                    <label class="pildora"><input type="radio" name="preocupacion" value="otra"><span>Otra cosa</span></label>
-                  </div>
-                </fieldset>
-              </div>
-
-              <div class="comentario">
+              <!-- Brief 03: un solo formulario. main.js lo envía a la hoja de Lida -->
+              <form class="comentario" id="formulario" novalidate>
                 <p class="etiqueta">Antes de irte</p>
-                <h3 class="titulo-3">¿Qué le falta a Taremi?</h3>
-                <div class="campo">
-                  <label for="comentario">Tu comentario</label>
-                  <textarea id="comentario" name="comentario" rows="3" placeholder="Lo que cambiarías, lo que te sirvió, lo que no entendiste"></textarea>
+                <div class="comentario__columnas">
+                  <div class="comentario__preguntas">
+                    <fieldset class="opciones" data-pregunta="para">
+                      <legend><h3 class="titulo-3">¿Para quién haces trámites de salud?</h3></legend>
+                      <div class="opciones__lista">
+                        <label class="pildora"><input type="checkbox" name="para" value="Para mí"><span class="pildora__texto"><span class="pildora__chulo" aria-hidden="true">✓</span>Para mí</span></label>
+                        <label class="pildora"><input type="checkbox" name="para" value="Para mi familia"><span class="pildora__texto"><span class="pildora__chulo" aria-hidden="true">✓</span>Para mi familia</span></label>
+                        <label class="pildora"><input type="checkbox" name="para" value="Por ahora, para nadie" data-excluye><span class="pildora__texto"><span class="pildora__chulo" aria-hidden="true">✓</span>Por ahora, para nadie</span></label>
+                      </div>
+                    </fieldset>
+
+                    <fieldset class="opciones" data-pregunta="complica" aria-describedby="complica-ayuda">
+                      <legend><h3 class="titulo-3">¿Qué se te complica más?</h3></legend>
+                      <p class="secundario texto-2 opciones__ayuda" id="complica-ayuda">Puedes elegir varias.</p>
+                      <div class="opciones__lista">
+                        <label class="pildora"><input type="checkbox" name="complica" value="Conseguir la cita"><span class="pildora__texto"><span class="pildora__chulo" aria-hidden="true">✓</span>Conseguir la cita</span></label>
+                        <label class="pildora"><input type="checkbox" name="complica" value="Las autorizaciones"><span class="pildora__texto"><span class="pildora__chulo" aria-hidden="true">✓</span>Las autorizaciones</span></label>
+                        <label class="pildora"><input type="checkbox" name="complica" value="Reclamar los medicamentos"><span class="pildora__texto"><span class="pildora__chulo" aria-hidden="true">✓</span>Reclamar los medicamentos</span></label>
+                        <label class="pildora"><input type="checkbox" name="complica" value="Que se venza una orden"><span class="pildora__texto"><span class="pildora__chulo" aria-hidden="true">✓</span>Que se venza una orden</span></label>
+                        <label class="pildora"><input type="checkbox" name="complica" value="Acordarme de todo"><span class="pildora__texto"><span class="pildora__chulo" aria-hidden="true">✓</span>Acordarme de todo</span></label>
+                        <label class="pildora"><input type="checkbox" name="complica" value="Los papeles y las carpetas"><span class="pildora__texto"><span class="pildora__chulo" aria-hidden="true">✓</span>Los papeles y las carpetas</span></label>
+                        <label class="pildora"><input type="checkbox" name="complica" value="Filas, llamadas y chats"><span class="pildora__texto"><span class="pildora__chulo" aria-hidden="true">✓</span>Filas, llamadas y chats</span></label>
+                        <label class="pildora"><input type="checkbox" name="complica" value="Otra cosa" data-otra><span class="pildora__texto"><span class="pildora__chulo" aria-hidden="true">✓</span>Otra cosa</span></label>
+                      </div>
+                    </fieldset>
+                  </div>
+
+                  <div class="comentario__escribe">
+                    <div class="campo">
+                      <label for="comentario">¿Quieres contarme más? (opcional)</label>
+                      <textarea id="comentario" name="comentario" rows="4" placeholder="Lo que se te complica, o lo que le cambiarías a Taremi si ya lo probaste"></textarea>
+                    </div>
+                    <div class="campo">
+                      <label for="correo">Tu correo (opcional, solo si quieres respuesta)</label>
+                      <input id="correo" name="correo" type="email" autocomplete="email" aria-describedby="correo-aviso">
+                      <p class="mensaje mensaje--error" id="correo-aviso" role="status"></p>
+                    </div>
+                    <p class="secundario texto-2">Lo que escribas solo lo lee Lida para mejorar el proyecto. No escribas datos de salud.</p>
+                    <!-- Trampa para robots: fuera de la pantalla, nadie la ve ni la alcanza con el teclado -->
+                    <div class="trampa">
+                      <input type="text" name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    </div>
+                    <!-- main.js lo vuelve «submit»: sin JS no recarga la página ni manda nada -->
+                    <button class="boton" type="button" id="enviar">Enviar</button>
+                    <p class="mensaje mensaje--error" id="envio-aviso" role="status"></p>
+                    <noscript><p class="mensaje">Para enviar tu respuesta, activa JavaScript.</p></noscript>
+                  </div>
                 </div>
-                <div class="campo">
-                  <label for="correo">Tu correo (opcional, solo si quieres respuesta)</label>
-                  <input id="correo" name="correo" type="email" autocomplete="email">
-                </div>
-                <p class="secundario texto-2">Lo que escribas solo lo lee Lida para mejorar el proyecto. No escribas datos de salud.</p>
-                <!-- Sesión 3: envío -->
-                <button class="boton" type="button">Enviar</button>
-              </div>
+              </form>
+              <p class="comentario comentario__listo titulo-3" id="envio-listo" role="status" tabindex="-1" hidden></p>
             </div>
 
             <p class="secundario texto-2 probar__sigue">Lo siguiente: un grupo familiar para repartir los trámites entre quienes cuidan.</p>
@@ -392,7 +436,7 @@
           <stop offset="1" stop-color="#27B3C4"/>
         </radialGradient>
       </defs>
-      <path d="M34 118C18 126 14 142 24 150" fill="none" stroke="url(#mascota-cierre)" stroke-width="15" stroke-linecap="round"/>
+      <path class="mascota__brazo-izq" d="M34 118C18 126 14 142 24 150" fill="none" stroke="url(#mascota-cierre)" stroke-width="15" stroke-linecap="round"/>
       <path class="mascota__brazo" d="M155 115.4C171 123.4 177 139.4 167 149.4" fill="none" stroke="url(#mascota-cierre)" stroke-width="15" stroke-linecap="round"/>
       <path d="M100 26C130 24 166 48 170 86C174 130 148 172 104 178C60 184 26 154 20 110C15 64 52 30 100 26Z" fill="url(#mascota-cierre)"/>
       <ellipse cx="68" cy="56" rx="22" ry="12" transform="rotate(-24 68 56)" fill="#FFFFFF" opacity=".42"/>

@@ -375,34 +375,167 @@
     pasos.forEach(function (paso) { observador.observe(paso); });
   })();
 
+  /* ---------- Sección 7: el formulario de comentarios ----------
+     Contrato en docs/Guia_Google_Sheets.md (Parte 2). Los valores son los textos tal como se ven. */
+  var alGuardar = null; /* lo define el bloque de la mascota: celebra cuando una respuesta se guardó */
+
+  (function () {
+    var DESTINO = 'https://script.google.com/macros/s/AKfycbxWdf-zGiNa1okkiRjsCPnXp3obcW_nfy1-6hBl4OdXNf9zZEVZqxCHlq4zverc0xK-AA/exec';
+    var ESPERA = 15000;
+    var AYUDA_OTRA = 'Cuéntame qué otra cosa se te complica';
+
+    var formulario = document.getElementById('formulario');
+    var boton = document.getElementById('enviar');
+    if (!formulario || !boton || !window.fetch) return;
+
+    var comentario = formulario.elements.comentario;
+    var correo = formulario.elements.correo;
+    var sitio = formulario.elements.sitio;
+    var avisoCorreo = document.getElementById('correo-aviso');
+    var avisoEnvio = document.getElementById('envio-aviso');
+    var listo = document.getElementById('envio-listo');
+    var ayuda = comentario.getAttribute('placeholder');
+    var enviando = false;
+
+    function marcadas(nombre) {
+      return Array.prototype.slice.call(formulario.querySelectorAll('input[name="' + nombre + '"]:checked'))
+        .map(function (casilla) { return casilla.value; });
+    }
+
+    formulario.addEventListener('change', function (evento) {
+      var casilla = evento.target;
+      if (casilla.type !== 'checkbox') return;
+
+      /* «Por ahora, para nadie» excluye a las otras dos, y al revés. */
+      if (casilla.name === 'para' && casilla.checked) {
+        var excluye = casilla.hasAttribute('data-excluye');
+        Array.prototype.forEach.call(formulario.querySelectorAll('input[name="para"]'), function (otra) {
+          if (otra !== casilla && otra.hasAttribute('data-excluye') !== excluye) otra.checked = false;
+        });
+      }
+
+      if (casilla.hasAttribute('data-otra')) {
+        comentario.setAttribute('placeholder', casilla.checked ? AYUDA_OTRA : ayuda);
+      }
+    });
+
+    function ocupar(valor) {
+      enviando = valor;
+      boton.textContent = valor ? 'Enviando…' : 'Enviar';
+      if (valor) boton.setAttribute('aria-disabled', 'true');
+      else boton.removeAttribute('aria-disabled');
+    }
+
+    function guardar(datos) {
+      var corte = 'AbortController' in window ? new AbortController() : null;
+      var reloj = window.setTimeout(function () { if (corte) corte.abort(); }, ESPERA);
+      var opciones = { method: 'POST', body: JSON.stringify(datos) }; /* sin encabezados: sin consulta previa */
+      if (corte) opciones.signal = corte.signal;
+
+      function soltar() { window.clearTimeout(reloj); }
+      return fetch(DESTINO, opciones)
+        .then(function (respuesta) { return respuesta.json(); })
+        .then(function (cuerpo) {
+          soltar();
+          if (!cuerpo || cuerpo.ok !== true) throw new Error('no guardado');
+        }, function (error) {
+          soltar();
+          throw error;
+        });
+    }
+
+    formulario.addEventListener('submit', function (evento) {
+      evento.preventDefault();
+      if (enviando) return;
+
+      avisoCorreo.textContent = '';
+      avisoEnvio.textContent = '';
+      correo.removeAttribute('aria-invalid');
+
+      var datos = {
+        para: marcadas('para'),
+        complica: marcadas('complica'),
+        comentario: comentario.value.trim(),
+        correo: correo.value.trim(),
+        sitio: sitio.value
+      };
+
+      if (correo.value && !correo.checkValidity()) {
+        correo.setAttribute('aria-invalid', 'true');
+        avisoCorreo.textContent = 'Revisa tu correo: parece que le falta algo.';
+        correo.focus();
+        return;
+      }
+
+      if (!datos.para.length && !datos.complica.length && !datos.comentario && !datos.correo) {
+        avisoEnvio.textContent = 'Marca una opción o escríbeme algo.';
+        return;
+      }
+
+      ocupar(true);
+      guardar(datos).then(function () {
+        formulario.hidden = true;
+        listo.textContent = 'Listo, lo guardé. Gracias: lo leo todo.';
+        listo.hidden = false;
+        listo.focus();
+        if (alGuardar) alGuardar();
+      }, function () {
+        ocupar(false);
+        avisoEnvio.textContent = 'No pude guardarlo. Revisa tu conexión y vuelve a enviar.';
+      });
+    });
+
+    /* En el HTML es «button» para que sin JS no recargue la página. */
+    boton.setAttribute('type', 'submit');
+  })();
+
   /* ---------- Mascota: gestos y entradas ---------- */
   (function () {
     var CALMA_BRAZO = 'M155 115.4C171 123.4 177 139.4 167 149.4';
     var CALMA_BOCA = 'M84 119C93 126 107 126 116 119';
+    var CALMA_BRAZO_IZQ = 'M34 118C18 126 14 142 24 150';
+    var OJOS_CERRADOS = ['M72 98C77 104 85 104 90 98', 'M110 98C115 104 123 104 128 98'];
     var GESTOS = {
       calma: { brazo: CALMA_BRAZO, boca: CALMA_BOCA },
       hola: { brazo: 'M164 104C180 94 188 78 184 60', boca: CALMA_BOCA },
-      descansa: { brazo: CALMA_BRAZO, boca: 'M92 121C97 124 103 124 108 121' }
+      descansa: { brazo: CALMA_BRAZO, boca: 'M92 121C97 124 103 124 108 121' },
+      celebra: {
+        brazo: 'M164 104C180 94 188 78 184 60',
+        brazoIzq: 'M36 104C20 94 12 78 16 60',
+        ojos: ['M72 101C77 95 85 95 90 101', 'M110 101C115 95 123 95 128 101'],
+        boca: 'M80 117C90 130 110 130 120 117'
+      }
     };
     var SALUDO = 1200;
+    var CELEBRA = 2000;
 
     function poner(mascota, gesto) {
       var brazo = mascota.querySelector('.mascota__brazo');
+      var brazoIzq = mascota.querySelector('.mascota__brazo-izq');
       var boca = mascota.querySelector('.mascota__boca');
+      var ojos = mascota.querySelectorAll('.mascota__ojos-cerrados path');
+      var trazos = GESTOS[gesto].ojos || OJOS_CERRADOS;
       mascota.setAttribute('data-gesto', gesto);
       if (brazo) brazo.setAttribute('d', GESTOS[gesto].brazo);
+      if (brazoIzq) brazoIzq.setAttribute('d', GESTOS[gesto].brazoIzq || CALMA_BRAZO_IZQ);
       if (boca) boca.setAttribute('d', GESTOS[gesto].boca);
+      for (var i = 0; i < ojos.length && i < trazos.length; i++) ojos[i].setAttribute('d', trazos[i]);
     }
 
-    /* Al tocarla (o al pasar el cursor) saluda 1,2 s y vuelve a su gesto.
+    /* Al tocarla (o al pasar el cursor) saluda 1,2 s y vuelve a su gesto base.
+       La base se lee en cada saludo (data-base): después de celebrar pasa a «calma».
        Es un personaje, no un botón: sin foco ni rol. */
     function conSaludo(mascota) {
-      var base = mascota.getAttribute('data-gesto') || 'calma';
       var reloj = 0;
+      mascota.setAttribute('data-base', mascota.getAttribute('data-gesto') || 'calma');
       function saludar() {
+        if (mascota.classList.contains('es-celebrando')) return;
         window.clearTimeout(reloj);
         poner(mascota, 'hola');
-        reloj = window.setTimeout(function () { poner(mascota, base); }, SALUDO);
+        reloj = window.setTimeout(function () {
+          if (mascota.classList.contains('es-celebrando')) return;
+          poner(mascota, mascota.getAttribute('data-base') || 'calma');
+        }, SALUDO);
       }
       mascota.addEventListener('pointerenter', saludar);
       mascota.addEventListener('pointerdown', saludar);
@@ -410,6 +543,34 @@
 
     var deLaHoja = document.querySelector('.hoja__mascota');
     var delCierre = document.querySelector('.cierre__mascota');
+
+    /* Brief 03: la mascota del cierre celebra una vez, solo cuando una respuesta se guardó.
+       Va antes de la salida de abajo: con movimiento reducido también celebra (quieta). */
+    var yaCelebro = false;
+    function celebrar() {
+      delCierre.setAttribute('data-base', 'calma'); /* despierta por el resto de la visita */
+      delCierre.classList.add('es-celebrando');     /* los dos saltos (solo sin movimiento reducido) */
+      poner(delCierre, 'celebra');
+      window.setTimeout(function () {
+        delCierre.classList.remove('es-celebrando');
+        poner(delCierre, 'calma');
+      }, CELEBRA);
+    }
+
+    alGuardar = function () {
+      if (yaCelebro || !delCierre) return;
+      yaCelebro = true;
+      if (!('IntersectionObserver' in window)) { celebrar(); return; }
+      /* Si no está en pantalla, espera a que se vea al menos el 60 %. */
+      var espera = new IntersectionObserver(function (entradas) {
+        var entrada = entradas[entradas.length - 1];
+        if (!entrada.isIntersecting || entrada.intersectionRatio < 0.6) return;
+        espera.disconnect();
+        celebrar();
+      }, { threshold: 0.6 });
+      espera.observe(delCierre);
+    };
+
     if (reducido || !('IntersectionObserver' in window)) return;
 
     if (deLaHoja) conSaludo(deLaHoja);
