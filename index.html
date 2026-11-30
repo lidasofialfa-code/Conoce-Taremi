@@ -503,8 +503,107 @@
       </div>
     </section>
 
-    <section id="pruebalo">
-      <!-- Brief 05 -->
+    <!-- PRUÉBALO Y COMENTARIOS -->
+    <section id="pruebalo" class="prueba" aria-labelledby="prueba-titulo">
+      <div class="contenedor prueba__in">
+        <div class="prueba__izq">
+          <p class="etiqueta">Pruébalo</p>
+          <h2 id="prueba-titulo" class="titulo-1 prueba__titulo">Ahora hazlo tú.</h2>
+          <p class="cuerpo prueba__intro">Entras como Sonia, con su familia ya cargada. Toca una fila de Inicio y llévala hasta el final.</p>
+
+          <!-- Celular: el botón primero -->
+          <div class="prueba__cel">
+            <a class="boton boton--solido prueba__cta" href="https://taremi.vercel.app" target="_blank" rel="noopener" data-prototipo>Probar el prototipo<span class="flecha" aria-hidden="true">↗</span><span class="oculto"> (se abre en otra pestaña)</span></a>
+            <p class="secundario prueba__nota">Cuando termines, vuelve con «atrás»: aquí te espero.</p>
+          </div>
+
+          <!-- Computador: el QR y el botón con borde -->
+          <div class="prueba__qr">
+            <div class="qr">
+              <img src="img/marca/qr-prototipo.svg" alt="Código QR que abre el prototipo de Taremi" width="320" height="320">
+              <p>Escanéalo con tu celular</p>
+            </div>
+            <a class="boton boton--borde" href="https://taremi.vercel.app" target="_blank" rel="noopener" data-prototipo>O ábrelo aquí<span class="flecha" aria-hidden="true">↗</span><span class="oculto"> (se abre en otra pestaña)</span></a>
+          </div>
+        </div>
+
+        <div class="form-tarjeta" id="comentarios">
+          <!-- Una sola mascota: la burbuja no se mueve; cambian el gesto y la frase -->
+          <div class="habla" id="habla" tabindex="-1">
+            <svg class="mascota habla__masc" id="habla-masc" viewBox="0 0 200 200" aria-hidden="true" focusable="false" data-mascota>
+              <path d="M34 118C18 126 14 142 24 150" fill="none" stroke="url(#mascota-degradado)" stroke-width="15" stroke-linecap="round"/>
+              <path d="M155 115.4C171 123.4 177 139.4 167 149.4" fill="none" stroke="url(#mascota-degradado)" stroke-width="15" stroke-linecap="round"/>
+              <path d="M100 26C130 24 166 48 170 86C174 130 148 172 104 178C60 184 26 154 20 110C15 64 52 30 100 26Z" fill="url(#mascota-degradado)"/>
+              <ellipse cx="68" cy="56" rx="22" ry="12" transform="rotate(-24 68 56)" fill="#FFFFFF" opacity=".42"/>
+              <ellipse cx="66" cy="114" rx="7.3" ry="4.7" fill="#F2B4C7" opacity=".8"/><ellipse cx="134" cy="114" rx="7.3" ry="4.7" fill="#F2B4C7" opacity=".8"/>
+              <circle cx="80" cy="97" r="9" fill="#02171C"/><circle cx="120" cy="97" r="9" fill="#02171C"/>
+              <circle cx="82.6" cy="94.4" r="3" fill="#FFFFFF"/><circle cx="122.6" cy="94.4" r="3" fill="#FFFFFF"/>
+              <path d="M84 119C93 126 107 126 116 119" fill="none" stroke="#02171C" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+            <p class="burbuja habla__b" id="habla-frase" aria-live="polite">Dos preguntas rápidas: toca lo que aplique y envíalo al final.</p>
+          </div>
+
+          <!-- Contrato con la hoja: docs/Guia_Google_Sheets.md. Los value son el texto que llega -->
+          <form class="form" id="formulario" novalidate>
+            <fieldset class="pregunta">
+              <legend class="titulo-3">¿Para quién haces trámites de salud?</legend>
+              <div class="pregunta__ops">
+                <button type="button" class="pildora" name="para" value="Para mí" aria-pressed="false">Para mí</button>
+                <button type="button" class="pildora" name="para" value="Para mi familia" aria-pressed="false">Para mi familia</button>
+                <button type="button" class="pildora" name="para" value="Por ahora, para nadie" aria-pressed="false" data-excluye>Por ahora, para nadie</button>
+              </div>
+            </fieldset>
+            <fieldset class="pregunta">
+              <legend class="titulo-3">¿Qué se te complica más?</legend>
+              <div class="pregunta__ops">
+                <button type="button" class="pildora" name="complica" value="Conseguir la cita" aria-pressed="false">Conseguir la cita</button>
+                <button type="button" class="pildora" name="complica" value="Las autorizaciones" aria-pressed="false">Las autorizaciones</button>
+                <button type="button" class="pildora" name="complica" value="Reclamar los medicamentos" aria-pressed="false">Reclamar los medicamentos</button>
+                <button type="button" class="pildora" name="complica" value="Que se venza una orden" aria-pressed="false">Que se venza una orden</button>
+                <button type="button" class="pildora" name="complica" value="Acordarme de todo" aria-pressed="false">Acordarme de todo</button>
+                <button type="button" class="pildora" name="complica" value="Los papeles y las carpetas" aria-pressed="false">Los papeles y las carpetas</button>
+                <button type="button" class="pildora" name="complica" value="Perder tiempo en filas y llamadas" aria-pressed="false">Perder tiempo en filas y llamadas</button>
+                <button type="button" class="pildora" name="complica" value="Otra cosa" aria-pressed="false" data-otra>Otra cosa</button>
+              </div>
+            </fieldset>
+
+            <!-- En celular, plegados; en computador, abiertos y sin el botón -->
+            <div class="pliegue">
+              <button type="button" class="pliegue__btn" id="pliegue-btn" aria-expanded="false" aria-controls="pliegue-campos">Escribirme algo más (opcional)<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <div class="pliegue__campos cerrado" id="pliegue-campos">
+                <div class="entrada">
+                  <label for="comentario">¿Quieres contarme más? (opcional)</label>
+                  <textarea id="comentario" name="comentario" rows="4" placeholder="Lo que le cambiarías a Taremi, o lo que se te complica"></textarea>
+                </div>
+                <div class="entrada">
+                  <label for="correo">Tu correo (opcional, solo si quieres respuesta)</label>
+                  <input id="correo" name="correo" type="email" autocomplete="email" aria-describedby="correo-aviso">
+                  <p class="aviso" id="correo-aviso" role="status"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Trampa para robots: fuera de la pantalla, nadie la ve ni la alcanza con el teclado -->
+            <div class="trampa">
+              <input type="text" name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true">
+            </div>
+
+            <div class="form__pie">
+              <p class="secundario form__priv">Lo que escribas solo lo lee Lida para mejorar el proyecto. No escribas datos de salud.</p>
+              <!-- main.js lo vuelve «submit»: sin JS no recarga la página ni manda nada -->
+              <button class="boton boton--solido form__enviar" type="button" id="enviar">Enviar respuestas</button>
+              <p class="aviso" id="envio-aviso" role="status"></p>
+              <noscript><p class="aviso">Para enviar tus respuestas, activa JavaScript.</p></noscript>
+            </div>
+          </form>
+
+          <!-- Después de enviar: lo que la persona mandó (sin el correo) -->
+          <div class="resumen" id="resumen" hidden>
+            <p class="etiqueta resumen__t">Esto le pasé</p>
+            <div class="campos campos--resumen" id="resumen-campos"></div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 

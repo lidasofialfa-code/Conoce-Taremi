@@ -394,4 +394,203 @@
     }, { threshold: 0.6 });
     celebran.forEach(function (m) { alVerse.observe(m); });
   })();
+
+  /* ---------- Sección 5 · La burbuja del formulario ----------
+     Una sola mascota que cambia de gesto y de frase en su sitio:
+     calma al llegar · hola al volver del prototipo · celebra al enviar. */
+  var burbuja = (function () {
+    var masc = document.getElementById('habla-masc');
+    var frase = document.getElementById('habla-frase');
+    if (!masc || !frase) return null;
+    var CARA = '<path d="M100 26C130 24 166 48 170 86C174 130 148 172 104 178C60 184 26 154 20 110C15 64 52 30 100 26Z" fill="url(#mascota-degradado)"/>' +
+      '<ellipse cx="68" cy="56" rx="22" ry="12" transform="rotate(-24 68 56)" fill="#FFFFFF" opacity=".42"/>' +
+      '<ellipse cx="66" cy="114" rx="7.3" ry="4.7" fill="#F2B4C7" opacity=".8"/><ellipse cx="134" cy="114" rx="7.3" ry="4.7" fill="#F2B4C7" opacity=".8"/>';
+    var OJOS = '<circle cx="80" cy="97" r="9" fill="#02171C"/><circle cx="120" cy="97" r="9" fill="#02171C"/>' +
+      '<circle cx="82.6" cy="94.4" r="3" fill="#FFFFFF"/><circle cx="122.6" cy="94.4" r="3" fill="#FFFFFF"/>' +
+      '<path d="M84 119C93 126 107 126 116 119" fill="none" stroke="#02171C" stroke-width="6" stroke-linecap="round"/>';
+    function brazo(d, clase) {
+      return '<path' + (clase ? ' class="' + clase + '"' : '') + ' d="' + d + '" fill="none" stroke="url(#mascota-degradado)" stroke-width="15" stroke-linecap="round"/>';
+    }
+    var GESTOS = {
+      calma: brazo('M34 118C18 126 14 142 24 150') + brazo('M155 115.4C171 123.4 177 139.4 167 149.4') + CARA + OJOS,
+      hola: brazo('M34 118C18 126 14 142 24 150') + brazo('M164 104C180 94 188 78 184 60', 'brazo-hola') + CARA + OJOS,
+      celebra: brazo('M36 104C20 94 12 78 16 60') + brazo('M164 104C180 94 188 78 184 60') + CARA +
+        '<path d="M72 101C77 95 85 95 90 101" fill="none" stroke="#02171C" stroke-width="5" stroke-linecap="round"/>' +
+        '<path d="M110 101C115 95 123 95 128 101" fill="none" stroke="#02171C" stroke-width="5" stroke-linecap="round"/>' +
+        '<path d="M80 117C90 130 110 130 120 117" fill="none" stroke="#02171C" stroke-width="6" stroke-linecap="round"/>'
+    };
+    var FRASES = {
+      calma: 'Dos preguntas rápidas: toca lo que aplique y envíalo al final.',
+      hola: '¿Ya volviste? Cuéntame qué te pareció.',
+      celebra: 'Listo, se lo pasé a Lida. Gracias por contarme.'
+    };
+    /* El mismo <svg> se queda (lo sigue el vigía de mascotas); cambia su dibujo */
+    return function (gesto) {
+      masc.classList.remove('saluda', 'salta');
+      masc.innerHTML = GESTOS[gesto];
+      frase.textContent = FRASES[gesto];
+      if (quieto()) return;
+      void masc.getBoundingClientRect();
+      if (gesto === 'hola') masc.classList.add('saluda');
+      if (gesto === 'celebra') masc.classList.add('salta');
+    };
+  })();
+
+  /* ---------- Sección 5 · El formulario ----------
+     Envío tomado tal cual de docs/version-anterior/main.js. Contrato en
+     docs/Guia_Google_Sheets.md: los value de las píldoras son el texto que llega. */
+  (function formulario() {
+    var DESTINO = 'https://script.google.com/macros/s/AKfycbxWdf-zGiNa1okkiRjsCPnXp3obcW_nfy1-6hBl4OdXNf9zZEVZqxCHlq4zverc0xK-AA/exec';
+    var ESPERA = 15000;
+    var AYUDA_OTRA = 'Cuéntame qué otra cosa se te complica';
+
+    var form = document.getElementById('formulario');
+    var boton = document.getElementById('enviar');
+    if (!form || !boton || !window.fetch) return;
+
+    var comentario = form.elements.comentario;
+    var correo = form.elements.correo;
+    var sitio = form.elements.sitio;
+    var avisoCorreo = document.getElementById('correo-aviso');
+    var avisoEnvio = document.getElementById('envio-aviso');
+    var habla = document.getElementById('habla');
+    var resumen = document.getElementById('resumen');
+    var resumenCampos = document.getElementById('resumen-campos');
+    var pliegueBtn = document.getElementById('pliegue-btn');
+    var pliegue = document.getElementById('pliegue-campos');
+    var ayuda = comentario.getAttribute('placeholder');
+    var TEXTO_BOTON = boton.textContent;
+    var enviando = false, enviado = false, yaVolvio = false;
+
+    /* Píldoras: botones con aria-pressed */
+    function pildoras(nombre) { return Array.prototype.slice.call(form.querySelectorAll('.pildora[name="' + nombre + '"]')); }
+    function marcadas(nombre) {
+      return pildoras(nombre).filter(function (p) { return p.getAttribute('aria-pressed') === 'true'; })
+        .map(function (p) { return p.value; });
+    }
+    form.addEventListener('click', function (e) {
+      var p = e.target.closest('.pildora');
+      if (!p) return;
+      var marca = p.getAttribute('aria-pressed') !== 'true';
+      p.setAttribute('aria-pressed', marca ? 'true' : 'false');
+      /* «Por ahora, para nadie» excluye a las otras dos, y al revés. */
+      if (p.name === 'para' && marca) {
+        var excluye = p.hasAttribute('data-excluye');
+        pildoras('para').forEach(function (otra) {
+          if (otra !== p && otra.hasAttribute('data-excluye') !== excluye) otra.setAttribute('aria-pressed', 'false');
+        });
+      }
+      if (p.hasAttribute('data-otra')) comentario.setAttribute('placeholder', marca ? AYUDA_OTRA : ayuda);
+    });
+
+    /* Pliegue del comentario (solo se ve el botón en celular) */
+    function abrir(si) {
+      pliegueBtn.setAttribute('aria-expanded', si ? 'true' : 'false');
+      pliegue.classList.toggle('cerrado', !si);
+    }
+    pliegueBtn.addEventListener('click', function () { abrir(pliegueBtn.getAttribute('aria-expanded') !== 'true'); });
+
+    /* Al volver del prototipo: una sola vez por visita, y nunca después de enviar */
+    function alVolver() {
+      if (yaVolvio || enviado || document.visibilityState !== 'visible') return;
+      var fue = false;
+      try { fue = sessionStorage.getItem('taremi-fue-al-prototipo') === '1'; } catch (err) { /* sin almacenamiento */ }
+      if (!fue) return;
+      yaVolvio = true;
+      try { sessionStorage.removeItem('taremi-fue-al-prototipo'); } catch (err) { /* sin almacenamiento */ }
+      if (burbuja) burbuja('hola');
+      abrir(true);
+    }
+    document.addEventListener('visibilitychange', alVolver);
+    window.addEventListener('pageshow', alVolver);
+    alVolver();
+
+    function ocupar(valor) {
+      enviando = valor;
+      boton.textContent = valor ? 'Enviando…' : TEXTO_BOTON;
+      if (valor) boton.setAttribute('aria-disabled', 'true');
+      else boton.removeAttribute('aria-disabled');
+    }
+
+    function guardar(datos) {
+      var corte = 'AbortController' in window ? new AbortController() : null;
+      var reloj = window.setTimeout(function () { if (corte) corte.abort(); }, ESPERA);
+      var opciones = { method: 'POST', body: JSON.stringify(datos) }; /* sin encabezados: sin consulta previa */
+      if (corte) opciones.signal = corte.signal;
+
+      function soltar() { window.clearTimeout(reloj); }
+      return fetch(DESTINO, opciones)
+        .then(function (respuesta) { return respuesta.json(); })
+        .then(function (cuerpo) {
+          soltar();
+          if (!cuerpo || cuerpo.ok !== true) throw new Error('no guardado');
+        }, function (error) {
+          soltar();
+          throw error;
+        });
+    }
+
+    /* «Esto le pasé»: solo las filas que llenó, sin el correo */
+    function mostrarResumen(datos) {
+      var filas = [];
+      if (datos.para.length) filas.push(['Para quién', datos.para.join(', ')]);
+      if (datos.complica.length) filas.push(['Qué se te complica', datos.complica.join(', ')]);
+      if (datos.comentario) filas.push(['Tu comentario', '«' + datos.comentario + '»']);
+      resumenCampos.innerHTML = '';
+      filas.forEach(function (f) {
+        var campo = document.createElement('div');
+        campo.className = 'campo';
+        var k = document.createElement('span'); k.className = 'campo__k'; k.textContent = f[0];
+        var v = document.createElement('span'); v.className = 'campo__v'; v.textContent = f[1];
+        campo.appendChild(k); campo.appendChild(v);
+        resumenCampos.appendChild(campo);
+      });
+      resumen.hidden = filas.length === 0;
+    }
+
+    form.addEventListener('submit', function (evento) {
+      evento.preventDefault();
+      if (enviando) return;
+
+      avisoCorreo.textContent = '';
+      avisoEnvio.textContent = '';
+      correo.removeAttribute('aria-invalid');
+
+      var datos = {
+        para: marcadas('para'),
+        complica: marcadas('complica'),
+        comentario: comentario.value.trim(),
+        correo: correo.value.trim(),
+        sitio: sitio.value
+      };
+
+      if (correo.value && !correo.checkValidity()) {
+        abrir(true);
+        correo.setAttribute('aria-invalid', 'true');
+        avisoCorreo.textContent = 'Revisa tu correo: parece que le falta algo.';
+        correo.focus();
+        return;
+      }
+
+      if (!datos.para.length && !datos.complica.length && !datos.comentario && !datos.correo) {
+        avisoEnvio.textContent = 'Marca una opción o escríbeme algo.';
+        return;
+      }
+
+      ocupar(true);
+      guardar(datos).then(function () {
+        enviado = true;
+        form.hidden = true;
+        mostrarResumen(datos);
+        if (burbuja) burbuja('celebra');
+        habla.focus();
+      }, function () {
+        ocupar(false);
+        avisoEnvio.textContent = 'No pude guardarlo. Revisa tu conexión y vuelve a enviar.';
+      });
+    });
+
+    /* En el HTML es «button» para que sin JS no recargue la página. */
+    boton.setAttribute('type', 'submit');
+  })();
 })();

@@ -938,3 +938,97 @@ a:focus-visible { border-radius: var(--r-8); }
   .paso-n::before, .tpaso::before, .tramite__lista li::before, .mascota[data-mascota] { transition: none !important; }
   .mascota.salta { animation: none !important; }
 }
+
+/* ---------- Sección 5 · Pruébalo y comentarios ----------
+   Celular: título y frase → botón → «vuelve con atrás» → tarjeta.
+   Computador: dos columnas; a la izquierda el QR y «O ábrelo aquí». */
+.prueba { background: var(--fondo); }
+.prueba__in { padding-top: var(--s-64); padding-bottom: var(--s-48); }
+.prueba__titulo { margin-top: var(--e-12); }
+.prueba__intro { margin-top: var(--e-16); max-width: 560px; }
+.prueba__cta { width: 100%; margin-top: var(--e-24); }
+.prueba__nota { margin-top: var(--e-12); color: var(--texto-2); }
+.prueba__qr { display: none; }
+
+/* La tarjeta del formulario */
+.form-tarjeta {
+  margin-top: var(--s-48); padding: var(--e-24);
+  border-radius: var(--r-24); background: var(--blanco); box-shadow: var(--borde);
+}
+.habla { display: flex; align-items: flex-end; gap: var(--e-12); border-radius: var(--r-16); }
+.habla__b {
+  flex: 1; min-width: 0; max-width: none; margin: 0;
+  font-size: 18px; line-height: 26px;
+  box-shadow: var(--borde), var(--sombra);
+}
+.form { display: flex; flex-direction: column; }
+.form[hidden] { display: none; }
+.pregunta { min-width: 0; margin: var(--e-24) 0 0; padding: 0; border: 0; }
+.pregunta legend { padding: 0; }
+.pregunta__ops { display: flex; flex-wrap: wrap; gap: var(--e-8); margin-top: var(--e-12); }
+
+/* El comentario y el correo */
+.pliegue { margin-top: var(--e-16); }
+.pliegue__btn {
+  display: inline-flex; align-items: center; gap: var(--e-8); min-height: 44px; padding: 0;
+  border: 0; border-radius: var(--r-8); background: none; cursor: pointer;
+  font-size: 16px; line-height: 24px; font-weight: 700; color: var(--teal);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.pliegue__btn svg { width: 20px; height: 20px; transition: transform var(--t-200) var(--curva); }
+.pliegue__btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.pliegue__campos { margin-top: var(--e-8); }
+.pliegue__campos.cerrado { display: none; }
+.entrada + .entrada { margin-top: var(--e-16); }
+.entrada label { display: block; font-size: 16px; line-height: 24px; font-weight: 700; }
+.entrada textarea, .entrada input {
+  display: block; width: 100%; min-height: 44px; margin-top: var(--e-8); padding: var(--e-8) var(--e-12);
+  border: 1.5px solid var(--texto-2); border-radius: var(--r-8);
+  background: var(--blanco); color: var(--tinta); font: 400 16px/24px var(--f-texto);
+}
+.entrada textarea { resize: vertical; }
+.entrada ::placeholder { color: var(--texto-2); opacity: 1; }
+.entrada input[aria-invalid="true"] { border-color: var(--rojo); }
+
+/* La trampa para robots: fuera de la pantalla, no con display: none */
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.form__pie { margin-top: var(--e-24); padding-top: var(--e-16); box-shadow: inset 0 .5px 0 rgba(2,23,28,.12); }
+.form__priv { color: var(--texto-2); }
+.form__enviar { width: 100%; margin-top: var(--e-16); }
+.form__enviar[aria-disabled="true"] { cursor: progress; }
+
+/* Avisos: vacíos siguen en la página (para que el lector los anuncie), sin alto ni margen */
+.aviso { margin-top: var(--e-8); font-size: 16px; line-height: 24px; color: var(--rojo); }
+.aviso:empty { margin: 0; }
+
+/* Después de enviar */
+.resumen { margin-top: var(--e-24); }
+.resumen__t { margin-bottom: var(--e-8); }
+.resumen[hidden] { display: none; }
+
+@media (min-width: 1024px) {
+  .prueba__in {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-64); align-items: start;
+    padding-top: var(--s-96); padding-bottom: var(--s-64);
+  }
+  .prueba__cel { display: none; }
+  .prueba__qr { display: flex; flex-direction: column; align-items: flex-start; gap: var(--e-24); margin-top: var(--s-32); }
+  .qr {
+    display: flex; flex-direction: column; align-items: center; gap: var(--e-12);
+    max-width: 100%; padding: var(--e-24);
+    border-radius: var(--r-24); background: var(--blanco); box-shadow: var(--borde);
+  }
+  /* 320 px, salvo que la columna no alcance (a 1024 se achica para no desbordar) */
+  .qr img { width: 320px; max-width: 100%; height: auto; }
+  .qr p { font-size: 18px; line-height: 28px; font-weight: 700; text-align: center; }
+  .form-tarjeta { margin-top: 0; padding: var(--s-32); }
+  .pliegue__btn { display: none; }
+  .pliegue__campos, .pliegue__campos.cerrado { display: block; margin-top: 0; }
+  .resumen { margin-top: var(--s-32); }
+  .campos--resumen .campo { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--e-16); align-items: baseline; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pliegue__btn svg { transition: none; }
+}
