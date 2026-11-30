@@ -608,7 +608,13 @@
     }
     function quitarVolver() { barra.classList.remove('volvio'); }
     if (barraVolver) {
-      barraVolver.addEventListener('click', function () { habla.focus({ preventScroll: true }); });
+      /* El salto del ancla corre después del clic y se lleva el foco: se baja desde aquí
+         (scrollIntoView respeta scroll-padding y el scroll-behavior del CSS, también con movimiento reducido) */
+      barraVolver.addEventListener('click', function (e) {
+        e.preventDefault();
+        tarjeta.scrollIntoView();
+        habla.focus({ preventScroll: true });
+      });
     }
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entradas) {

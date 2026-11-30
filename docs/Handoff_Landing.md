@@ -2,6 +2,40 @@
 
 Una entrada por brief, la más reciente arriba: qué cambió, en qué archivos, qué se quitó y qué quedó pendiente.
 
+## Brief 06 · Correcciones de la revisión (30 nov 2026)
+
+**Qué cambió, por parte**
+- **Parte 1 · Enlaces y fechas** (`index.html`): `og:url` y `og:image` pasan a `conocetaremi.vercel.app`. Se agregó el favicon (`taremi-mascota.svg`) y el logo de la barra lleva `width="125"`. Las fechas pasan a diciembre: «desde 22/12», «Fecha: 06/11/2026», «5 días después» y «Jueves · 7:00 a. m.». El Calendario va del lunes vacío (sin número, sin clase y con `aria-hidden`) al 20: hoy es el 6 y la cita el 7. El grep de `nov`, `/11/`, `/10/` y `noviembre` solo encontró `novalidate` y «renovarla».
+- **Parte 2 · Textos** (`index.html`, `main.js`, `styles.css`): están todos los textos del brief, tal cual. La frase de calma cambió en los dos sitios: `#habla-frase` y `FRASES.calma`. Las de hola y celebra no repiten la instrucción, así que no se tocaron. Las ayudas de las dos preguntas (`.pregunta__ayuda`) y la nota del correo (`.entrada__nota`, `#correo-nota`) van en Figtree 16/24 y `--texto-2`. El `aria-describedby` está en cada `fieldset` y en el correo.
+  - El «+»/«✓» de las píldoras es un `<span class="pildora__i" aria-hidden="true">` cuyo signo lo pone el CSS según `aria-pressed`. Así, cuando «Por ahora, para nadie» desmarca a las otras, su ícono vuelve a «+» sin código nuevo. Los `value` no cambian.
+- **Parte 3 · Accesibilidad y comportamiento** (`index.html`, `main.js`, `styles.css`)
+  - Foco: `--foco` nuevo y `--foco-dentro`. Las pestañas y el carril usan `--foco-dentro`, y las dos reglas de `.pildora:focus-visible` van después de las de la píldora.
+  - Portada: `#portada-chat` arranca con `aria-live="off"` y pasa a `"polite"` al tocar un punto. Los puntos subieron a `.portada__cab`, en la línea de «Por hacer · 1 de 3», y los inactivos van al 50 %.
+  - Carrusel: el `aria-label` suma «Usa las flechas para recorrerlas.» solo cuando el carril se puede deslizar.
+  - Vuelta del prototipo: si la tarjeta no está a la vista, `alVolver()` pone `.volvio` en la barra, que cambia el botón por `#barra-volver`. Al tocarlo, la página baja con `scrollIntoView` y el foco va a `#habla`. El ancla no se deja correr sola porque se llevaba el foco. `.volvio` se quita cuando un `IntersectionObserver` ve la tarjeta o cuando se envía el formulario. No tiene transición.
+  - Después de enviar: hay un bloque `#despues` debajo de «Esto le pasé». Muestra «Probar el prototipo» a todo el ancho (en computador, ancho automático) o «Ver el LinkedIn de Lida», según `tocoPrototipo`. Esa variable se pone en `true` en el mismo clic que guarda la marca.
+  - «Revisar documentos», «Ahora no», «Ver qué se envió» y «No me sirve ninguna» pasaron a `<span data-boton>`. Se quitó `button.msj__btn--borde.toca`; `button.msj__link` se queda porque «Esperar dos días más» sigue siendo botón.
+  - La tarjeta del formulario tiene un `h3.oculto` («Cuéntame qué te pareció»). Se borraron `.seccion` y `.pildora.marcada`.
+- **Parte 4:** revisión y esta entrada.
+
+**Valores que no estaban en el brief**
+- Separación de 8 entre el «+»/«✓» y el texto de la píldora. El ícono mide `1em`, para que el texto no salte al cambiar.
+- La nota del correo lleva 4 de separación arriba, como las ayudas.
+- Puntos de la portada: margen `-11px -18px -11px 0` para que la línea siga midiendo 22 px y el punto visible del último quede al borde. El último lleva `justify-items: end` y 18 px de relleno, así queda al borde tanto marcado (28 px) como sin marcar (8 px).
+- Separación de 24 sobre el bloque `#despues`. El enlace al LinkedIn usa el estilo del botón del pliegue (teal, 700, subrayado, 44 de alto).
+- Los `span` de la sección 4 llevan `line-height: 20px`, y los de enlace, relleno `0 8px`, para verse igual que los botones que reemplazan.
+
+**Foco revisado (todo lo enfocable con `box-shadow` propio):** `.boton--borde` («O ábrelo aquí»), `.portada__ver` («Ver cómo funciona» en computador), `.llevar__i` («Qué llevar») y las píldoras repiten su borde antes del foco. Las pestañas de la rama y el carril usan `--foco-dentro`. Los campos (`.entrada input` y `textarea`) usan borde, no sombra, así que el foco general se ve. El botón del pliegue, los puntos, los botones sólidos, el enlace de la barra y el del LinkedIn no tienen sombra propia.
+
+**Revisión (en local, en el navegador del panel)**
+- A 390 × 844 y a 1440 × 900: sin desborde horizontal y sin errores en la consola. La línea de los puntos mide 22 px y el último punto queda al borde de la lista en los dos anchos.
+- Probado con script: el `aria-live` cambia al elegir un punto; el «+»/«✓» funciona, también con «Por ahora, para nadie»; y el `aria-label` del carril cambia con el ancho. Al volver (también arriba, en computador), la barra muestra «¿Me cuentas qué te pareció?». Ese enlace baja a la tarjeta con el foco en `#habla` y se va al ver la tarjeta. Después de enviar sale el botón o el enlace que corresponde. **El envío se probó con un `fetch` falso: no se mandó nada a la hoja.**
+- No se probó: el recorrido real con Tab ni con lector de pantalla, el regreso desde otra pestaña real del prototipo, ni el modo de movimiento reducido.
+
+**Pendiente**
+- `img/marca/vista-previa.png` (1200 × 627): la hace Lida en el lienzo. `og:image` ya apunta a ella (Brief 07).
+- Fuera de este brief: publicar (Brief 07), y el prototipo tiene que subir con sus Briefs 11 y 11b, porque taremi.vercel.app sigue en noviembre. También quedan la pasada de animaciones, la lista de pasos clicable de la sección 4 en computador, una sección 4 más corta en celular y la validación del envío en Apps Script.
+
 ## Brief 05 · Construir la página nueva, parte 2: secciones 4 y 5 (30 nov 2026)
 
 **Qué cambió, por parte**
