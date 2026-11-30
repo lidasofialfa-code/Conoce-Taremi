@@ -20,7 +20,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&family=Outfit:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <!-- Sin JS la barra se queda sólida y con el botón a la vista -->
-  <noscript><style>.barra::before { opacity: 1; } .barra__cta { visibility: visible; opacity: 1; }</style></noscript>
+  <noscript><style>
+    .barra::before { opacity: 1; } .barra__cta { visibility: visible; opacity: 1; }
+    .problema .desorden { display: none; } .problema .ordenado { opacity: 1; visibility: visible; transform: none; }
+    .problema__cierre { opacity: 1; transform: none; } .problema [data-frase] { background-size: 100% 42%; }
+  </style></noscript>
   <script src="main.js" defer></script>
   <!-- Brief 03: analítica de Vercel. Solo en el dominio publicado -->
   <script>
@@ -96,7 +100,81 @@
     </section>
 
     <!-- EL PROBLEMA -->
-    <section id="el-problema" class="problema" aria-labelledby="problema-titulo">
+    <section id="el-problema" class="problema" aria-labelledby="problema-titulo" data-paso="0">
+      <div class="contenedor problema__in">
+        <div class="problema__cab">
+          <p class="etiqueta">El problema</p>
+          <h2 id="problema-titulo" class="titulo-1 problema__titulo">Hoy cada cosa está en un sitio distinto.</h2>
+          <p class="secundario problema__contexto">Sonia lleva los trámites de su mamá, Marta, y de sus hijos, Mateo y Sofía.</p>
+        </div>
+
+        <!-- Los papeles (como llegan) y las filas de Inicio (como quedan). Ocultos: el monólogo lleva el sentido -->
+        <div class="problema__pap" aria-hidden="true">
+          <div class="desorden">
+            <div class="papel papel--hoja" data-papel="0">
+              <p class="hoja__ips">IPS · Laboratorio clínico</p>
+              <p class="hoja__tit">ORDEN DE LABORATORIO</p>
+              <p class="hoja__datos">Paciente: Marta<br>Examen: Perfil lipídico<br>Fecha: 09/10/2026<br>Vigencia: 60 días</p>
+              <div class="hoja__pie">
+                <svg viewBox="0 0 120 40" width="96" height="32" focusable="false"><path d="M4 28c10-18 18-20 16-6s8 4 14-8 6 16 14 6 10-12 18-4 14 2 22-6" fill="none" stroke="#1E3A8A" stroke-width="2" stroke-linecap="round"/></svg>
+                <span>Ayuno de 12 h</span>
+              </div>
+            </div>
+            <div class="papel papel--chat" data-papel="1">
+              <div class="adjunto">
+                <span class="adjunto__pdf">PDF</span>
+                <span class="adjunto__txt"><b>orden_terapia_lenguaje.pdf</b><span>1 página</span></span>
+              </div>
+              <p class="chat__msj">Le envío la orden. Son 12 sesiones.</p>
+              <p class="chat__hora">10:42 a. m.</p>
+            </div>
+            <div class="papel papel--sms" data-papel="2">
+              <span class="sms__icono"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/></svg></span>
+              <span class="sms__txt">
+                <span class="sms__app">Mensajes · hace 3 días</span>
+                <b>891 234</b>
+                <span>IPS: Sofía puede recibir la vacuna de 12 meses desde 24/11. Agende su cita.</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="ordenado">
+            <p class="ordenado__cuenta">Por hacer · 3</p>
+            <div class="fila fila--marta">
+              <span class="fila__avatar">MA</span>
+              <span class="fila__txt"><b>Perfil lipídico</b><span>Agendar la toma · vence en 4 semanas</span></span>
+              <span class="etq etq--pendiente">Pendiente</span>
+            </div>
+            <div class="fila fila--mateo">
+              <span class="fila__avatar">MT</span>
+              <span class="fila__txt"><b>Terapias de lenguaje</b><span>Quedan 12 sesiones · vence en 6 semanas</span></span>
+              <span class="etq etq--pendiente">Pendiente</span>
+            </div>
+            <div class="fila fila--sofia">
+              <span class="fila__avatar">SF</span>
+              <span class="fila__txt"><b>Vacuna de los 12 meses</b><span>Se puede agendar en 3 semanas</span></span>
+              <span class="etq etq--pendiente">Pendiente</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="problema__tx">
+          <p class="monologo">¿<span class="resalta resalta--marta" data-frase="0">La orden del examen de mi mamá</span> todavía sirve? ¿Cuántas <span class="resalta resalta--mateo" data-frase="1">terapias le quedan a Mateo</span>? ¿Cuándo le toca <span class="resalta resalta--sofia" data-frase="2">la vacuna a Sofía</span>?</p>
+          <div class="problema__cierre">
+            <svg class="mascota" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <path d="M34 118C18 126 14 142 24 150" fill="none" stroke="url(#mascota-degradado)" stroke-width="15" stroke-linecap="round"/>
+              <path d="M164 104C180 94 188 78 184 60" fill="none" stroke="url(#mascota-degradado)" stroke-width="15" stroke-linecap="round"/>
+              <path d="M100 26C130 24 166 48 170 86C174 130 148 172 104 178C60 184 26 154 20 110C15 64 52 30 100 26Z" fill="url(#mascota-degradado)"/>
+              <ellipse cx="68" cy="56" rx="22" ry="12" transform="rotate(-24 68 56)" fill="#FFFFFF" opacity=".42"/>
+              <ellipse cx="66" cy="114" rx="7.3" ry="4.7" fill="#F2B4C7" opacity=".8"/><ellipse cx="134" cy="114" rx="7.3" ry="4.7" fill="#F2B4C7" opacity=".8"/>
+              <circle cx="80" cy="97" r="9" fill="#02171C"/><circle cx="120" cy="97" r="9" fill="#02171C"/>
+              <circle cx="82.6" cy="94.4" r="3" fill="#FFFFFF"/><circle cx="122.6" cy="94.4" r="3" fill="#FFFFFF"/>
+              <path d="M84 119C93 126 107 126 116 119" fill="none" stroke="#02171C" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+            <p class="burbuja problema__burbuja">Esas preguntas las respondo yo.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- QUÉ HAGO CONTIGO -->

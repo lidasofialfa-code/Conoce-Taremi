@@ -186,4 +186,38 @@
 
     irA(0);
   })();
+
+  /* ---------- Sección 2 · El problema: todo por umbrales de scroll ----------
+     Cada frase se resalta al llegar a la mitad de la pantalla (y su papel se levanta).
+     Con la tercera ya resaltada, al seguir bajando: filas ordenadas y después el cierre.
+     Es reversible y no depende del tiempo. */
+  (function problema() {
+    var seccion = document.getElementById('el-problema');
+    if (!seccion) return;
+    var frases = seccion.querySelectorAll('[data-frase]');
+    var ORDENA = 64, CIERRA = 128;   /* px que se sigue bajando después de la tercera frase */
+    var pedido = false;
+
+    function calcular() {
+      pedido = false;
+      if (quieto()) { seccion.setAttribute('data-paso', '5'); return; }
+      var mitad = window.innerHeight / 2;
+      var paso = 0;
+      frases.forEach(function (f, i) { if (f.getBoundingClientRect().top < mitad) paso = i + 1; });
+      if (paso === 3) {
+        var y = frases[2].getBoundingClientRect().top;
+        if (y < mitad - CIERRA) paso = 5;
+        else if (y < mitad - ORDENA) paso = 4;
+        /* Respaldo: si ya no se puede bajar más, se completa */
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) paso = 5;
+      }
+      if (seccion.getAttribute('data-paso') !== String(paso)) seccion.setAttribute('data-paso', String(paso));
+    }
+    function pedir() { if (!pedido) { pedido = true; requestAnimationFrame(calcular); } }
+
+    window.addEventListener('scroll', pedir, { passive: true });
+    window.addEventListener('resize', pedir);
+    if (movReducido.addEventListener) movReducido.addEventListener('change', pedir);
+    calcular();
+  })();
 })();

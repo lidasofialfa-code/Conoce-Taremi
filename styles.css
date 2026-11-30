@@ -451,6 +451,123 @@ a:focus-visible { border-radius: var(--r-8); }
   .portada__ver:hover { background: var(--acento-suave); }
 }
 
+/* ---------- Sección 2 · El problema ----------
+   data-paso en la sección: 0 nada · 1-3 frase resaltada y su papel arriba ·
+   4 filas ordenadas · 5 cierre. Lo pone main.js según el scroll. */
+.problema { background: var(--fondo); }
+.problema__in {
+  display: grid; grid-template-areas: "cab" "pap" "tx";
+  padding-top: var(--s-48); padding-bottom: var(--s-64);
+}
+.problema__cab { grid-area: cab; }
+.problema__titulo { margin-top: var(--e-12); }
+.problema__contexto { margin-top: var(--e-16); max-width: 560px; color: var(--texto-2); }
+.problema__pap { grid-area: pap; display: grid; padding: var(--s-32) var(--e-8) 0; }
+.problema__tx { grid-area: tx; }
+
+/* Monólogo y resaltador (anima background-size: es texto que salta de línea) */
+.monologo { margin-top: var(--s-32); max-width: 720px; font: 700 24px/36px var(--f-titulo); }
+.resalta {
+  background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 42%;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  transition: background-size var(--t-300) var(--curva);
+}
+.resalta--marta { background-image: linear-gradient(var(--resalta-marta), var(--resalta-marta)); }
+.resalta--mateo { background-image: linear-gradient(var(--resalta-mateo), var(--resalta-mateo)); }
+.resalta--sofia { background-image: linear-gradient(var(--resalta-sofia), var(--resalta-sofia)); }
+.problema:not([data-paso="0"]) [data-frase="0"],
+.problema:is([data-paso="2"], [data-paso="3"], [data-paso="4"], [data-paso="5"]) [data-frase="1"],
+.problema:is([data-paso="3"], [data-paso="4"], [data-paso="5"]) [data-frase="2"] { background-size: 100% 42%; }
+
+/* Los papeles y las filas comparten celda: desvanecido cruzado simple (versión fina en el Brief 06) */
+.desorden, .ordenado { grid-area: 1 / 1; transition: opacity var(--t-300) var(--curva), transform var(--t-300) var(--curva); }
+.desorden { display: flex; flex-direction: column; }
+.ordenado { display: flex; flex-direction: column; gap: var(--e-8); align-self: center; opacity: 0; transform: translateY(8px); visibility: hidden; }
+.ordenado__cuenta { margin-bottom: var(--e-4); font-size: 16px; line-height: 22px; font-weight: 700; color: var(--texto-2); }
+.problema:is([data-paso="4"], [data-paso="5"]) .desorden { opacity: 0; transform: scale(.98); }
+.problema:is([data-paso="4"], [data-paso="5"]) .ordenado { opacity: 1; transform: none; visibility: visible; }
+
+.papel {
+  position: relative; z-index: 1;
+  box-shadow: var(--sombra);
+  transition: transform var(--t-300) var(--curva-enfatica), opacity var(--t-300) var(--curva);
+}
+.papel + .papel { margin-top: -18px; }
+.papel[data-papel="0"] { align-self: flex-start; transform: rotate(-7deg); }
+.papel[data-papel="1"] { align-self: flex-end; transform: rotate(5deg); }
+.papel[data-papel="2"] { align-self: flex-start; transform: translateX(8px) rotate(-3deg); }
+/* Mientras se resalta una frase, su papel se levanta y los otros se apagan */
+.problema:is([data-paso="1"], [data-paso="2"], [data-paso="3"]) .papel { opacity: .55; }
+.problema[data-paso="1"] .papel[data-papel="0"] { opacity: 1; z-index: 3; transform: translateY(-8px) rotate(-4deg) scale(1.04); }
+.problema[data-paso="2"] .papel[data-papel="1"] { opacity: 1; z-index: 3; transform: translateY(-8px) rotate(2deg) scale(1.04); }
+.problema[data-paso="3"] .papel[data-papel="2"] { opacity: 1; z-index: 3; transform: translateX(8px) translateY(-8px) rotate(-1deg) scale(1.04); }
+
+/* La hoja impresa, con doblez */
+.papel--hoja {
+  width: 226px; padding: var(--e-16) var(--e-16) var(--e-12); border-radius: 4px;
+  background: var(--blanco) linear-gradient(180deg, transparent 0, transparent 47%, rgba(2,23,28,.06) 50%, transparent 53%);
+}
+.hoja__ips { font-size: 10px; line-height: 14px; color: var(--texto-2); }
+.hoja__tit { margin: 6px 0 10px; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .06em; }
+.hoja__datos { font-size: 12px; line-height: 19px; }
+.hoja__pie { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 6px; }
+.hoja__pie span { font-size: 10px; line-height: 14px; color: var(--texto-2); }
+/* La burbuja de chat genérica, con el PDF */
+.papel--chat {
+  width: 236px; padding: var(--e-8); border-radius: var(--r-burbuja-taremi);
+  background: var(--blanco); box-shadow: var(--borde), var(--sombra);
+}
+.adjunto { display: flex; gap: 10px; align-items: center; padding: 6px; border-radius: var(--r-8); background: var(--superficie-suave); }
+.adjunto__pdf {
+  flex: none; display: grid; place-items: center; width: 36px; height: 44px; border-radius: 4px;
+  background: var(--rojo); color: var(--blanco); font-size: 11px; font-weight: 700; letter-spacing: .04em;
+}
+.adjunto__txt { min-width: 0; }
+.adjunto__txt b { display: block; font-size: 12px; line-height: 16px; word-break: break-all; }
+.adjunto__txt span { font-size: 11px; line-height: 15px; color: var(--texto-2); }
+.chat__msj { margin: 6px 2px 0; font-size: 13px; line-height: 18px; }
+.chat__hora { margin: 2px 2px 0; font-size: 10px; line-height: 14px; color: var(--texto-2); text-align: right; }
+/* La notificación de mensaje de texto */
+.papel--sms {
+  display: flex; gap: 10px; width: 300px; padding: var(--e-12); border-radius: 20px;
+  background: var(--blanco); box-shadow: var(--borde), var(--sombra);
+}
+.sms__icono { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--texto-2); }
+.sms__txt { min-width: 0; font-size: 13px; line-height: 18px; }
+.sms__txt > * { display: block; }
+.sms__app { font-size: 11px; line-height: 15px; color: var(--texto-2); }
+
+/* Cierre: entra cuando las filas ya se ordenaron; no saluda */
+.problema__cierre {
+  position: relative; display: flex; align-items: center;
+  min-height: 64px; margin-top: var(--s-32); padding-left: 68px;
+  opacity: 0; transform: translateY(8px);
+  transition: opacity var(--t-300) var(--curva), transform var(--t-300) var(--curva);
+}
+.problema[data-paso="5"] .problema__cierre { opacity: 1; transform: none; }
+.problema__cierre .mascota { position: absolute; left: 0; top: 50%; margin-top: -30px; }
+.problema__burbuja { padding: 14px 18px; font-size: 18px; line-height: 28px; font-weight: 700; }
+
+@media (min-width: 1024px) {
+  .problema__in {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-areas: "cab pap" "tx pap";
+    column-gap: var(--s-64); align-items: start;
+    padding-top: var(--s-96); padding-bottom: var(--s-128);
+  }
+  .problema__pap { padding: var(--e-24) 0 0; align-self: center; }
+  .monologo { font-size: 36px; line-height: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resalta, .desorden, .ordenado, .papel, .problema__cierre { transition: none !important; }
+  /* Estado final, sin el desorden */
+  .problema .desorden { display: none; }
+  .problema .ordenado { opacity: 1; transform: none; visibility: visible; }
+  .problema .problema__cierre { opacity: 1; transform: none; }
+  .problema [data-frase] { background-size: 100% 42%; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .entra, .entra-persona, .toca, .toca::after, .cambia, .escribiendo i,
   .mascota.saluda .brazo-hola, .reclamada .entregas .actual svg { animation: none !important; }
