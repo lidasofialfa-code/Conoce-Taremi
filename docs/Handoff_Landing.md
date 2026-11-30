@@ -2,6 +2,50 @@
 
 Una entrada por brief, la más reciente arriba: qué cambió, en qué archivos, qué se quitó y qué quedó pendiente.
 
+## Brief 04 · Construir la página nueva, parte 1: base, portada y secciones 2 y 3 (30 nov 2026)
+
+**Qué cambió, por parte**
+- **Parte 0:** `docs/version-anterior/` guarda el `index.html`, el `styles.css` y el `main.js` viejos sin cambios. Por decisión de Lida, este commit incluyó también `CLAUDE.md` v6.1, el Brief 04 y `docs/lienzo/`.
+- **Parte 1:** `index.html`, `styles.css` y `main.js` se escribieron desde cero. Las etiquetas `og:` y la analítica de Vercel se copiaron tal cual. `styles.css` tiene todos los tokens en `:root`, la tipografía, la retícula, el anillo de foco, el estado presionado (`.boton--solido`, `.boton--borde` y `.pildora`) y la píldora de opción, que se deja lista para el Brief 05. La barra es `fixed` y su fondo sólido es un `::before`, así solo anima la opacidad. En celular, el botón de la barra se muestra con un `IntersectionObserver` sobre `#portada-cta`; mientras está oculto lleva `visibility: hidden`, así tampoco recibe el foco del teclado. El pie tiene la bola del brief y sus enlaces dicen que abren otra pestaña. Se agregaron un enlace «Saltar al contenido» y un `<noscript>` que deja la barra sólida y la sección 2 en su estado final.
+- **Parte 2 · Portada:** las tres filas están apiladas en una sola celda y se funden en 0,8 s. `main.js` arma el chat de cada momento con los tiempos de `irA()` del lienzo: 450, 800, 2000, 2350, 2800, 3600 y 6800 ms, y el cambio de momento a los 7400. Losartán es una sola tarjeta que pasa a `.reclamada` a los 2350 ms: cambian el título y la frase, el punto se vuelve verde con chulo y el botón se recoge en 200 ms. La rotación se detiene al elegir un punto o cuando entra el foco en la portada. Si la portada está fuera de la pantalla, tampoco cambia de momento. Con movimiento reducido se ve el momento completo, quieto.
+- **Parte 3 · Sección 2:** `data-paso` (de 0 a 5) cambia con el scroll y es reversible. Cada frase se resalta cuando su borde superior pasa la mitad de la pantalla. Las filas se ordenan 64 px después de la tercera frase y el cierre entra a los 128 px. Si ya no se puede bajar más, se completa. Los papeles y las filas comparten una celda de la cuadrícula y se funden entre sí en 300 ms.
+- **Parte 4 · Sección 3:** cuatro tarjetas en `<ul>` con fragmentos en HTML marcados `aria-hidden`. En celular, el carrusel usa `scroll-snap`. El carril recibe el foco solo cuando se puede deslizar, y entonces las flechas avanzan una tarjeta. La pista de puntos sigue a la tarjeta visible.
+
+**Valores del lienzo pasados a la retícula y a los tokens**
+- Bola de la portada: en el lienzo se mide con `left`. Aquí se pasó a `right`, para que quede pegada al borde derecho en cualquier ancho. En celular: 420 × 409, `right: -180px`, `top: -100px` (sale de `left` 150 a 390 px). En computador: 990 × 963, `right: -370px`, `top: -230px` (sale de `left` 660 a 1280 px). Entre 390 y 1023 queda la posición de celular.
+- Rellenos verticales de las secciones: portada 32/64 en celular y 64/96 en computador (en el lienzo eran 40/56 y 64/96), más el alto de la barra (76). Secciones 2 y 3: 48/64 en celular y 96/128 en computador.
+- Columnas de la portada: separación de 64 (en el lienzo era 56).
+- Tarjetas de la sección 3: relleno de 24 en celular y 32 en computador (en el lienzo, 20 y 40). Separación de 64 sobre la cuadrícula en computador (en el lienzo, 56).
+- Duraciones: las entradas de mensajes, la salida del chat, el resaltador y el desvanecido cruzado de la sección 2 van en 300 ms, sin `filter: blur`. En el lienzo duraban entre 0,7 y 1 s y usaban desenfoque, que `CLAUDE.md` no permite. Quedaron como en el lienzo, porque el brief lo pide: la fusión de filas (0,8 s), el toque y la onda (0,5 y 0,7 s), el «pop» del chulo y los puntos de «escribiendo».
+- Se dejaron como en el lienzo, fuera de la escala: el pie (relleno 40/32 en celular y 48/40 en computador, porque el brief pide el del lienzo), el margen de 28 sobre los botones de la portada, el de 20 bajo la bajada y entre la lista y el chat, y el `padding-left` de 68 del chat.
+
+**Decisiones que no estaban en el brief ni en `CLAUDE.md`**
+- Todos los «Probar el prototipo» abren otra pestaña, con ↗ y el texto oculto. Al tocarlos se guarda `taremi-fue-al-prototipo` en `sessionStorage`, que es la marca que usará la sección 5 (Brief 05).
+- Mascota de la portada: 56 px, como dice `CLAUDE.md` (en el lienzo medía 64). Saluda solo la primera vez que aparece en la carga de la página; en los siguientes momentos entra con el mismo dibujo, sin agitar el brazo.
+- Mascota del cierre de la sección 2: el dibujo del lienzo, con el brazo arriba y quieto.
+- Mascota de la tarjeta 3: 36 px y gesto «atenta», como en el lienzo, porque es parte del fragmento de interfaz.
+- Las filas de la portada no son botones: los que eligen el momento son los puntos. Así no hay controles ocultos apilados.
+- Los puntos de «escribiendo» van con `aria-hidden`, para que el lector de pantalla no los anuncie en cada momento.
+- Títulos de las tarjetas de la sección 3: se usó Título 3 (Figtree 700 20/26 y 24/30). El lienzo usaba Outfit 22/28 y 28/34.
+- Fragmentos de interfaz (filas, burbujas, calendario, documentos, papeles): llevan los tamaños de letra del prototipo que trae el lienzo (17/22, 15/20, 14, 13, 12, 11 y 10 px). No se pasaron a la escala de la landing, porque son copias de los componentes de la app.
+- El ícono de advertencia de «Esto entendí» usa `#F5B301`, que viene del lienzo y no está en los tokens. Va escrito en el SVG.
+- No se copió la «hoja» blanca con radio 32 y sombra que en el lienzo envuelve las secciones 2 y 3: la sombra solo va en lo que flota. Las secciones van sobre `--fondo`.
+- Pie: se usó el degradado de la portada invertido, como dice `CLAUDE.md` (en px en celular y en % en computador). El lienzo usa otras paradas (0 / 20 / 46 %) y un brillo radial en la esquina.
+
+**Revisión (una pasada por parte, en local, a 390, 768 y 1280)**
+- Sin desborde horizontal ni errores en la consola.
+- Botón de la barra en celular: aparece cuando el de la portada pasa bajo la barra y se va al volver arriba. La primera versión fallaba con el scroll suave; se corrigió.
+- Portada: los puntos cambian el momento y detienen la rotación. En Losartán no se ve el botón atenuado.
+- Sección 2: los pasos 0 → 5 avanzan y retroceden con el scroll.
+- Carrusel: la flecha derecha avanza una tarjeta y la pista se actualiza. En computador el carril no recibe foco.
+- No se probó con lector de pantalla, ni en un celular real, ni con movimiento reducido activado en el sistema (sí está el CSS y la rama de `main.js`).
+
+**Pendiente**
+- **Sin comprobar:** Marta tiene «8 documentos» en la tarjeta 2, como en el lienzo. Podría ser 9.
+- A 768 la portada usa la maqueta de celular, como pide el lienzo: el botón principal ocupa todo el ancho (736 px). Conviene mirarlo en la revisión.
+- En la tarjeta 3, en celular, las píldoras más largas del menú del + quedan recortadas por la izquierda. Es igual en el lienzo.
+- Secciones 4 y 5 (Brief 05). La pasada de animaciones, entre ellas el toque con onda y el desvanecido de la sección 2 (Brief 06). La vista previa y la publicación (Brief 07).
+
 ## Brief 03b · Píldoras de opción, avisos y un texto del formulario (14 nov 2026)
 
 **Qué cambió**

@@ -220,4 +220,45 @@
     if (movReducido.addEventListener) movReducido.addEventListener('change', pedir);
     calcular();
   })();
+
+  /* ---------- Sección 3 · Carrusel (solo celular) ----------
+     scroll-snap hace el trabajo; aquí solo: la pista de puntos y que el carril
+     reciba foco (y responda a las flechas) únicamente cuando se puede deslizar. */
+  (function carrusel() {
+    var carril = document.getElementById('carril');
+    if (!carril) return;
+    var tarjetas = carril.querySelectorAll('.tarjeta');
+    var puntos = document.querySelectorAll('.pista i');
+    var pedido = false;
+
+    function desliza() { return carril.scrollWidth > carril.clientWidth + 1; }
+    function actual() {
+      var x = carril.scrollLeft, mejor = 0, dist = Infinity;
+      tarjetas.forEach(function (t, i) {
+        var d = Math.abs(t.offsetLeft - tarjetas[0].offsetLeft - x);
+        if (d < dist) { dist = d; mejor = i; }
+      });
+      if (x + carril.clientWidth >= carril.scrollWidth - 2) mejor = tarjetas.length - 1;
+      return mejor;
+    }
+    function pintar() {
+      pedido = false;
+      var k = actual();
+      puntos.forEach(function (p, i) { p.classList.toggle('activo', i === k); });
+    }
+    function ajustar() {
+      if (desliza()) carril.setAttribute('tabindex', '0');
+      else carril.removeAttribute('tabindex');
+    }
+    /* Flechas: una tarjeta por toque */
+    carril.addEventListener('keydown', function (e) {
+      if (!desliza() || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+      e.preventDefault();
+      var k = Math.max(0, Math.min(tarjetas.length - 1, actual() + (e.key === 'ArrowRight' ? 1 : -1)));
+      carril.scrollTo({ left: tarjetas[k].offsetLeft - tarjetas[0].offsetLeft, behavior: quieto() ? 'auto' : 'smooth' });
+    });
+    carril.addEventListener('scroll', function () { if (!pedido) { pedido = true; requestAnimationFrame(pintar); } }, { passive: true });
+    window.addEventListener('resize', ajustar);
+    ajustar();
+  })();
 })();

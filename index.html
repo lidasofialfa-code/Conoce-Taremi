@@ -179,6 +179,139 @@
 
     <!-- QUÉ HAGO CONTIGO -->
     <section id="que-hago-contigo" class="hago" aria-labelledby="hago-titulo">
+      <div class="contenedor hago__in">
+        <p class="etiqueta">Qué hago contigo</p>
+        <h2 id="hago-titulo" class="titulo-1 hago__titulo">Yo me acuerdo de todo. Tú solo confirmas.</h2>
+
+        <!-- En celular es un carrusel: se recorre con el dedo y, con el foco en él, con las flechas -->
+        <div class="carril" id="carril" tabindex="0" role="region" aria-label="Cuatro cosas que hago contigo. Usa las flechas para recorrerlas.">
+          <ul class="carril__lista" role="list">
+            <!-- 1 · Calendario -->
+            <li class="tarjeta">
+              <div class="tarjeta__tx">
+                <h3 class="titulo-3">Lo agendado, a la vista.</h3>
+                <p class="tarjeta__frase">Cada cita queda en el Calendario. El día antes, la subo a Inicio.</p>
+              </div>
+              <div class="tarjeta__fr" aria-hidden="true">
+                <div class="fr fr--cal">
+                  <div class="cal">
+                    <span class="cal__dia-sem">L</span><span class="cal__dia-sem">M</span><span class="cal__dia-sem">M</span><span class="cal__dia-sem">J</span><span class="cal__dia-sem">V</span><span class="cal__dia-sem">S</span><span class="cal__dia-sem">D</span>
+                    <span class="cal__d cal__d--pasado">2</span><span class="cal__d cal__d--pasado">3</span><span class="cal__d cal__d--pasado">4</span><span class="cal__d cal__d--pasado">5</span><span class="cal__d cal__d--pasado">6</span><span class="cal__d cal__d--pasado">7</span>
+                    <span class="cal__d cal__d--hoy">8</span>
+                    <span class="cal__d cal__d--cita">9<i></i></span>
+                    <span class="cal__d">10</span><span class="cal__d">11</span><span class="cal__d">12</span><span class="cal__d">13</span><span class="cal__d">14</span><span class="cal__d">15</span>
+                    <span class="cal__d">16</span><span class="cal__d">17</span><span class="cal__d">18</span><span class="cal__d">19</span><span class="cal__d">20</span><span class="cal__d">21</span><span class="cal__d">22</span>
+                  </div>
+                  <p class="fr__rotulo">Por hacer</p>
+                  <div class="fila fila--sofia">
+                    <span class="fila__avatar">SF</span>
+                    <span class="fila__txt">
+                      <span class="fila__linea"><b>Control pediátrico</b><span class="etq etq--manana">Mañana</span></span>
+                      <span>Ver qué llevar</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- 2 · Todos los documentos -->
+            <li class="tarjeta">
+              <div class="tarjeta__tx">
+                <h3 class="titulo-3">Todo queda guardado, por consulta.</h3>
+                <p class="tarjeta__frase">Cada documento va con la consulta de la que salió.</p>
+              </div>
+              <div class="tarjeta__fr" aria-hidden="true">
+                <div class="fr fr--docs">
+                  <div class="docs__cab">
+                    <span class="fila__avatar docs__avatar">MA</span>
+                    <span class="docs__quien"><b>Marta</b><span>8 documentos</span></span>
+                  </div>
+                  <div class="docs__consulta">
+                    <div class="docs__consulta-cab">
+                      <span class="docs__quien"><b>Lesión de muñeca</b><span>Urgencias · 3 documentos</span></span>
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 15 6-6 6 6"/></svg>
+                    </div>
+                    <div class="docs__cuerpo">
+                      <p class="docs__grupo">Urgencias</p>
+                      <div class="docs__linea">
+                        <i class="docs__traza"></i>
+                        <span class="doc"><i class="doc__punto"></i><span class="doc__nombre">Epicrisis de urgencias</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span>
+                        <span class="doc"><i class="doc__punto"></i><span class="doc__nombre">Resultado de radiografía</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span>
+                        <span class="doc"><i class="doc__punto"></i><span class="doc__nombre">Autorización de terapia física</span><span class="etq-completado">Completado</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- 3 · El menú del + -->
+            <li class="tarjeta">
+              <div class="tarjeta__tx">
+                <h3 class="titulo-3">Tráemelo como te llegue.</h3>
+                <p class="tarjeta__frase">Una foto, un PDF, un mensaje o tu correo. Si falta una hoja, te aviso.</p>
+              </div>
+              <div class="tarjeta__fr" aria-hidden="true">
+                <div class="fr fr--mas">
+                  <div class="mas">
+                    <span class="mas__op"><span class="mas__txt">Buscar en mi correo</span><span class="mas__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span></span>
+                    <span class="mas__op"><span class="mas__txt">Pegar texto de WhatsApp</span><span class="mas__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.3-4.2A8 8 0 1 1 20 11.5z"/><line x1="8.5" y1="10" x2="15.5" y2="10"/><line x1="8.5" y1="13.5" x2="13" y2="13.5"/></svg></span></span>
+                    <span class="mas__op"><span class="mas__txt">Subir un PDF o una foto</span><span class="mas__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6"/><path d="M9.5 13.5 12 11l2.5 2.5"/></svg></span></span>
+                    <span class="mas__op mas__op--principal"><span class="mas__txt">Escanear una orden</span><span class="mas__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></span></span>
+                  </div>
+                  <div class="aviso-hoja">
+                    <!-- Mascota atenta: la única de la sección -->
+                    <svg class="aviso-hoja__masc" viewBox="0 0 200 200" width="36" height="36" focusable="false">
+                      <path d="M34 118C18 126 14 142 24 150" fill="none" stroke="url(#mascota-degradado)" stroke-width="15" stroke-linecap="round"/>
+                      <path d="M157.5 112C171.5 110 183.5 102 189.5 88" fill="none" stroke="url(#mascota-degradado)" stroke-width="15" stroke-linecap="round"/>
+                      <path d="M100 26C130 24 166 48 170 86C174 130 148 172 104 178C60 184 26 154 20 110C15 64 52 30 100 26Z" fill="url(#mascota-degradado)"/>
+                      <ellipse cx="68" cy="56" rx="22" ry="12" transform="rotate(-24 68 56)" fill="#FFFFFF" opacity=".42"/>
+                      <ellipse cx="70" cy="115" rx="7.3" ry="4.7" fill="#F2B4C7" opacity=".8"/><ellipse cx="138" cy="115" rx="7.3" ry="4.7" fill="#F2B4C7" opacity=".8"/>
+                      <path d="M72 81C79 80 86 77 92 71" fill="none" stroke="#02171C" stroke-width="6" stroke-linecap="round"/>
+                      <path d="M116 71C122 77 129 80 136 81" fill="none" stroke="#02171C" stroke-width="6" stroke-linecap="round"/>
+                      <circle cx="84" cy="98" r="9" fill="#02171C"/><circle cx="124" cy="98" r="9" fill="#02171C"/>
+                      <circle cx="86.6" cy="95.4" r="3" fill="#FFFFFF"/><circle cx="126.6" cy="95.4" r="3" fill="#FFFFFF"/>
+                      <path d="M95 121L111 121" fill="none" stroke="#02171C" stroke-width="6" stroke-linecap="round"/>
+                    </svg>
+                    <p>Historia clínica de Marta, hoja 1. Dice «página 1 de 2»: te falta la hoja 2.</p>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- 4 · Esto entendí -->
+            <li class="tarjeta">
+              <div class="tarjeta__tx">
+                <h3 class="titulo-3">Antes de guardar, te digo qué entendí.</h3>
+                <p class="tarjeta__frase">Si algo no está claro, te pregunto. Nunca asigno nada en silencio.</p>
+              </div>
+              <div class="tarjeta__fr" aria-hidden="true">
+                <div class="fr fr--entendi">
+                  <b class="entendi__tit">Esto entendí</b>
+                  <div>
+                    <div class="entendi__dato">
+                      <span class="entendi__par"><span class="entendi__k">Cuándo</span><span>En 3 días · 3:00 p. m.</span></span>
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#04781B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div class="entendi__dato entendi__dato--duda">
+                      <span class="entendi__par"><span class="entendi__k">Para quién</span><span>El mensaje no dice el nombre.</span></span>
+                      <svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><circle cx="12" cy="12" r="9" fill="#F5B301"/><path d="M12 8v5M12 16h.01" stroke="#02171C" stroke-width="2" stroke-linecap="round"/></svg>
+                    </div>
+                  </div>
+                  <p class="entendi__pregunta">Por ser pediatría, ¿es de Mateo o de Sofía?</p>
+                  <div class="entendi__ops">
+                    <span class="entendi__op"><span class="entendi__av" style="background:var(--sonia)">SO</span>Tú</span>
+                    <span class="entendi__op"><span class="entendi__av" style="background:var(--sofia)">SF</span>Sofía</span>
+                    <span class="entendi__op"><span class="entendi__av" style="background:var(--mateo)">MT</span>Mateo</span>
+                    <span class="entendi__op"><span class="entendi__av" style="background:var(--marta)">MA</span>Marta</span>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <p class="pista" aria-hidden="true"><i class="activo"></i><i></i><i></i><i></i><span>Desliza para ver las 4</span></p>
+      </div>
     </section>
 
     <section id="un-tramite">
