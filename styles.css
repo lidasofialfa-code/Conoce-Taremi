@@ -456,9 +456,12 @@ a:focus-visible { border-radius: var(--r-8); }
    4 filas ordenadas · 5 cierre. Lo pone main.js según el scroll. */
 .problema { background: var(--fondo); }
 .problema__in {
-  display: grid; grid-template-areas: "cab" "pap" "tx";
+  /* Celular: título → monólogo → papeles → cierre (los papeles debajo, para que
+     se vean cuando se levantan mientras se lee el monólogo) */
+  display: grid; grid-template-areas: "cab" "tx" "pap" "cierre";
   padding-top: var(--s-48); padding-bottom: var(--s-64);
 }
+.problema__cierre { grid-area: cierre; }
 .problema__cab { grid-area: cab; }
 .problema__titulo { margin-top: var(--e-12); }
 .problema__contexto { margin-top: var(--e-16); max-width: 560px; color: var(--texto-2); }
@@ -551,7 +554,8 @@ a:focus-visible { border-radius: var(--r-8); }
 @media (min-width: 1024px) {
   .problema__in {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    grid-template-areas: "cab pap" "tx pap";
+    grid-template-areas: "cab pap" "tx pap" "cierre pap";
+    grid-template-rows: auto auto 1fr;
     column-gap: var(--s-64); align-items: start;
     padding-top: var(--s-96); padding-bottom: var(--s-128);
   }

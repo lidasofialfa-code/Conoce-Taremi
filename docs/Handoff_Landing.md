@@ -40,6 +40,12 @@ Una entrada por brief, la más reciente arriba: qué cambió, en qué archivos, 
 - Carrusel: la flecha derecha avanza una tarjeta y la pista se actualiza. En computador el carril no recibe foco.
 - No se probó con lector de pantalla, ni en un celular real, ni con movimiento reducido activado en el sistema (sí está el CSS y la rama de `main.js`).
 
+**Cambios de Lida después del cierre (fuera del brief; commit aparte)**
+- **Sección 2 en celular (< 1024):** el orden es título y frase → monólogo → papeles (que se vuelven filas) → cierre de Taremi. Así los papeles quedan debajo del monólogo y se ven cuando se levantan. El HTML sigue ese orden: `.problema__tx` (solo el monólogo), `.problema__pap` y `.problema__cierre`, que ahora es hermano y tiene su propia área en la cuadrícula. En computador se ve igual que antes: las áreas son `"cab pap" "tx pap" "cierre pap"` con filas `auto auto 1fr`. La copia `docs/lienzo/S2-2-celular.dc.html` tiene el orden viejo; manda este cambio.
+- Por ese orden, en `main.js` el cierre (paso 5) entra solo si además ya está en pantalla, a 64 px o más del borde de abajo. En celular va debajo de los papeles y, sin esto, entraría sin verse.
+- **Pie:** el texto dice ahora «Taremi es un proyecto de diseño UX/UI de Lida Alfonso, construido con Claude Code · Bootcamp UX/UI de BIT, 2026.» No lleva enlace a BIT.
+- Revisión a 390 y 1280: los pasos 0 → 5 avanzan y retroceden con el scroll, sin desborde y sin errores en la consola.
+
 **Pendiente**
 - **Sin comprobar:** Marta tiene «8 documentos» en la tarjeta 2, como en el lienzo. Podría ser 9.
 - A 768 la portada usa la maqueta de celular, como pide el lienzo: el botón principal ocupa todo el ancho (736 px). Conviene mirarlo en la revisión.

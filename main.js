@@ -195,6 +195,7 @@
     var seccion = document.getElementById('el-problema');
     if (!seccion) return;
     var frases = seccion.querySelectorAll('[data-frase]');
+    var cierre = seccion.querySelector('.problema__cierre');
     var ORDENA = 64, CIERRA = 128;   /* px que se sigue bajando después de la tercera frase */
     var pedido = false;
 
@@ -206,7 +207,9 @@
       frases.forEach(function (f, i) { if (f.getBoundingClientRect().top < mitad) paso = i + 1; });
       if (paso === 3) {
         var y = frases[2].getBoundingClientRect().top;
-        if (y < mitad - CIERRA) paso = 5;
+        /* El cierre entra solo si ya está en pantalla (en celular va debajo de los papeles) */
+        var cierreTop = cierre ? cierre.getBoundingClientRect().top : 0;
+        if (y < mitad - CIERRA && cierreTop < window.innerHeight - 64) paso = 5;
         else if (y < mitad - ORDENA) paso = 4;
         /* Respaldo: si ya no se puede bajar más, se completa */
         if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) paso = 5;
