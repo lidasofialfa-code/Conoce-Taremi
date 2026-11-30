@@ -191,8 +191,8 @@
      Celular (cambio de Lida): arranca cuando el título de la sección llega arriba,
      bajo la barra, para que el desorden se alcance a ver antes de ordenarse. Desde
      ahí, cada tramo que se baja resalta una frase y levanta su papel.
-     Computador (como en el brief): cada frase se resalta al cruzar la mitad de la
-     pantalla; las filas, 64 px después de la tercera, y el cierre, 128 px después.
+     Computador: cada frase se resalta al cruzar el 60 % de la pantalla (el brief decía la
+     mitad; Lida lo adelantó); las filas, 64 px después de la tercera, y el cierre, 128 px después.
      En los dos, el cierre entra solo si ya está en pantalla. Es reversible y no
      depende del tiempo. */
   (function problema() {
@@ -212,6 +212,7 @@
     var ordenado = seccion.querySelector('.ordenado');
     /* Computador: px que se sigue bajando después de que la tercera frase cruza la mitad */
     var ORDENA = 64, CIERRA = 128;
+    var LINEA_COMPUTADOR = 0.6;
     var pedido = false;
 
     function pasoCelular() {
@@ -225,7 +226,9 @@
       return { paso: paso, cierra: puede && centroGrupo <= centroVisible };
     }
     function pasoComputador() {
-      var mitad = window.innerHeight / 2;
+      /* Línea de arranque al 60 % de la pantalla (antes, 50 %): pedido de Lida para que el
+         cambio a filas se vea completo */
+      var mitad = window.innerHeight * LINEA_COMPUTADOR;
       var paso = 0;
       frases.forEach(function (f, i) { if (f.getBoundingClientRect().top < mitad) paso = i + 1; });
       var y = frases[2].getBoundingClientRect().top;
