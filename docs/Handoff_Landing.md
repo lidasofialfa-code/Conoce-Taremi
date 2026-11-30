@@ -81,7 +81,7 @@ Una entrada por brief, la más reciente arriba: qué cambió, en qué archivos, 
 - **Sección 5 más compacta en computador** (mismo commit), para que quepa en una pantalla de 800 px de alto:
   - El QR mide 240 (antes 320) y la caja se ajusta a él. Con eso, a 1024 ya no se achica.
   - El comentario y el correo van plegados bajo «Escribirme algo más (opcional)» también en computador, y se quitó la regla que los abría. Al volver del prototipo se abren solos en los dos anchos (la lógica ya era la misma).
-  - El comentario tiene `rows="3"`. Es un atributo del HTML, así que **también cambió en celular** (antes, 4).
+  - El comentario tiene `rows="3"`. Es un atributo del HTML, así que **también cambió en celular** (antes, 4). Lida lo confirmó: 3 líneas en los dos anchos.
   - No cambiaron los tamaños de letra ni de las píldoras.
   - Medido a 1280 × 800, con la sección arriba de la pantalla: la etiqueta queda en y = 96, bajo la barra, y la tarjeta termina en y = 796. Con el comentario abierto ya no cabe (termina en 1018).
 - Revisión en local, a 390, 1024 y 1280: los pasos 1 → 6 se iluminan en orden, sin desborde ni errores en la consola.
