@@ -166,7 +166,7 @@ a:focus-visible { border-radius: var(--r-8); }
 
 /* Píldora de opción (componente «Opción») */
 .pildora {
-  display: inline-flex; align-items: center; justify-content: center;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--e-8);
   min-height: 36px; padding: 0 16px; position: relative;
   border: 0; border-radius: var(--r-pildora);
   background: var(--blanco); color: var(--tinta);
@@ -174,6 +174,10 @@ a:focus-visible { border-radius: var(--r-8); }
   font: 400 16px/22px var(--f-texto);
   transition: background-color var(--t-100) var(--curva), transform var(--t-100) var(--curva);
 }
+/* «+» sin marcar, «✓» marcada (solo de la landing); el estado lo anuncia aria-pressed */
+.pildora__i { flex: none; width: 1em; text-align: center; }
+.pildora__i::before { content: "+"; }
+.pildora[aria-pressed="true"] .pildora__i::before { content: "✓"; }
 .pildora::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
 .pildora[aria-pressed="true"], .pildora.marcada { background: var(--tinta); color: var(--blanco); font-weight: 700; box-shadow: none; }
 .pildora:active { background: var(--acento-suave); transform: scale(.96); }
@@ -1000,6 +1004,7 @@ button.msj__btn--borde.toca, button.msj__link.toca { --onda: rgba(2,23,28,.16); 
 .form[hidden] { display: none; }
 .pregunta { min-width: 0; margin: var(--e-24) 0 0; padding: 0; border: 0; }
 .pregunta legend { padding: 0; }
+.pregunta__ayuda { margin-top: var(--e-4); color: var(--texto-2); }
 .pregunta__ops { display: flex; flex-wrap: wrap; gap: var(--e-8); margin-top: var(--e-12); }
 
 /* El comentario y el correo */
@@ -1022,6 +1027,7 @@ button.msj__btn--borde.toca, button.msj__link.toca { --onda: rgba(2,23,28,.16); 
   background: var(--blanco); color: var(--tinta); font: 400 16px/24px var(--f-texto);
 }
 .entrada textarea { resize: vertical; }
+.entrada__nota { margin-top: var(--e-4); color: var(--texto-2); }
 .entrada ::placeholder { color: var(--texto-2); opacity: 1; }
 .entrada input[aria-invalid="true"] { border-color: var(--rojo); }
 

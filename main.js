@@ -499,7 +499,7 @@
         '<path d="M80 117C90 130 110 130 120 117" fill="none" stroke="#02171C" stroke-width="6" stroke-linecap="round"/>'
     };
     var FRASES = {
-      calma: 'Dos preguntas rápidas: toca lo que aplique y envíalo al final.',
+      calma: 'Dos preguntas rápidas y me ayudas a mejorar.',
       hola: '¿Ya volviste? Cuéntame qué te pareció.',
       celebra: 'Listo, se lo pasé a Lida. Gracias por contarme.'
     };
