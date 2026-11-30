@@ -8,10 +8,13 @@
   var movReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
   function quieto() { return movReducido.matches; }
 
-  /* ---------- Marca de ida al prototipo (la usa la sección 5) ---------- */
+  /* ---------- Marca de ida al prototipo (la usa la sección 5) ----------
+     tocoPrototipo dura toda la visita; la marca de sessionStorage se borra al volver */
+  var tocoPrototipo = false;
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-prototipo]');
     if (!a) return;
+    tocoPrototipo = true;
     try { sessionStorage.setItem('taremi-fue-al-prototipo', '1'); } catch (err) { /* sin almacenamiento */ }
   });
 
@@ -171,7 +174,11 @@
 
     /* Elegir a mano detiene la rotación */
     puntos.forEach(function (p, i) {
-      p.addEventListener('click', function () { automatico = false; irA(i); });
+      p.addEventListener('click', function () {
+        automatico = false;
+        chat.setAttribute('aria-live', 'polite'); /* elegido a mano: ahora sí se anuncia */
+        irA(i);
+      });
     });
     /* El foco dentro de la portada también la detiene */
     seccion.addEventListener('focusin', function () { automatico = false; });
@@ -283,9 +290,15 @@
       var k = actual();
       puntos.forEach(function (p, i) { p.classList.toggle('activo', i === k); });
     }
+    var ETIQUETA = 'Cuatro cosas que hago contigo.';
     function ajustar() {
-      if (desliza()) carril.setAttribute('tabindex', '0');
-      else carril.removeAttribute('tabindex');
+      if (desliza()) {
+        carril.setAttribute('tabindex', '0');
+        carril.setAttribute('aria-label', ETIQUETA + ' Usa las flechas para recorrerlas.');
+      } else {
+        carril.removeAttribute('tabindex');
+        carril.setAttribute('aria-label', ETIQUETA);
+      }
     }
     /* Flechas: una tarjeta por toque */
     carril.addEventListener('keydown', function (e) {
@@ -535,6 +548,9 @@
     var habla = document.getElementById('habla');
     var resumen = document.getElementById('resumen');
     var resumenCampos = document.getElementById('resumen-campos');
+    var despues = document.getElementById('despues');
+    var despuesPrototipo = document.getElementById('despues-prototipo');
+    var despuesLinkedin = document.getElementById('despues-linkedin');
     var pliegueBtn = document.getElementById('pliegue-btn');
     var pliegue = document.getElementById('pliegue-campos');
     var ayuda = comentario.getAttribute('placeholder');
@@ -579,6 +595,27 @@
       try { sessionStorage.removeItem('taremi-fue-al-prototipo'); } catch (err) { /* sin almacenamiento */ }
       if (burbuja) burbuja('hola');
       abrir(true);
+      /* La burbuja cambia en la sección 5: si la tarjeta no está a la vista, la barra invita a bajar */
+      if (!tarjetaALaVista()) barra.classList.add('volvio');
+    }
+
+    /* Enlace de la barra «¿Me cuentas qué te pareció?»: baja a la tarjeta (el ancla) y pone el foco en la burbuja */
+    var tarjeta = document.getElementById('comentarios');
+    var barraVolver = document.getElementById('barra-volver');
+    function tarjetaALaVista() {
+      var r = tarjeta.getBoundingClientRect();
+      return r.top < window.innerHeight && r.bottom > barra.offsetHeight;
+    }
+    function quitarVolver() { barra.classList.remove('volvio'); }
+    if (barraVolver) {
+      barraVolver.addEventListener('click', function () { habla.focus({ preventScroll: true }); });
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entradas) {
+        if (entradas[entradas.length - 1].isIntersecting) quitarVolver();
+      }, { rootMargin: '-76px 0px 0px 0px' }).observe(tarjeta);
+    } else {
+      window.addEventListener('scroll', function () { if (tarjetaALaVista()) quitarVolver(); }, { passive: true });
     }
     document.addEventListener('visibilitychange', alVolver);
     window.addEventListener('pageshow', alVolver);
@@ -661,6 +698,11 @@
         enviado = true;
         form.hidden = true;
         mostrarResumen(datos);
+        quitarVolver();
+        /* Un paso más: el prototipo si no lo abrió en esta visita; si ya, el LinkedIn de Lida */
+        despuesPrototipo.hidden = tocoPrototipo;
+        despuesLinkedin.hidden = !tocoPrototipo;
+        despues.hidden = false;
         if (burbuja) burbuja('celebra');
         habla.focus();
       }, function () {

@@ -54,7 +54,8 @@
   --borde: inset 0 0 0 .5px rgba(2,23,28,.12);
   --borde-elegido: inset 0 0 0 1.5px var(--tinta);
   --sombra: 0 12px 28px rgba(3,14,27,.10);
-  --foco: 0 0 0 3px rgba(83,219,232,.45);
+  --foco: 0 0 0 2px var(--fondo), 0 0 0 4px var(--teal);
+  --foco-dentro: inset 0 0 0 2px var(--teal);
 
   /* Retícula */
   --ancho-max: 1200px;
@@ -132,10 +133,6 @@ a:focus-visible { border-radius: var(--r-8); }
   padding-left: var(--margen);
   padding-right: var(--margen);
 }
-.seccion { padding-top: var(--s-64); padding-bottom: var(--s-64); }
-@media (min-width: 1024px) {
-  .seccion { padding-top: var(--s-128); padding-bottom: var(--s-96); }
-}
 
 /* ---------- La bola (solo portada y pie) ---------- */
 .bola { position: absolute; opacity: .55; pointer-events: none; z-index: 0; }
@@ -179,12 +176,15 @@ a:focus-visible { border-radius: var(--r-8); }
 .pildora__i::before { content: "+"; }
 .pildora[aria-pressed="true"] .pildora__i::before { content: "✓"; }
 .pildora::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
-.pildora[aria-pressed="true"], .pildora.marcada { background: var(--tinta); color: var(--blanco); font-weight: 700; box-shadow: none; }
+.pildora[aria-pressed="true"] { background: var(--tinta); color: var(--blanco); font-weight: 700; box-shadow: none; }
 .pildora:active { background: var(--acento-suave); transform: scale(.96); }
 .pildora[aria-pressed="true"]:active { background: var(--teal); }
 @media (hover: hover) and (pointer: fine) {
   .pildora:not([aria-pressed="true"]):hover { background: var(--acento-suave); }
 }
+/* El box-shadow de .pildora pisaba el foco general: se repite su borde antes del foco */
+.pildora:focus-visible { box-shadow: inset 0 0 0 .5px rgba(2,23,28,.5), var(--foco); }
+.pildora[aria-pressed="true"]:focus-visible { box-shadow: var(--foco); }
 
 @media (prefers-reduced-motion: reduce) {
   .boton:active, .pildora:active { transform: none; }
@@ -223,6 +223,10 @@ a:focus-visible { border-radius: var(--r-8); }
 }
 .barra .barra__cta:active { transform: scale(.97); }
 .barra__cta .flecha { display: none; }
+/* Al volver del prototipo: el enlace a la tarjeta de comentarios reemplaza al botón, en los dos anchos */
+.barra__volver { display: none; }
+.barra.volvio .barra__volver { display: inline-flex; }
+.barra.volvio .barra__cta { display: none; }
 @media (min-width: 1024px) {
   .barra__in { padding: var(--e-16) var(--margen); }
   .barra__cta { visibility: visible; opacity: 1; transform: none; }
@@ -349,7 +353,9 @@ a:focus-visible { border-radius: var(--r-8); }
 
 .portada__demo { position: relative; display: flex; flex-direction: column; gap: 20px; align-self: start; min-width: 0; }
 .portada__lista { display: flex; flex-direction: column; gap: var(--e-8); }
-.portada__cuenta { margin-bottom: var(--e-4); font-size: 16px; line-height: 22px; font-weight: 700; color: var(--texto-2); }
+/* «Por hacer · 1 de 3» y los puntos en la misma línea; los puntos, a la derecha */
+.portada__cab { display: flex; align-items: center; justify-content: space-between; gap: var(--e-8); margin-bottom: var(--e-4); }
+.portada__cuenta { font-size: 16px; line-height: 22px; font-weight: 700; color: var(--texto-2); }
 .portada__filas { display: grid; }
 .portada__filas .fila { grid-area: 1 / 1; transition: opacity .8s cubic-bezier(.33,0,.2,1), visibility 0s; }
 .portada__filas .fila:not(.activa) {
@@ -423,13 +429,16 @@ a:focus-visible { border-radius: var(--r-8); }
 .horario--elegido i { background: var(--tinta); box-shadow: none; }
 
 /* Puntos de los tres momentos: fuera del chat, siempre visibles */
-.portada__puntos { display: flex; gap: var(--e-4); margin-top: var(--e-8); margin-left: -12px; }
+/* Cada punto toca en 44 × 44, pero no agranda la línea (margen vertical negativo).
+   El último lleva su punto al final de su celda, y el margen derecho lo deja al borde del contenedor */
+.portada__puntos { flex: none; display: flex; gap: var(--e-4); margin: -11px -18px -11px 0; }
+.punto:last-child { justify-items: end; padding-right: 18px; }
 .punto {
   display: grid; place-items: center;
   width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--r-pildora);
   background: transparent; cursor: pointer;
 }
-.punto i { display: block; width: 8px; height: 8px; border-radius: 4px; background: rgba(2,23,28,.3); }
+.punto i { display: block; width: 8px; height: 8px; border-radius: 4px; background: rgba(2,23,28,.5); }
 .punto[aria-pressed="true"] i { width: 28px; background: var(--tinta); }
 
 @media (min-width: 1024px) {
@@ -594,7 +603,7 @@ a:focus-visible { border-radius: var(--r-8); }
   scrollbar-width: none; overscroll-behavior-x: contain;
 }
 .carril::-webkit-scrollbar { display: none; }
-.carril:focus-visible { box-shadow: inset var(--foco); border-radius: var(--r-24); }
+.carril:focus-visible { box-shadow: var(--foco-dentro); border-radius: var(--r-24); }
 .carril__lista { display: flex; gap: var(--e-12); margin: 0; padding: 0 var(--margen) var(--e-8); list-style: none; }
 .tarjeta {
   position: relative; overflow: hidden;
@@ -813,7 +822,10 @@ button.msj__btn, button.msj__link {
   -webkit-tap-highlight-color: transparent;
 }
 button.msj__link { width: auto; padding: 0 var(--e-8); border-radius: var(--r-8); background: none; }
-button.msj__btn--borde.toca, button.msj__link.toca { --onda: rgba(2,23,28,.16); }
+button.msj__link.toca { --onda: rgba(2,23,28,.16); }
+/* Secundarios que no hacen nada: <span> con el mismo aspecto que los botones */
+.msj span[data-boton] { line-height: 20px; }
+.msj span.msj__link[data-boton] { padding: 0 var(--e-8); }
 .msj [data-boton].usado { cursor: default; }
 
 /* Campos de solo lectura (también los usa «Esto le pasé» de la sección 5) */
@@ -917,7 +929,7 @@ button.msj__btn--borde.toca, button.msj__link.toca { --onda: rgba(2,23,28,.16); 
   content: ""; position: absolute; left: var(--e-4); right: var(--e-4); bottom: 0;
   height: 3px; border-radius: 3px 3px 0 0; background: var(--tinta);
 }
-.rama__tabs button:focus-visible { box-shadow: inset var(--foco); }
+.rama__tabs button:focus-visible { box-shadow: var(--foco-dentro); }
 @media (hover: hover) and (pointer: fine) { .rama__tabs button:hover { color: var(--tinta); } }
 .rama__panel { display: flex; flex-direction: column; gap: var(--e-12); border-radius: var(--r-16); }
 .rama__panel[hidden] { display: none; }
@@ -1047,6 +1059,17 @@ button.msj__btn--borde.toca, button.msj__link.toca { --onda: rgba(2,23,28,.16); 
 .resumen { margin-top: var(--e-24); }
 .resumen__t { margin-bottom: var(--e-8); }
 .resumen[hidden] { display: none; }
+.despues { margin-top: var(--e-24); }
+.despues[hidden], .despues [hidden] { display: none; }
+.despues__cta { width: 100%; }
+.despues__link {
+  display: inline-flex; align-items: center; gap: var(--e-4); min-height: 44px;
+  font-size: 16px; line-height: 24px; font-weight: 700; color: var(--teal);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+@media (min-width: 1024px) {
+  .despues__cta { width: auto; }
+}
 
 @media (min-width: 1024px) {
   .prueba__in {

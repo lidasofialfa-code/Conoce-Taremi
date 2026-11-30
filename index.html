@@ -45,6 +45,8 @@
     <div class="barra__in">
       <a class="barra__logo" href="#portada"><img src="img/marca/taremi-logo.svg" alt="Taremi, ir al inicio" width="125" height="28"></a>
       <a class="boton boton--solido boton--barra barra__cta" href="https://taremi.vercel.app" target="_blank" rel="noopener" data-prototipo>Probar el prototipo<span class="flecha" aria-hidden="true">↗</span><span class="oculto"> (se abre en otra pestaña)</span></a>
+      <!-- Al volver del prototipo, si la tarjeta de comentarios no está a la vista (main.js pone .volvio) -->
+      <a class="boton boton--solido boton--barra barra__volver" id="barra-volver" href="#comentarios">¿Me cuentas qué te pareció?</a>
     </div>
   </header>
 
@@ -69,7 +71,14 @@
 
         <div class="portada__demo">
           <div class="portada__lista">
-            <p class="portada__cuenta">Por hacer · <span id="portada-cuenta">1 de 3</span></p>
+            <div class="portada__cab">
+              <p class="portada__cuenta">Por hacer · <span id="portada-cuenta">1 de 3</span></p>
+              <div class="portada__puntos" role="group" aria-label="Elegir un pendiente">
+                <button class="punto" type="button" aria-pressed="true" aria-label="Cirugía de cataratas" data-punto="0"><i></i></button>
+                <button class="punto" type="button" aria-pressed="false" aria-label="Losartán 50 mg" data-punto="1"><i></i></button>
+                <button class="punto" type="button" aria-pressed="false" aria-label="Control pediátrico" data-punto="2"><i></i></button>
+              </div>
+            </div>
             <div class="portada__filas">
               <div class="fila fila--marta activa" data-fila="0">
                 <span class="fila__avatar" aria-hidden="true">MA</span>
@@ -89,13 +98,8 @@
             </div>
           </div>
 
-          <div class="portada__chat" id="portada-chat" aria-live="polite"></div>
-
-          <div class="portada__puntos" role="group" aria-label="Elegir un pendiente">
-            <button class="punto" type="button" aria-pressed="true" aria-label="Cirugía de cataratas" data-punto="0"><i></i></button>
-            <button class="punto" type="button" aria-pressed="false" aria-label="Losartán 50 mg" data-punto="1"><i></i></button>
-            <button class="punto" type="button" aria-pressed="false" aria-label="Control pediátrico" data-punto="2"><i></i></button>
-          </div>
+          <!-- «off» mientras rota sola; main.js lo pasa a «polite» cuando alguien elige un punto -->
+          <div class="portada__chat" id="portada-chat" aria-live="off"></div>
         </div>
       </div>
     </section>
@@ -186,7 +190,7 @@
         <h2 id="hago-titulo" class="titulo-1 hago__titulo">Yo me acuerdo de todo. Tú solo confirmas.</h2>
 
         <!-- En celular es un carrusel: se recorre con el dedo y, con el foco en él, con las flechas -->
-        <div class="carril" id="carril" tabindex="0" role="region" aria-label="Cuatro cosas que hago contigo. Usa las flechas para recorrerlas.">
+        <div class="carril" id="carril" tabindex="0" role="region" aria-label="Cuatro cosas que hago contigo.">
           <ul class="carril__lista" role="list">
             <!-- 1 · Calendario -->
             <li class="tarjeta">
@@ -355,8 +359,8 @@
                     <span class="campo"><span class="campo__k">Adjuntos</span><span class="campo__v">Orden, historia clínica y exámenes previos</span></span>
                   </span>
                   <button type="button" tabindex="-1" class="msj__btn" data-boton="baja">Confirmar y enviar</button>
-                  <button type="button" tabindex="-1" class="msj__btn msj__btn--borde" data-boton>Revisar documentos</button>
-                  <button type="button" tabindex="-1" class="msj__link" data-boton>Ahora no</button>
+                  <span class="msj__btn msj__btn--borde" data-boton>Revisar documentos</span>
+                  <span class="msj__link" data-boton>Ahora no</span>
                 </div>
                 <p class="burbuja burbuja--persona">Confirmar y enviar</p>
               </div>
@@ -382,7 +386,7 @@
                   </span>
                   <p class="msj__d">Radicado #45892</p>
                   <p class="msj__d">Tu EPS tiene que responder en 1 semana.<br>Si no responde, te digo qué hacer.</p>
-                  <button type="button" tabindex="-1" class="msj__link" data-boton>Ver qué se envió</button>
+                  <span class="msj__link" data-boton>Ver qué se envió</span>
                 </div>
               </div>
             </li>
@@ -457,7 +461,7 @@
                   <span class="cupo cupo--elegido">Jueves · 7:00 a. m.<span class="cupo__r"><svg viewBox="0 0 24 24" focusable="false"><use href="#i-chulo"/></svg></span></span>
                   <span class="cupo">Viernes · 9:30 a. m.<span class="cupo__r"></span></span>
                   <button type="button" tabindex="-1" class="msj__btn" data-boton="baja">Confirmar fecha</button>
-                  <button type="button" tabindex="-1" class="msj__link" data-boton>No me sirve ninguna</button>
+                  <span class="msj__link" data-boton>No me sirve ninguna</span>
                 </div>
                 <p class="burbuja burbuja--persona">Confirmar fecha</p>
                 <div class="msj"><p class="msj__b">Agendé la cirugía de cataratas.</p></div>
@@ -550,6 +554,7 @@
         </div>
 
         <div class="form-tarjeta" id="comentarios">
+          <h3 class="oculto">Cuéntame qué te pareció</h3>
           <!-- Una sola mascota: la burbuja no se mueve; cambian el gesto y la frase -->
           <div class="habla" id="habla" tabindex="-1">
             <svg class="mascota habla__masc" id="habla-masc" viewBox="0 0 200 200" aria-hidden="true" focusable="false" data-mascota>
@@ -626,6 +631,12 @@
           <div class="resumen" id="resumen" hidden>
             <p class="etiqueta resumen__t">Esto le pasé</p>
             <div class="campos campos--resumen" id="resumen-campos"></div>
+          </div>
+
+          <!-- Después de enviar, un paso más: el prototipo si no lo abrió en esta visita; si ya, el LinkedIn de Lida -->
+          <div class="despues" id="despues" hidden>
+            <a class="boton boton--solido despues__cta" id="despues-prototipo" href="https://taremi.vercel.app" target="_blank" rel="noopener" data-prototipo hidden>Probar el prototipo<span class="flecha" aria-hidden="true">↗</span><span class="oculto"> (se abre en otra pestaña)</span></a>
+            <a class="despues__link" id="despues-linkedin" href="https://www.linkedin.com/in/lida-alfonso-ux-designer/" target="_blank" rel="noopener" hidden>Ver el LinkedIn de Lida<span class="flecha" aria-hidden="true">↗</span><span class="oculto"> (se abre en otra pestaña)</span></a>
           </div>
         </div>
       </div>
