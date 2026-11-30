@@ -204,7 +204,7 @@
     var computador = window.matchMedia('(min-width: 1024px)');
     var ARRIBA = 76 + 16;   /* alto de la barra + un respiro */
     /* Celular: px bajados desde el arranque [frase 1, frase 2, frase 3, filas, cierre] */
-    var TRAMOS = [0, 110, 220, 360, 440];
+    var TRAMOS = [0, 110, 220, 360, 380];   /* el cierre casi junto con las filas, para verlos juntos */
     /* Computador: px que se sigue bajando después de que la tercera frase cruza la mitad */
     var ORDENA = 64, CIERRA = 128;
     var pedido = false;

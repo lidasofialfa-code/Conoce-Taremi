@@ -485,7 +485,8 @@ a:focus-visible { border-radius: var(--r-8); }
 /* Los papeles y las filas comparten celda: desvanecido cruzado simple (versión fina en el Brief 06) */
 .desorden, .ordenado { grid-area: 1 / 1; transition: opacity var(--t-300) var(--curva), transform var(--t-300) var(--curva); }
 .desorden { display: flex; flex-direction: column; }
-.ordenado { display: flex; flex-direction: column; gap: var(--e-8); align-self: center; opacity: 0; transform: translateY(8px); visibility: hidden; }
+/* En celular las filas se apoyan abajo de la celda, pegadas al cierre; en computador, al centro */
+.ordenado { display: flex; flex-direction: column; gap: var(--e-8); align-self: end; opacity: 0; transform: translateY(8px); visibility: hidden; }
 .ordenado__cuenta { margin-bottom: var(--e-4); font-size: 16px; line-height: 22px; font-weight: 700; color: var(--texto-2); }
 .problema:is([data-paso="4"], [data-paso="5"]) .desorden { opacity: 0; transform: scale(.98); }
 .problema:is([data-paso="4"], [data-paso="5"]) .ordenado { opacity: 1; transform: none; visibility: visible; }
@@ -560,6 +561,7 @@ a:focus-visible { border-radius: var(--r-8); }
     padding-top: var(--s-96); padding-bottom: var(--s-128);
   }
   .problema__pap { padding: var(--e-24) 0 0; align-self: center; }
+  .ordenado { align-self: center; }
   .monologo { font-size: 36px; line-height: 48px; }
 }
 
