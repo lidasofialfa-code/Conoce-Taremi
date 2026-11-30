@@ -467,7 +467,7 @@ a:focus-visible { border-radius: var(--r-8); }
 .problema__contexto { margin-top: var(--e-16); max-width: 560px; color: var(--texto-2); }
 /* Por debajo de 1024 el bloque mide como en celular (358 de contenido a 390) y no se
    estira hasta los bordes en anchos intermedios */
-.problema__pap { grid-area: pap; display: grid; width: 100%; max-width: 374px; padding: var(--s-64) var(--e-8) 0; }
+.problema__pap { grid-area: pap; display: grid; width: 100%; max-width: 374px; justify-self: center; padding: var(--s-64) var(--e-8) 0; }
 .problema__tx { grid-area: tx; }
 
 /* Monólogo y resaltador (anima background-size: es texto que salta de línea) */
