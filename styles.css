@@ -461,7 +461,8 @@ a:focus-visible { border-radius: var(--r-8); }
   display: grid; grid-template-areas: "cab" "tx" "pap" "cierre";
   padding-top: var(--s-48); padding-bottom: var(--s-64);
 }
-.problema__cierre { grid-area: cierre; }
+/* Por debajo de 1024 el cierre va centrado, como los papeles */
+.problema__cierre { grid-area: cierre; justify-self: center; }
 .problema__cab { grid-area: cab; }
 .problema__titulo { margin-top: var(--e-12); }
 .problema__contexto { margin-top: var(--e-16); max-width: 560px; color: var(--texto-2); }
@@ -563,6 +564,7 @@ a:focus-visible { border-radius: var(--r-8); }
     padding-top: var(--s-96); padding-bottom: var(--s-128);
   }
   .problema__pap { max-width: none; padding: var(--e-24) 0 0; align-self: center; }
+  .problema__cierre { justify-self: start; }
   .ordenado { align-self: center; }
   .monologo { font-size: 36px; line-height: 48px; }
 }
