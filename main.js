@@ -188,35 +188,50 @@
   })();
 
   /* ---------- Sección 2 · El problema: todo por umbrales de scroll ----------
-     Arranca cuando el título de la sección llega arriba, bajo la barra (cambio de Lida:
-     así se alcanza a ver el desorden antes de que se ordene). Desde ahí, cada tramo
-     que se baja resalta una frase y levanta su papel; después se ordenan las filas y,
-     si ya está en pantalla, entra el cierre. Es reversible y no depende del tiempo. */
+     Celular (cambio de Lida): arranca cuando el título de la sección llega arriba,
+     bajo la barra, para que el desorden se alcance a ver antes de ordenarse. Desde
+     ahí, cada tramo que se baja resalta una frase y levanta su papel.
+     Computador (como en el brief): cada frase se resalta al cruzar la mitad de la
+     pantalla; las filas, 64 px después de la tercera, y el cierre, 128 px después.
+     En los dos, el cierre entra solo si ya está en pantalla. Es reversible y no
+     depende del tiempo. */
   (function problema() {
     var seccion = document.getElementById('el-problema');
     if (!seccion) return;
     var titulo = document.getElementById('problema-titulo');
+    var frases = seccion.querySelectorAll('[data-frase]');
     var cierre = seccion.querySelector('.problema__cierre');
     var computador = window.matchMedia('(min-width: 1024px)');
     var ARRIBA = 76 + 16;   /* alto de la barra + un respiro */
+    /* Celular: px bajados desde el arranque [frase 1, frase 2, frase 3, filas, cierre] */
+    var TRAMOS = [0, 110, 220, 360, 440];
+    /* Computador: px que se sigue bajando después de que la tercera frase cruza la mitad */
+    var ORDENA = 64, CIERRA = 128;
     var pedido = false;
 
-    /* px que se bajan desde el arranque: [frase 1, frase 2, frase 3, filas, cierre] */
-    function tramos() {
-      return computador.matches ? [0, 60, 120, 200, 260] : [0, 110, 220, 360, 440];
+    function pasoCelular() {
+      var bajado = ARRIBA - titulo.getBoundingClientRect().top;
+      var paso = 0;
+      for (var i = 0; i < 4; i++) { if (bajado >= TRAMOS[i]) paso = i + 1; }
+      return { paso: paso, cierra: bajado >= TRAMOS[4] };
+    }
+    function pasoComputador() {
+      var mitad = window.innerHeight / 2;
+      var paso = 0;
+      frases.forEach(function (f, i) { if (f.getBoundingClientRect().top < mitad) paso = i + 1; });
+      var y = frases[2].getBoundingClientRect().top;
+      if (paso === 3 && y < mitad - ORDENA) paso = 4;
+      return { paso: paso, cierra: y < mitad - CIERRA };
     }
 
     function calcular() {
       pedido = false;
       if (quieto()) { seccion.setAttribute('data-paso', '5'); return; }
-      var bajado = ARRIBA - titulo.getBoundingClientRect().top;
-      var t = tramos();
-      var paso = 0;
-      for (var i = 0; i < 4; i++) { if (bajado >= t[i]) paso = i + 1; }
+      var r = computador.matches ? pasoComputador() : pasoCelular();
+      var paso = r.paso;
       if (paso === 4) {
-        /* El cierre entra solo si ya está en pantalla (en celular va debajo de los papeles) */
         var cierreTop = cierre ? cierre.getBoundingClientRect().top : 0;
-        if (bajado >= t[4] && cierreTop < window.innerHeight - 64) paso = 5;
+        if (r.cierra && cierreTop < window.innerHeight - 64) paso = 5;
       }
       /* Respaldo: si ya no se puede bajar más, se completa */
       if (paso > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) paso = 5;
