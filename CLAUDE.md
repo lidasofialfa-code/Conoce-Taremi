@@ -1,10 +1,10 @@
-Versión 6.1 · 30 nov 2026, 10:30 a. m.
+Versión 6.3 · 30 nov 2026, 3:30 p. m.
 
 # CLAUDE.md · Landing de Taremi
 
 **Idioma: responde siempre en español** (conversación, planes, resúmenes, Handoff y mensajes de commit). Solo el código y los nombres de funciones van como están.
 
-Landing de **Taremi** para compartir en LinkedIn: `conoce-taremi.vercel.app`. Taremi es un prototipo de diseño UX/UI de Lida: un asistente que ayuda a quien cuida a su familia con los trámites de salud en Colombia (EPS). La landing lleva a probar el prototipo (`https://taremi.vercel.app`).
+Landing de **Taremi** para compartir en LinkedIn: `conocetaremi.vercel.app` (sin guion; `conoce-taremi` no existe). Taremi es un prototipo de diseño UX/UI de Lida: un asistente que ayuda a quien cuida a su familia con los trámites de salud en Colombia (EPS). La landing lleva a probar el prototipo (`https://taremi.vercel.app`).
 
 - **Dos objetivos del mismo peso:** que la gente quiera abrir el prototipo, y que la landing muestre que Lida diseña y construye landings (es su primer paso antes del portafolio). El oficio visual cuenta, sin quitarle claridad al lector.
 - **Lector principal:** gente del común que llega desde LinkedIn, casi siempre en el celular (Chrome de Android y el navegador de LinkedIn). Muchos han hecho un trámite de salud por alguien de su familia.
@@ -44,7 +44,7 @@ Si el brief, el lienzo, el doc o este archivo se contradicen, o algo no está en
 - `index.html`: una sola página, con una `<section id=…>` por sección y el `<footer>`.
 - `styles.css`: tokens en `:root` y todos los estilos.
 - `main.js`: solo lo que necesite comportamiento. Sin frameworks, sin librerías, sin paso de compilación: la página se abre con doble clic y se publica tal cual.
-- `img/marca/`: `taremi-logo.svg`, `taremi-mascota.svg`, `qr-prototipo.svg` y, cuando Lida la entregue, `vista-previa.png` (1200 × 627, para LinkedIn; se hace en el lienzo).
+- `img/marca/`: `taremi-logo.svg`, `taremi-mascota.svg` (también es el favicon), `qr-prototipo.svg` y, cuando Lida la entregue, `vista-previa.png` (1200 × 627, para LinkedIn; se hace en el lienzo).
 - `img/capturas/`: capturas de la versión anterior. **La página nueva no las usa:** los fragmentos de interfaz se hacen en HTML (ver «Fragmentos de interfaz»).
 - `docs/lienzo/`: la referencia visual (ver «Qué manda»).
 - `docs/version-anterior/`: el `index.html`, `styles.css` y `main.js` de la página vieja, guardados en el Brief 04 para consultar (la lógica del formulario sale de ahí). No se enlazan desde la página.
@@ -55,7 +55,7 @@ Si el brief, el lienzo, el doc o este archivo se contradicen, o algo no está en
 1. **Portada:** título y Taremi conversando, con una fila real de Inicio que rota entre tres momentos (cirugía de Marta, Losartán, control de Sofía).
 2. **El problema:** el monólogo de Sonia y los papeles que llegan por medios distintos y se ordenan en filas de Inicio.
 3. **Qué hago contigo:** cuatro tarjetas con fragmentos de interfaz (2 × 2 en computador, carrusel en celular).
-4. **Un trámite completo:** la autorización de Marta en cinco pasos (hilo con lista en computador, línea de tiempo en celular).
+4. **Un trámite completo:** la autorización de Marta en seis pasos (hilo con lista en computador, línea de tiempo en celular).
 5. **Pruébalo y comentarios:** el botón y el QR para probar, y el formulario con la mascota.
 6. **Pie:** créditos, LinkedIn y GitHub.
 
@@ -109,9 +109,9 @@ Los valores salen del Sistema de diseño de la fase 12 del prototipo. **No inven
 ## Componentes propios de la landing
 
 - **Estado presionado** (vale para toda la landing y se va a llevar a la app): mientras el dedo o el clic está encima, lo claro (píldora sin marcar, botón con borde) pasa a `--acento-suave` y lo sólido en tinta (botón, píldora marcada) pasa a `--teal`. Escala .96 en píldoras y .97 en botones, en 100 ms con la curva normal. Con movimiento reducido cambia solo el color. El fondo al pasar el cursor (`--acento-suave`) sale solo con mouse: `@media (hover: hover) and (pointer: fine)`.
-- **Píldora de opción** (componente «Opción» del Sistema de diseño): 36 de alto a la vista y 44 al toque, relleno 0 16, borde 0,5 en tinta al 50 %, Figtree 400; marcada, en tinta con texto blanco en 700 y sin ✓.
-- **Pestañas de texto con raya** (la rama «¿Y si tu EPS dice que no?» de la sección 4): fuera del Sistema de diseño. Funcionan como pestañas de verdad: flechas del teclado, `role="tab"` y la elegida anunciada al lector de pantalla. Raya de 3 px en tinta bajo la elegida.
-- **Barra superior:** en celular arranca solo con el logo; «Probar el prototipo» aparece en la barra cuando el botón de la portada sale de la pantalla, y se va al volver arriba. En computador el botón de la barra se ve desde el inicio.
+- **Píldora de opción** (componente «Opción» del Sistema de diseño): 36 de alto a la vista y 44 al toque, relleno 0 16, borde 0,5 en tinta al 50 %, Figtree 400. Lleva un «+» antes del texto, que cambia a «✓» al marcarla (el ícono va `aria-hidden`; el estado lo anuncia `aria-pressed`); marcada, en tinta con texto blanco en 700. El «+» y el «✓» son solo de la landing: el componente «Opción» del prototipo no cambia.
+- **Pestañas de texto con raya** (la rama «¿Y si tu EPS dice que no, o no responde?» de la sección 4): fuera del Sistema de diseño. Funcionan como pestañas de verdad: flechas del teclado, `role="tab"` y la elegida anunciada al lector de pantalla. Raya de 3 px en tinta bajo la elegida.
+- **Barra superior:** en celular arranca solo con el logo; «Probar el prototipo» aparece en la barra cuando el botón de la portada sale de la pantalla, y se va al volver arriba. En computador el botón de la barra se ve desde el inicio. Al volver del prototipo, si la tarjeta de comentarios no está a la vista, el botón de la barra cambia por el enlace «¿Me cuentas qué te pareció?» (lleva a `#comentarios`); se va cuando la tarjeta se ve o cuando se envía el formulario.
 
 ## Fragmentos de interfaz
 
@@ -138,8 +138,8 @@ Los valores salen del Sistema de diseño de la fase 12 del prototipo. **No inven
 
 - Contraste WCAG AA en todo. Áreas táctiles de 44 px o más.
 - `<html lang="es">`, un solo `<h1>`, títulos en orden.
-- Todo se puede usar con teclado y con foco visible: anillo `0 0 0 3px rgba(83,219,232,.45)`.
-- Lo que cambia solo (la portada que rota, la burbuja del formulario) se anuncia con `aria-live="polite"` y se puede detener o elegir a mano.
+- Todo se puede usar con teclado y con foco visible: `--foco: 0 0 0 2px var(--fondo), 0 0 0 4px var(--teal)` por fuera, y `--foco-dentro: inset 0 0 0 2px var(--teal)` en lo que no tiene espacio alrededor (pestañas y carrusel). Todo lo que tiene su propia sombra repite su sombra antes del foco, para que no lo pise.
+- Lo que cambia solo se puede detener o elegir a mano. La portada que rota va con `aria-live="off"` mientras rota sola y pasa a `"polite"` cuando la persona elige un punto. La burbuja del formulario se anuncia con `aria-live="polite"`.
 - Los enlaces que abren otra pestaña lo dicen (texto oculto «se abre en otra pestaña» y la flecha ↗).
 - Nada de alturas fijas en texto: `min-height`, no `height`.
 
@@ -147,7 +147,7 @@ Los valores salen del Sistema de diseño de la fase 12 del prototipo. **No inven
 
 - **Toda la página habla con la voz de Taremi:** primera persona singular y de tú, sin marcas de género. Lida va en tercera persona («se lo pasé a Lida», «Diseñado por Lida»). Unas 12 palabras por frase; una idea por frase.
 - **«Tu EPS», nunca el nombre de una EPS.**
-- **Plazos, no fechas**, en todo lo que dice Taremi. Días solo para esta semana («mañana», «en 4 días»); de ahí en adelante, semanas. Lo que vence se redondea hacia abajo y lo que «se puede desde», hacia arriba. Dos excepciones: los papeles del desorden de la sección 2 llevan fechas, como un documento real, y la cirugía de la sección 4 lleva el día de la semana y la hora («Miércoles · 7:00 a. m.»).
+- **Plazos, no fechas**, en todo lo que dice Taremi. Días solo para esta semana («mañana», «en 4 días»); de ahí en adelante, semanas; y si el plazo es de un mes, más o menos un par de días, «en un mes». Lo que vence se redondea hacia abajo y lo que «se puede desde», hacia arriba. Dos excepciones: los papeles del desorden de la sección 2 llevan fechas, como un documento real, y la cirugía de la sección 4 lleva el día de la semana y la hora («Jueves · 7:00 a. m.»).
 - Nunca promete lo que el prototipo no hace. La palabra «Simular» no aparece en la landing.
 - Se usan los textos del brief tal cual. Si uno no cabe o suena mal, se pregunta; no se reescribe.
 
