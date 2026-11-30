@@ -315,8 +315,192 @@
       </div>
     </section>
 
-    <section id="un-tramite">
-      <!-- Brief 05 -->
+    <!-- UN TRÁMITE COMPLETO -->
+    <!-- Un solo hilo para los dos anchos: en celular es la línea de tiempo (cada paso con
+         su título y sus mensajes); en computador, la columna derecha, y la lista de la
+         izquierda es solo visual (el lector de pantalla lee los títulos del hilo). -->
+    <section id="un-tramite" class="tramite" aria-labelledby="tramite-titulo">
+      <div class="contenedor tramite__in">
+        <p class="etiqueta">Un trámite completo</p>
+        <h2 id="tramite-titulo" class="titulo-1 tramite__titulo">La autorización de Marta, de principio a fin.</h2>
+        <p class="cuerpo tramite__intro">Sonia tocó «Prepárala conmigo». Esto es lo que hago después, hasta que Marta se opera.</p>
+
+        <div class="tramite__grid">
+          <!-- Computador: lista fija mientras baja el hilo -->
+          <ol class="tramite__lista" aria-hidden="true">
+            <li data-paso-lista><span class="paso-n"><svg class="paso-n__chulo" viewBox="0 0 24 24" focusable="false"><use href="#i-chulo"/></svg><span class="paso-n__num">1</span></span><span><b>Te muestro qué voy a enviar</b><span class="tramite__f">Nada sale sin tu sí.</span></span></li>
+            <li data-paso-lista><span class="paso-n"><svg class="paso-n__chulo" viewBox="0 0 24 24" focusable="false"><use href="#i-chulo"/></svg><span class="paso-n__num">2</span></span><span><b>La radico en tu EPS</b><span class="tramite__f">Y te digo cuánto tiene para responder.</span></span></li>
+            <li data-paso-lista><span class="paso-n"><svg class="paso-n__chulo" viewBox="0 0 24 24" focusable="false"><use href="#i-chulo"/></svg><span class="paso-n__num">3</span></span><span><b>Tu EPS responde</b><span class="tramite__f">Si dice que no, te digo qué hacer.</span></span></li>
+            <li data-paso-lista><span class="paso-n"><svg class="paso-n__chulo" viewBox="0 0 24 24" focusable="false"><use href="#i-chulo"/></svg><span class="paso-n__num">4</span></span><span><b>Agendamos la cirugía</b><span class="tramite__f">El día antes, te digo qué llevar.</span></span></li>
+            <li data-paso-lista><span class="paso-n"><svg class="paso-n__chulo" viewBox="0 0 24 24" focusable="false"><use href="#i-chulo"/></svg><span class="paso-n__num">5</span></span><span><b>Cierro el trámite</b><span class="tramite__f">Todo queda en la Bóveda.</span></span></li>
+          </ol>
+
+          <ol class="tramite__pasos">
+            <!-- Paso 1 -->
+            <li class="tpaso" data-paso>
+              <span class="paso-n tpaso__n" aria-hidden="true"><svg class="paso-n__chulo" viewBox="0 0 24 24" focusable="false"><use href="#i-chulo"/></svg><span class="paso-n__num">1</span></span>
+              <div class="tpaso__cab">
+                <h3 class="titulo-3">Te muestro qué voy a enviar</h3>
+                <p class="secundario tpaso__f">Nada sale sin tu sí.</p>
+              </div>
+              <div class="tpaso__hilo" aria-hidden="true">
+                <div class="msj">
+                  <p class="msj__t">Revisa que esté bien antes de enviar.</p>
+                  <p class="msj__d">La radico en el portal de tu EPS.</p>
+                  <span class="campos">
+                    <span class="campo"><span class="campo__k">Paciente</span><span class="campo__v">Marta</span></span>
+                    <span class="campo"><span class="campo__k">Servicio</span><span class="campo__v">Cirugía de cataratas</span></span>
+                    <span class="campo"><span class="campo__k">Adjuntos</span><span class="campo__v">Orden, historia clínica y exámenes previos</span></span>
+                  </span>
+                  <span class="msj__btn">Confirmar y enviar</span>
+                  <span class="msj__btn msj__btn--borde">Revisar documentos</span>
+                  <span class="msj__link">Ahora no</span>
+                </div>
+                <p class="burbuja burbuja--persona">Confirmar y enviar</p>
+              </div>
+            </li>
+
+            <!-- Paso 2 -->
+            <li class="tpaso" data-paso>
+              <span class="paso-n tpaso__n" aria-hidden="true"><svg class="paso-n__chulo" viewBox="0 0 24 24" focusable="false"><use href="#i-chulo"/></svg><span class="paso-n__num">2</span></span>
+              <div class="tpaso__cab">
+                <h3 class="titulo-3">La radico en tu EPS</h3>
+                <p class="secundario tpaso__f">Y te digo cuánto tiene para responder.</p>
+              </div>
+              <div class="tpaso__hilo" aria-hidden="true">
+                <div class="msj">
+                  <p class="msj__t">Radiqué la autorización en tu EPS.</p>
+                  <span class="estado">
+                    <span class="estado__l"><span class="estado__ok"><svg viewBox="0 0 24 24" focusable="false"><use href="#i-chulo"/></svg></span>Radicada en el portal de tu EPS</span>
+                    <span class="avance" style="--avance:.5">
+                      <span class="avance__p hecho"><span class="avance__d"><svg viewBox="0 0 24 24" focusable="false"><use href="#i-chulo"/></svg></span><span class="avance__l">Radicada</span></span>
+                      <span class="avance__p ahora"><span class="avance__d">2</span><span class="avance__l">En revisión</span></span>
+                      <span class="avance__p falta"><span class="avance__d">3</span><span class="avance__l">Aprobada</span></span>
+                    </span>
+                  </span>
+                  <p class="msj__d">Radicado #45892 · Orden, historia clínica y exámenes previos</p>
+                  <p class="msj__d">Tienen que responder en 1 semana.<br>Si no responden, te digo qué hacer.</p>
+                  <span class="msj__link">Ver qué se envió</span>
+                </div>
+              </div>
+            </li>
+
+            <!-- Paso 3 · con la rama del «no» (pestañas de verdad) -->
+            <li class="tpaso" data-paso>
+              <span class="paso-n tpaso__n" aria-hidden="true"><svg class="paso-n__chulo" viewBox="0 0 24 24" focusable="false"><use href="#i-chulo"/></svg><span class="paso-n__num">3</span></span>
+              <div class="tpaso__cab">
+                <h3 class="titulo-3">Tu EPS responde</h3>
+                <p class="secundario tpaso__f">Si dice que no, te digo qué hacer.</p>
+              </div>
+              <div class="tpaso__hilo">
+                <p class="separador solo-pc" aria-hidden="true"><span>4 días después</span></p>
+                <p class="rama__l" id="rama-titulo">¿Y si tu EPS dice que no?</p>
+                <div class="rama__tabs" role="tablist" aria-labelledby="rama-titulo" data-pestanas>
+                  <button type="button" role="tab" id="rama-tab-ap" aria-controls="rama-ap" aria-selected="true">La aprueba</button>
+                  <button type="button" role="tab" id="rama-tab-neg" aria-controls="rama-neg" aria-selected="false" tabindex="-1">La niega</button>
+                  <button type="button" role="tab" id="rama-tab-est" aria-controls="rama-est" aria-selected="false" tabindex="-1">No responde</button>
+                </div>
+                <div class="rama__panel" role="tabpanel" id="rama-ap" aria-labelledby="rama-tab-ap" tabindex="0">
+                  <div class="msj msj--masc">
+                    <svg class="mascota msj__masc" viewBox="0 0 200 200" aria-hidden="true" focusable="false" data-mascota data-celebra><use href="#masc-celebra"/></svg>
+                    <p class="msj__t">Tu EPS aprobó la autorización.</p>
+                    <span class="estado" aria-hidden="true">
+                      <span class="estado__l"><span class="estado__ok"><svg viewBox="0 0 24 24" focusable="false"><use href="#i-chulo"/></svg></span>Aprobada por tu EPS</span>
+                      <span class="avance" style="--avance:1">
+                        <span class="avance__p hecho"><span class="avance__d"><svg viewBox="0 0 24 24" focusable="false"><use href="#i-chulo"/></svg></span><span class="avance__l">Radicada</span></span>
+                        <span class="avance__p hecho"><span class="avance__d"><svg viewBox="0 0 24 24" focusable="false"><use href="#i-chulo"/></svg></span><span class="avance__l">En revisión</span></span>
+                        <span class="avance__p hecho"><span class="avance__d"><svg viewBox="0 0 24 24" focusable="false"><use href="#i-chulo"/></svg></span><span class="avance__l">Aprobada</span></span>
+                      </span>
+                      <span class="estado__doc">
+                        <span class="fdoc"><span class="fdoc__ic"><svg viewBox="0 0 24 24" focusable="false"><use href="#i-doc"/></svg></span><span class="fdoc__tx"><span class="fdoc__v">Autorización de servicios</span><span class="fdoc__k">En la Bóveda de Marta</span></span><svg class="fdoc__ch" viewBox="0 0 24 24" focusable="false"><use href="#i-chevron"/></svg></span>
+                      </span>
+                    </span>
+                    <span class="msj__link" aria-hidden="true">Ver la autorización</span>
+                  </div>
+                  <div class="msj">
+                    <p class="msj__b">Ahora hay que elegir la fecha de la cirugía.<br>Busco las fechas disponibles en tu EPS.</p>
+                    <span class="msj__btn" aria-hidden="true">Buscar fechas</span>
+                  </div>
+                </div>
+                <div class="rama__panel" role="tabpanel" id="rama-neg" aria-labelledby="rama-tab-neg" tabindex="0" hidden>
+                  <div class="msj msj--error">
+                    <p class="msj__t msj__t--error"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-alerta"/></svg>Tu EPS negó la autorización.</p>
+                    <p class="msj__b">Dice que faltó la justificación médica, pero sí estaba. <b>No fue culpa tuya.</b></p>
+                    <p class="msj__b">Puedo pedir que reconsideren, con la justificación de la historia clínica.</p>
+                    <span class="msj__btn" aria-hidden="true">Pedir que reconsideren</span>
+                  </div>
+                </div>
+                <div class="rama__panel" role="tabpanel" id="rama-est" aria-labelledby="rama-tab-est" tabindex="0" hidden>
+                  <div class="msj msj--error">
+                    <p class="msj__t msj__t--error"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-alerta"/></svg>Tu EPS no respondió a tiempo.</p>
+                    <p class="msj__b">El plazo era ayer. <b>La demora es de tu EPS, no tuya.</b></p>
+                    <p class="msj__b">Puedo poner una queja ante la Superintendencia de Salud con el radicado #45892.</p>
+                    <span class="msj__btn" aria-hidden="true">Prepara la queja conmigo</span>
+                    <span class="msj__link" aria-hidden="true">Esperar dos días más</span>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- Paso 4 -->
+            <li class="tpaso" data-paso>
+              <span class="paso-n tpaso__n" aria-hidden="true"><svg class="paso-n__chulo" viewBox="0 0 24 24" focusable="false"><use href="#i-chulo"/></svg><span class="paso-n__num">4</span></span>
+              <div class="tpaso__cab">
+                <h3 class="titulo-3">Agendamos la cirugía</h3>
+                <p class="secundario tpaso__f">El día antes, te digo qué llevar.</p>
+              </div>
+              <div class="tpaso__hilo" aria-hidden="true">
+                <div class="msj">
+                  <p class="msj__t">Tu EPS tiene estas fechas:</p>
+                  <span class="cupo cupo--elegido">Miércoles · 7:00 a. m.<span class="cupo__r"><svg viewBox="0 0 24 24" focusable="false"><use href="#i-chulo"/></svg></span></span>
+                  <span class="cupo">Viernes · 9:30 a. m.<span class="cupo__r"></span></span>
+                  <span class="msj__btn">Confirmar fecha</span>
+                  <span class="msj__link">No me sirve ninguna</span>
+                </div>
+                <p class="burbuja burbuja--persona">Confirmar fecha</p>
+                <div class="msj"><p class="msj__b">Agendé la cirugía de cataratas.</p></div>
+                <p class="separador"><span>1 semana después</span></p>
+                <div class="msj"><p class="msj__b">Mañana es la cirugía de Marta, a las 7:00 a. m.</p></div>
+                <div class="msj">
+                  <p class="msj__t">Qué llevar</p>
+                  <span class="progreso"><i></i></span>
+                  <p class="llevar__g">En tu celular</p>
+                  <span class="llevar"><span class="llevar__i"><i></i>Autorización de tu EPS</span></span>
+                  <p class="llevar__g">Llévalo en físico</p>
+                  <span class="llevar"><span class="llevar__i"><i></i>Cédula de Marta</span></span>
+                  <p class="llevar__g">Preparación</p>
+                  <span class="llevar"><span class="llevar__i"><i></i>En ayunas: sin comer desde las 11:00 p. m.</span><span class="llevar__i"><i></i>Ir con un acompañante</span></span>
+                  <p class="msj__d">Lo dice la orden del médico.</p>
+                </div>
+              </div>
+            </li>
+
+            <!-- Paso 5 -->
+            <li class="tpaso" data-paso>
+              <span class="paso-n tpaso__n" aria-hidden="true"><svg class="paso-n__chulo" viewBox="0 0 24 24" focusable="false"><use href="#i-chulo"/></svg><span class="paso-n__num">5</span></span>
+              <div class="tpaso__cab">
+                <h3 class="titulo-3">Cierro el trámite</h3>
+                <p class="secundario tpaso__f">Todo queda en la Bóveda.</p>
+              </div>
+              <div class="tpaso__hilo" aria-hidden="true">
+                <p class="separador"><span>Al día siguiente</span></p>
+                <p class="burbuja burbuja--persona">Ya se la hicieron</p>
+                <div class="msj msj--masc">
+                  <svg class="mascota msj__masc" viewBox="0 0 200 200" focusable="false" data-mascota data-celebra><use href="#masc-celebra"/></svg>
+                  <p class="msj__t">Cerré el trámite de la cirugía.</p>
+                  <span class="estado">
+                    <span class="estado__l"><span class="estado__ok"><svg viewBox="0 0 24 24" focusable="false"><use href="#i-chulo"/></svg></span>Resuelto</span>
+                    <span class="estado__doc">
+                      <span class="fdoc"><span class="fdoc__ic"><svg viewBox="0 0 24 24" focusable="false"><use href="#i-carpeta"/></svg></span><span class="fdoc__tx"><span class="fdoc__v">Quedó en la Bóveda</span><span class="fdoc__k">Orden, autorización y cirugía</span></span><svg class="fdoc__ch" viewBox="0 0 24 24" focusable="false"><use href="#i-chevron"/></svg></span>
+                    </span>
+                  </span>
+                </div>
+                <div class="msj"><p class="msj__b">Si le dieron una orden de control, tráemela y la organizo.</p></div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
     </section>
 
     <section id="pruebalo">
@@ -349,6 +533,23 @@
       <radialGradient id="mascota-degradado" gradientUnits="userSpaceOnUse" cx="70" cy="55" r="150">
         <stop offset="0" stop-color="#A6F0F6"/><stop offset=".55" stop-color="#53DBE8"/><stop offset="1" stop-color="#27B3C4"/>
       </radialGradient>
+      <!-- Mascota · celebra (trazos de docs/lienzo/S5-D-gestos.dc.html) -->
+      <symbol id="masc-celebra" viewBox="0 0 200 200">
+        <path d="M36 104C20 94 12 78 16 60" fill="none" stroke="url(#mascota-degradado)" stroke-width="15" stroke-linecap="round"/>
+        <path d="M164 104C180 94 188 78 184 60" fill="none" stroke="url(#mascota-degradado)" stroke-width="15" stroke-linecap="round"/>
+        <path d="M100 26C130 24 166 48 170 86C174 130 148 172 104 178C60 184 26 154 20 110C15 64 52 30 100 26Z" fill="url(#mascota-degradado)"/>
+        <ellipse cx="68" cy="56" rx="22" ry="12" transform="rotate(-24 68 56)" fill="#FFFFFF" opacity=".42"/>
+        <ellipse cx="66" cy="114" rx="7.3" ry="4.7" fill="#F2B4C7" opacity=".8"/><ellipse cx="134" cy="114" rx="7.3" ry="4.7" fill="#F2B4C7" opacity=".8"/>
+        <path d="M72 101C77 95 85 95 90 101" fill="none" stroke="#02171C" stroke-width="5" stroke-linecap="round"/>
+        <path d="M110 101C115 95 123 95 128 101" fill="none" stroke="#02171C" stroke-width="5" stroke-linecap="round"/>
+        <path d="M80 117C90 130 110 130 120 117" fill="none" stroke="#02171C" stroke-width="6" stroke-linecap="round"/>
+      </symbol>
+      <!-- Íconos de los fragmentos (toman el color del texto) -->
+      <symbol id="i-chulo" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-alerta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.5h.01"/></g></symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></g></symbol>
+      <symbol id="i-carpeta" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     </defs>
   </svg>
 </body>

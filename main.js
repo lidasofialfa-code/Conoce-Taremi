@@ -295,4 +295,103 @@
     window.addEventListener('resize', ajustar);
     ajustar();
   })();
+
+  /* ---------- Sección 4 · Un trámite completo ----------
+     Un paso se vuelve el actual cuando su parte del hilo (computador) o su bloque
+     (celular) llega a la mitad de la pantalla; los anteriores quedan hechos. Va por
+     scroll y es reversible. */
+  (function tramite() {
+    var seccion = document.getElementById('un-tramite');
+    if (!seccion) return;
+    var partes = seccion.querySelectorAll('[data-paso]');
+    var lista = seccion.querySelectorAll('[data-paso-lista]');
+    var actual = -1, pedido = false;
+
+    function pintar(k) {
+      [partes, lista].forEach(function (grupo) {
+        grupo.forEach(function (el, i) {
+          el.classList.toggle('es-hecho', i < k - 1);
+          el.classList.toggle('es-actual', i === k - 1);
+        });
+      });
+      partes.forEach(function (el, i) {
+        if (i === k - 1) el.setAttribute('aria-current', 'step');
+        else el.removeAttribute('aria-current');
+      });
+    }
+    function calcular() {
+      pedido = false;
+      var mitad = window.innerHeight / 2, k = 0;
+      partes.forEach(function (p) { if (p.getBoundingClientRect().top <= mitad) k++; });
+      if (k !== actual) { actual = k; pintar(k); }
+    }
+    function pedir() { if (!pedido) { pedido = true; requestAnimationFrame(calcular); } }
+    window.addEventListener('scroll', pedir, { passive: true });
+    window.addEventListener('resize', pedir);
+    calcular();
+
+    /* Rama del «no»: pestañas de verdad (clic, flechas, Inicio y Fin) */
+    var tabs = seccion.querySelectorAll('[data-pestanas] [role="tab"]');
+    function elegir(tab, conFoco) {
+      tabs.forEach(function (t) {
+        var si = t === tab;
+        t.setAttribute('aria-selected', si ? 'true' : 'false');
+        t.tabIndex = si ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !si;
+      });
+      if (conFoco) tab.focus();
+      pedir();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { elegir(t, false); });
+      t.addEventListener('keydown', function (e) {
+        var n = tabs.length, j = null;
+        if (e.key === 'ArrowRight') j = (i + 1) % n;
+        else if (e.key === 'ArrowLeft') j = (i - 1 + n) % n;
+        else if (e.key === 'Home') j = 0;
+        else if (e.key === 'End') j = n - 1;
+        if (j === null) return;
+        e.preventDefault();
+        elegir(tabs[j], true);
+      });
+    });
+  })();
+
+  /* ---------- Mascotas: nunca dos a la vista ----------
+     Las de [data-mascota] (sección 4 y burbuja de la sección 5). Si varias están en
+     pantalla, solo se ve la de más abajo. Las que celebran [data-celebra] saltan una
+     vez la primera vez que se ven (sin saltos con movimiento reducido). */
+  (function vigiaMascotas() {
+    var mascotas = Array.prototype.slice.call(document.querySelectorAll('[data-mascota]'));
+    if (!mascotas.length || !('IntersectionObserver' in window)) return;
+    var aLaVista = new Map();
+
+    function repartir() {
+      var vistas = mascotas.filter(function (m) { return aLaVista.get(m); });
+      var abajo = null, y = -Infinity;
+      vistas.forEach(function (m) {
+        var t = m.getBoundingClientRect().top;
+        if (t > y) { y = t; abajo = m; }
+      });
+      mascotas.forEach(function (m) { m.classList.toggle('es-relevada', vistas.length > 1 && m !== abajo); });
+    }
+    var vigia = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) { aLaVista.set(e.target, e.isIntersecting); });
+      repartir();
+    });
+    mascotas.forEach(function (m) { vigia.observe(m); });
+    window.addEventListener('scroll', function () { if (mascotas.some(function (m) { return aLaVista.get(m); })) repartir(); }, { passive: true });
+
+    var celebran = mascotas.filter(function (m) { return m.hasAttribute('data-celebra'); });
+    var alVerse = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (!e.isIntersecting || e.intersectionRatio < 0.6) return;
+        alVerse.unobserve(e.target);
+        if (quieto()) return;
+        e.target.classList.add('salta');
+        e.target.addEventListener('animationend', function () { e.target.classList.remove('salta'); }, { once: true });
+      });
+    }, { threshold: 0.6 });
+    celebran.forEach(function (m) { alVerse.observe(m); });
+  })();
 })();
