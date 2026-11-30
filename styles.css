@@ -1085,9 +1085,11 @@ button.msj__link.toca { --onda: rgba(2,23,28,.16); }
   .prueba__qr .boton { margin-top: auto; }
   .qr {
     /* Crece hasta que el QR llega a su tope: 320, o el ancho de la caja si es menor
-       (QR + texto 28 + separación 12 + relleno 2 × 24); lo que sobre va entre la caja y el botón */
+       (QR + textos 28 + 4 + nota + separación 12 + relleno 2 × 24); lo que sobre va entre la caja y el botón.
+       La nota mide una línea (24); en cajas de menos de 373 px se parte en dos (48) */
+    --nota-alto: 24px;
     flex: 1 1 auto; min-height: 0;
-    max-height: calc(min(320px, 100cqw - 2 * var(--e-24)) + 28px + var(--e-12) + 2 * var(--e-24));
+    max-height: calc(min(320px, 100cqw - 2 * var(--e-24)) + 28px + var(--e-4) + var(--nota-alto) + var(--e-12) + 2 * var(--e-24));
     align-self: stretch;
     display: flex; flex-direction: column; align-items: center; gap: var(--e-12);
     padding: var(--e-24);
@@ -1097,6 +1099,9 @@ button.msj__link.toca { --onda: rgba(2,23,28,.16); }
   .qr__img { flex: 1 1 auto; align-self: stretch; min-height: 240px; display: grid; place-items: center; container-type: size; }
   .qr img { width: clamp(240px, min(100cqw, 100cqh), 320px); height: auto; aspect-ratio: 1; }
   .qr p { font-size: 18px; line-height: 28px; font-weight: 700; text-align: center; }
+  /* Cómo entrar, debajo de «Escanéalo con tu celular» */
+  .qr .qr__nota { margin-top: var(--e-4); font-size: 16px; line-height: 24px; font-weight: 400; color: var(--texto-2); }
+  @container (max-width: 372px) { .qr { --nota-alto: 48px; } }
   .form-tarjeta { margin-top: 0; padding: var(--s-32); }
   .resumen { margin-top: var(--s-32); }
   .campos--resumen .campo { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--e-16); align-items: baseline; }

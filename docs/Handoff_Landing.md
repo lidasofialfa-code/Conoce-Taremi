@@ -17,6 +17,10 @@ Una entrada por brief, la más reciente arriba: qué cambió, en qué archivos, 
   - «Revisar documentos», «Ahora no», «Ver qué se envió» y «No me sirve ninguna» pasaron a `<span data-boton>`. Se quitó `button.msj__btn--borde.toca`; `button.msj__link` se queda porque «Esperar dos días más» sigue siendo botón.
   - La tarjeta del formulario tiene un `h3.oculto` («Cuéntame qué te pareció»). Se borraron `.seccion` y `.pildora.marcada`.
 - **Parte 4:** revisión y esta entrada.
+- **Cambio de Lida después de la parte 4** (commit aparte; `index.html`, `styles.css`). La frase bajo «Ahora hazlo tú.» vuelve a «Entras como Sonia, con su familia ya cargada. Toca una fila de Inicio y llévala hasta el final.». La instrucción para entrar pasa a donde se usa:
+  - Computador: debajo de «Escanéalo con tu celular», en la tarjeta del QR, va `.qr__nota` (Figtree 16/24, `--texto-2`, centrada, 4 de separación): «Entra con «Iniciar sesión» y el código 123456.».
+  - Celular: la nota bajo el botón queda «Entra con «Iniciar sesión» y el código 123456. Cuando termines, vuelve con «atrás»: aquí te espero.».
+  - El alto máximo de `.qr` suma la nota con `--nota-alto`: 24 px, o 48 px cuando la caja mide menos de 373 px (`@container`), porque ahí la línea se parte. Así el QR sigue en 266 a 1024 y en 320 a 1440. Ese corte depende de Figtree: si la fuente no carga, la línea puede partirse en otro ancho y el QR achicarse unos píxeles.
 
 **Valores que no estaban en el brief**
 - Separación de 8 entre el «+»/«✓» y el texto de la píldora. El ícono mide `1em`, para que el texto no salte al cambiar.
