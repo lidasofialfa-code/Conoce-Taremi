@@ -352,9 +352,9 @@
                     <span class="campo"><span class="campo__k">Servicio</span><span class="campo__v">Cirugía de cataratas</span></span>
                     <span class="campo"><span class="campo__k">Adjuntos</span><span class="campo__v">Orden, historia clínica y exámenes previos</span></span>
                   </span>
-                  <span class="msj__btn">Confirmar y enviar</span>
-                  <span class="msj__btn msj__btn--borde">Revisar documentos</span>
-                  <span class="msj__link">Ahora no</span>
+                  <button type="button" tabindex="-1" class="msj__btn" data-boton="baja">Confirmar y enviar</button>
+                  <button type="button" tabindex="-1" class="msj__btn msj__btn--borde" data-boton>Revisar documentos</button>
+                  <button type="button" tabindex="-1" class="msj__link" data-boton>Ahora no</button>
                 </div>
                 <p class="burbuja burbuja--persona">Confirmar y enviar</p>
               </div>
@@ -380,7 +380,7 @@
                   </span>
                   <p class="msj__d">Radicado #45892 · Orden, historia clínica y exámenes previos</p>
                   <p class="msj__d">Tienen que responder en 1 semana.<br>Si no responden, te digo qué hacer.</p>
-                  <span class="msj__link">Ver qué se envió</span>
+                  <button type="button" tabindex="-1" class="msj__link" data-boton>Ver qué se envió</button>
                 </div>
               </div>
             </li>
@@ -419,7 +419,7 @@
                   </div>
                   <div class="msj">
                     <p class="msj__b">Ahora hay que elegir la fecha de la cirugía.<br>Busco las fechas disponibles en tu EPS.</p>
-                    <span class="msj__btn" aria-hidden="true">Buscar fechas</span>
+                    <button type="button" tabindex="-1" class="msj__btn" aria-hidden="true" data-boton="baja">Buscar fechas</button>
                   </div>
                 </div>
                 <div class="rama__panel" role="tabpanel" id="rama-neg" aria-labelledby="rama-tab-neg" tabindex="0" hidden>
@@ -427,7 +427,7 @@
                     <p class="msj__t msj__t--error"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-alerta"/></svg>Tu EPS negó la autorización.</p>
                     <p class="msj__b">Dice que faltó la justificación médica, pero sí estaba. <b>No fue culpa tuya.</b></p>
                     <p class="msj__b">Puedo pedir que reconsideren, con la justificación de la historia clínica.</p>
-                    <span class="msj__btn" aria-hidden="true">Pedir que reconsideren</span>
+                    <button type="button" tabindex="-1" class="msj__btn" aria-hidden="true" data-boton="rama">Pedir que reconsideren</button>
                   </div>
                 </div>
                 <div class="rama__panel" role="tabpanel" id="rama-est" aria-labelledby="rama-tab-est" tabindex="0" hidden>
@@ -435,8 +435,8 @@
                     <p class="msj__t msj__t--error"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-alerta"/></svg>Tu EPS no respondió a tiempo.</p>
                     <p class="msj__b">El plazo era ayer. <b>La demora es de tu EPS, no tuya.</b></p>
                     <p class="msj__b">Puedo poner una queja ante la Superintendencia de Salud con el radicado #45892.</p>
-                    <span class="msj__btn" aria-hidden="true">Prepara la queja conmigo</span>
-                    <span class="msj__link" aria-hidden="true">Esperar dos días más</span>
+                    <button type="button" tabindex="-1" class="msj__btn" aria-hidden="true" data-boton="rama">Prepara la queja conmigo</button>
+                    <button type="button" tabindex="-1" class="msj__link" aria-hidden="true" data-boton="rama">Esperar dos días más</button>
                   </div>
                 </div>
               </div>
@@ -455,8 +455,8 @@
                   <p class="msj__t">Tu EPS tiene estas fechas:</p>
                   <span class="cupo cupo--elegido">Miércoles · 7:00 a. m.<span class="cupo__r"><svg viewBox="0 0 24 24" focusable="false"><use href="#i-chulo"/></svg></span></span>
                   <span class="cupo">Viernes · 9:30 a. m.<span class="cupo__r"></span></span>
-                  <span class="msj__btn">Confirmar fecha</span>
-                  <span class="msj__link">No me sirve ninguna</span>
+                  <button type="button" tabindex="-1" class="msj__btn" data-boton="baja">Confirmar fecha</button>
+                  <button type="button" tabindex="-1" class="msj__link" data-boton>No me sirve ninguna</button>
                 </div>
                 <p class="burbuja burbuja--persona" aria-hidden="true">Confirmar fecha</p>
                 <div class="msj" aria-hidden="true"><p class="msj__b">Agendé la cirugía de cataratas.</p></div>

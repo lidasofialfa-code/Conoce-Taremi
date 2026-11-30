@@ -322,16 +322,71 @@
         else el.removeAttribute('aria-current');
       });
     }
+    /* Botones del hilo (cambio de Lida): solo dedo y mouse (tabindex -1, dentro de
+       aria-hidden). Un mensaje con botones queda bloqueado cuando el mensaje siguiente
+       cruza la mitad de la pantalla, y se desbloquea al subir. Las ramas del «no»
+       quedan bloqueadas al tocarlas. */
+    var mensajes = seccion.querySelectorAll('.tpaso__hilo > .msj, .tpaso__hilo > .burbuja, .rama__panel > .msj');
+    function visible(el) { return el.getClientRects().length > 0; }
+    function siguiente(msj) {
+      var vio = false, sig = null;
+      Array.prototype.some.call(mensajes, function (m) {
+        if (vio && visible(m)) { sig = m; return true; }
+        if (m === msj) vio = true;
+        return false;
+      });
+      return sig;
+    }
+    function bloquear(mitad) {
+      Array.prototype.forEach.call(mensajes, function (m) {
+        var botones = m.querySelectorAll('[data-boton]');
+        if (!botones.length) return;
+        var sig = siguiente(m);
+        var paso = !!sig && sig.getBoundingClientRect().top <= mitad;
+        var si = paso || m.hasAttribute('data-tocado');
+        botones.forEach(function (b) { b.classList.toggle('usado', si); });
+      });
+    }
+
     function calcular() {
       pedido = false;
       var mitad = window.innerHeight / 2, k = 0;
       partes.forEach(function (p) { if (p.getBoundingClientRect().top <= mitad) k++; });
       if (k !== actual) { actual = k; pintar(k); }
+      bloquear(mitad);
     }
     function pedir() { if (!pedido) { pedido = true; requestAnimationFrame(calcular); } }
     window.addEventListener('scroll', pedir, { passive: true });
     window.addEventListener('resize', pedir);
     calcular();
+
+    function tocar(b) {
+      b.classList.remove('toca'); void b.offsetWidth; b.classList.add('toca');
+      setTimeout(function () { b.classList.remove('toca'); }, 700);
+    }
+    /* Sin foco al tocar: son solo para dedo y mouse */
+    seccion.addEventListener('mousedown', function (e) { if (e.target.closest('[data-boton]')) e.preventDefault(); });
+    seccion.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-boton]');
+      if (!b || b.classList.contains('usado')) return;
+      var accion = b.getAttribute('data-boton');
+      if (!accion) return;                    /* secundarios: no hacen nada */
+      var msj = b.closest('.msj');
+      if (!quieto()) tocar(b);
+      if (accion === 'rama') {
+        msj.setAttribute('data-tocado', '');
+        pedir();
+        return;
+      }
+      /* Camino principal: baja hasta la respuesta siguiente (queda al 40 % de la pantalla,
+         así cruza la mitad y el mensaje tocado se bloquea) */
+      var sig = siguiente(msj);
+      if (!sig) return;
+      var y = window.scrollY + sig.getBoundingClientRect().top - window.innerHeight * 0.4;
+      setTimeout(function () {
+        window.scrollTo({ top: y, behavior: quieto() ? 'auto' : 'smooth' });
+      }, quieto() ? 0 : 250);
+    });
 
     /* Qué llevar (cambio de Lida): cada fila se marca y se desmarca; la barra se
        llena según las marcadas y, con todas, el título pasa a «Todo listo».

@@ -801,6 +801,17 @@ a:focus-visible { border-radius: var(--r-8); }
 }
 .tpaso__hilo .burbuja--persona { margin: 0; }
 
+/* Botones del hilo (cambio de Lida): solo dedo y mouse. Se encogen con la onda de la
+   portada (.toca) y, bloqueados, llevan el estilo «usado» de la portada */
+button.msj__btn, button.msj__link {
+  position: relative; overflow: hidden; width: 100%;
+  border: 0; font-family: var(--f-texto); line-height: 20px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button.msj__link { width: auto; padding: 0 var(--e-8); border-radius: var(--r-8); background: none; }
+button.msj__btn--borde.toca, button.msj__link.toca { --onda: rgba(2,23,28,.16); }
+.msj [data-boton].usado { cursor: default; }
+
 /* Campos de solo lectura (también los usa «Esto le pasé» de la sección 5) */
 .campos { display: flex; flex-direction: column; border-radius: var(--r-16); box-shadow: var(--borde); }
 .campo { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; }

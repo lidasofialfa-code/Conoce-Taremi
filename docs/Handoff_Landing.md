@@ -62,6 +62,15 @@ Una entrada por brief, la más reciente arriba: qué cambió, en qué archivos, 
 - Estado presionado: como un botón claro (`--acento-suave` y escala .97), y fondo al pasar el cursor solo con mouse.
 - Revisión en local, a 1280: el foco llega a las filas con Tab, el anillo se ve y los estados cambian bien (25 % en turquesa, 100 % en verde con «Todo listo», y de vuelta al desmarcar). Sin errores en la consola. No se probó con lector de pantalla.
 - Archivos: `index.html`, `styles.css` y `main.js`.
+- **Botones del hilo de la sección 4, como en la app** (commit aparte):
+  - Pasaron de `span` a `<button tabindex="-1">` con `data-boton`. Son solo para dedo y mouse: siguen dentro de `aria-hidden` (o con su propio `aria-hidden` en los paneles de la rama) y no toman el foco al tocarlos. «Ver la autorización» no estaba en la lista y sigue siendo un dibujo.
+  - **Camino principal** (`data-boton="baja"`: «Confirmar y enviar», «Buscar fechas» y «Confirmar fecha»): se encoge con la onda de la portada (`.toca`). A los 250 ms la página baja con scroll suave hasta el mensaje siguiente y lo deja al 40 % del alto de la pantalla, así que cruza la mitad.
+  - **Bloqueo:** se calcula en la misma función de scroll que ilumina los pasos. Un mensaje con botones se bloquea (sus botones llevan `.usado`, el estilo de la portada) cuando el siguiente mensaje visible cruza la mitad de la pantalla, y se desbloquea al subir. Cuenta como mensaje cualquier burbuja del hilo, incluidas las de la persona. Las pestañas ocultas no cuentan.
+  - **Secundarios** («Revisar documentos», «Ahora no», «Ver qué se envió», «No me sirve ninguna»): no hacen nada y se bloquean con su mensaje.
+  - **Ramas del «no»** (`data-boton="rama"`): se encogen y quedan bloqueadas para el resto de la visita, aunque se suba. No bajan.
+  - Con movimiento reducido no hay onda ni escala, y el salto va sin animación.
+  - La onda de «Esperar dos días más» y de los botones con borde es oscura, como la de las filas de la portada. Los enlaces-botón tienen relleno lateral de 8 y radio 8, para recortar la onda.
+  - Revisión en local, a 1280 y 390: los tres botones principales bajan (entre 166 y 276 px) y bloquean su mensaje con los secundarios. Al subir, el mensaje se desbloquea. «Pedir que reconsideren» queda bloqueado sin bajar, también después de subir. El foco no se mueve, no hay desborde ni errores en la consola. No se probó con movimiento reducido activado.
 
 ## Brief 04 · Construir la página nueva, parte 1: base, portada y secciones 2 y 3 (30 nov 2026)
 
