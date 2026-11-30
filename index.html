@@ -7,10 +7,10 @@
   <meta name="description" content="Prototipo de diseño UX/UI: un asistente que reúne las órdenes, citas y autorizaciones de tu familia y hace el trámite contigo.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CO">
-  <meta property="og:url" content="https://conoce-taremi.vercel.app/">
+  <meta property="og:url" content="https://conocetaremi.vercel.app/">
   <meta property="og:title" content="Taremi · Te ayudo con los trámites de salud de tu familia">
   <meta property="og:description" content="Prototipo de diseño UX/UI de Lida Alfonso. Pruébalo en tu celular.">
-  <meta property="og:image" content="https://conoce-taremi.vercel.app/img/marca/vista-previa.png">
+  <meta property="og:image" content="https://conocetaremi.vercel.app/img/marca/vista-previa.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
   <meta property="og:image:alt" content="Taremi, asistente para los trámites de salud de la familia. Prototipo de diseño UX/UI.">
@@ -18,6 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&family=Outfit:wght@700&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/marca/taremi-mascota.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <!-- Sin JS la barra se queda sólida y con el botón a la vista -->
   <noscript><style>
@@ -42,8 +43,10 @@
 
   <header class="barra" id="barra">
     <div class="barra__in">
-      <a class="barra__logo" href="#portada"><img src="img/marca/taremi-logo.svg" alt="Taremi, ir al inicio" height="28"></a>
+      <a class="barra__logo" href="#portada"><img src="img/marca/taremi-logo.svg" alt="Taremi, ir al inicio" width="125" height="28"></a>
       <a class="boton boton--solido boton--barra barra__cta" href="https://taremi.vercel.app" target="_blank" rel="noopener" data-prototipo>Probar el prototipo<span class="flecha" aria-hidden="true">↗</span><span class="oculto"> (se abre en otra pestaña)</span></a>
+      <!-- Al volver del prototipo, si la tarjeta de comentarios no está a la vista (main.js pone .volvio) -->
+      <a class="boton boton--solido boton--barra barra__volver" id="barra-volver" href="#comentarios">¿Me cuentas qué te pareció?</a>
     </div>
   </header>
 
@@ -56,19 +59,26 @@
 
       <div class="contenedor portada__in">
         <div class="portada__texto">
-          <p class="etiqueta">Prototipo · proyecto de diseño UX/UI</p>
+          <p class="etiqueta">Prototipo UX/UI de Lida Alfonso</p>
           <h1 id="portada-titulo" class="display portada__titulo">Te ayudo con los trámites de salud de tu familia.</h1>
           <p class="cuerpo portada__bajada">Órdenes, citas, autorizaciones y medicamentos. Los reúno, te aviso qué toca primero y hago el trámite contigo.</p>
           <div class="portada__ctas">
             <a id="portada-cta" class="boton boton--solido portada__cta" href="https://taremi.vercel.app" target="_blank" rel="noopener" data-prototipo>Probar el prototipo<span class="flecha" aria-hidden="true">↗</span><span class="oculto"> (se abre en otra pestaña)</span></a>
             <a class="portada__ver" href="#el-problema">Ver cómo funciona<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></a>
           </div>
-          <p class="secundario portada__nota">Prototipo para probar en el navegador. No se descarga.</p>
+          <p class="secundario portada__nota">Se abre en el navegador. No se descarga.</p>
         </div>
 
         <div class="portada__demo">
           <div class="portada__lista">
-            <p class="portada__cuenta">Por hacer · <span id="portada-cuenta">1 de 3</span></p>
+            <div class="portada__cab">
+              <p class="portada__cuenta">Por hacer · <span id="portada-cuenta">1 de 3</span></p>
+              <div class="portada__puntos" role="group" aria-label="Elegir un pendiente">
+                <button class="punto" type="button" aria-pressed="true" aria-label="Cirugía de cataratas" data-punto="0"><i></i></button>
+                <button class="punto" type="button" aria-pressed="false" aria-label="Losartán 50 mg" data-punto="1"><i></i></button>
+                <button class="punto" type="button" aria-pressed="false" aria-label="Control pediátrico" data-punto="2"><i></i></button>
+              </div>
+            </div>
             <div class="portada__filas">
               <div class="fila fila--marta activa" data-fila="0">
                 <span class="fila__avatar" aria-hidden="true">MA</span>
@@ -88,13 +98,8 @@
             </div>
           </div>
 
-          <div class="portada__chat" id="portada-chat" aria-live="polite"></div>
-
-          <div class="portada__puntos" role="group" aria-label="Elegir un pendiente">
-            <button class="punto" type="button" aria-pressed="true" aria-label="Cirugía de cataratas" data-punto="0"><i></i></button>
-            <button class="punto" type="button" aria-pressed="false" aria-label="Losartán 50 mg" data-punto="1"><i></i></button>
-            <button class="punto" type="button" aria-pressed="false" aria-label="Control pediátrico" data-punto="2"><i></i></button>
-          </div>
+          <!-- «off» mientras rota sola; main.js lo pasa a «polite» cuando alguien elige un punto -->
+          <div class="portada__chat" id="portada-chat" aria-live="off"></div>
         </div>
       </div>
     </section>
@@ -118,7 +123,7 @@
             <div class="papel papel--hoja" data-papel="0">
               <p class="hoja__ips">IPS · Laboratorio clínico</p>
               <p class="hoja__tit">ORDEN DE LABORATORIO</p>
-              <p class="hoja__datos">Paciente: Marta<br>Examen: Perfil lipídico<br>Fecha: 09/10/2026<br>Vigencia: 60 días</p>
+              <p class="hoja__datos">Paciente: Marta<br>Examen: Perfil lipídico<br>Fecha: 06/11/2026<br>Vigencia: 60 días</p>
               <div class="hoja__pie">
                 <svg viewBox="0 0 120 40" width="96" height="32" focusable="false"><path d="M4 28c10-18 18-20 16-6s8 4 14-8 6 16 14 6 10-12 18-4 14 2 22-6" fill="none" stroke="#1E3A8A" stroke-width="2" stroke-linecap="round"/></svg>
                 <span>Ayuno de 12 h</span>
@@ -137,7 +142,7 @@
               <span class="sms__txt">
                 <span class="sms__app">Mensajes · hace 3 días</span>
                 <b>891 234</b>
-                <span>IPS: Sofía puede recibir la vacuna de 12 meses desde 24/11. Agende su cita.</span>
+                <span>IPS: Sofía puede recibir la vacuna de 12 meses desde 22/12. Agende su cita.</span>
               </span>
             </div>
           </div>
@@ -185,23 +190,23 @@
         <h2 id="hago-titulo" class="titulo-1 hago__titulo">Yo me acuerdo de todo. Tú solo confirmas.</h2>
 
         <!-- En celular es un carrusel: se recorre con el dedo y, con el foco en él, con las flechas -->
-        <div class="carril" id="carril" tabindex="0" role="region" aria-label="Cuatro cosas que hago contigo. Usa las flechas para recorrerlas.">
+        <div class="carril" id="carril" tabindex="0" role="region" aria-label="Cuatro cosas que hago contigo.">
           <ul class="carril__lista" role="list">
             <!-- 1 · Calendario -->
             <li class="tarjeta">
               <div class="tarjeta__tx">
                 <h3 class="titulo-3">Lo agendado, a la vista.</h3>
-                <p class="tarjeta__frase">Cada cita queda en el Calendario. El día antes, la subo a Inicio.</p>
+                <p class="tarjeta__frase">Cada cita queda en el Calendario. El día antes, te la recuerdo.</p>
               </div>
               <div class="tarjeta__fr" aria-hidden="true">
                 <div class="fr fr--cal">
                   <div class="cal">
                     <span class="cal__dia-sem">L</span><span class="cal__dia-sem">M</span><span class="cal__dia-sem">M</span><span class="cal__dia-sem">J</span><span class="cal__dia-sem">V</span><span class="cal__dia-sem">S</span><span class="cal__dia-sem">D</span>
-                    <span class="cal__d cal__d--pasado">2</span><span class="cal__d cal__d--pasado">3</span><span class="cal__d cal__d--pasado">4</span><span class="cal__d cal__d--pasado">5</span><span class="cal__d cal__d--pasado">6</span><span class="cal__d cal__d--pasado">7</span>
-                    <span class="cal__d cal__d--hoy">8</span>
-                    <span class="cal__d cal__d--cita">9<i></i></span>
-                    <span class="cal__d">10</span><span class="cal__d">11</span><span class="cal__d">12</span><span class="cal__d">13</span><span class="cal__d">14</span><span class="cal__d">15</span>
-                    <span class="cal__d">16</span><span class="cal__d">17</span><span class="cal__d">18</span><span class="cal__d">19</span><span class="cal__d">20</span><span class="cal__d">21</span><span class="cal__d">22</span>
+                    <span aria-hidden="true"></span><span class="cal__d cal__d--pasado">1</span><span class="cal__d cal__d--pasado">2</span><span class="cal__d cal__d--pasado">3</span><span class="cal__d cal__d--pasado">4</span><span class="cal__d cal__d--pasado">5</span>
+                    <span class="cal__d cal__d--hoy">6</span>
+                    <span class="cal__d cal__d--cita">7<i></i></span>
+                    <span class="cal__d">8</span><span class="cal__d">9</span><span class="cal__d">10</span><span class="cal__d">11</span><span class="cal__d">12</span><span class="cal__d">13</span>
+                    <span class="cal__d">14</span><span class="cal__d">15</span><span class="cal__d">16</span><span class="cal__d">17</span><span class="cal__d">18</span><span class="cal__d">19</span><span class="cal__d">20</span>
                   </div>
                   <p class="fr__rotulo">Por hacer</p>
                   <div class="fila fila--sofia">
@@ -218,7 +223,7 @@
             <!-- 2 · Todos los documentos -->
             <li class="tarjeta">
               <div class="tarjeta__tx">
-                <h3 class="titulo-3">Todo queda guardado, por consulta.</h3>
+                <h3 class="titulo-3">Todo queda en la Bóveda, por consulta.</h3>
                 <p class="tarjeta__frase">Cada documento va con la consulta de la que salió.</p>
               </div>
               <div class="tarjeta__fr" aria-hidden="true">
@@ -284,7 +289,7 @@
             <li class="tarjeta">
               <div class="tarjeta__tx">
                 <h3 class="titulo-3">Antes de guardar, te digo qué entendí.</h3>
-                <p class="tarjeta__frase">Si algo no está claro, te pregunto. Nunca asigno nada en silencio.</p>
+                <p class="tarjeta__frase">Si algo no está claro, te pregunto.</p>
               </div>
               <div class="tarjeta__fr" aria-hidden="true">
                 <div class="fr fr--entendi">
@@ -323,7 +328,7 @@
       <div class="contenedor tramite__in">
         <p class="etiqueta">Un trámite completo</p>
         <h2 id="tramite-titulo" class="titulo-1 tramite__titulo">La autorización de Marta, de principio a fin.</h2>
-        <p class="cuerpo tramite__intro">Sonia tocó «Prepárala conmigo». Esto es lo que hago después, hasta que Marta se opera.</p>
+        <p class="cuerpo tramite__intro">Sonia me pidió preparar la autorización. Esto hago hasta que Marta se opera.</p>
 
         <div class="tramite__grid">
           <!-- Computador: lista fija mientras baja el hilo -->
@@ -354,8 +359,8 @@
                     <span class="campo"><span class="campo__k">Adjuntos</span><span class="campo__v">Orden, historia clínica y exámenes previos</span></span>
                   </span>
                   <button type="button" tabindex="-1" class="msj__btn" data-boton="baja">Confirmar y enviar</button>
-                  <button type="button" tabindex="-1" class="msj__btn msj__btn--borde" data-boton>Revisar documentos</button>
-                  <button type="button" tabindex="-1" class="msj__link" data-boton>Ahora no</button>
+                  <span class="msj__btn msj__btn--borde" data-boton>Revisar documentos</span>
+                  <span class="msj__link" data-boton>Ahora no</span>
                 </div>
                 <p class="burbuja burbuja--persona">Confirmar y enviar</p>
               </div>
@@ -379,9 +384,9 @@
                       <span class="avance__p falta"><span class="avance__d">3</span><span class="avance__l">Aprobada</span></span>
                     </span>
                   </span>
-                  <p class="msj__d">Radicado #45892 · Orden, historia clínica y exámenes previos</p>
-                  <p class="msj__d">Tienen que responder en 1 semana.<br>Si no responden, te digo qué hacer.</p>
-                  <button type="button" tabindex="-1" class="msj__link" data-boton>Ver qué se envió</button>
+                  <p class="msj__d">Radicado #45892</p>
+                  <p class="msj__d">Tu EPS tiene que responder en 1 semana.<br>Si no responde, te digo qué hacer.</p>
+                  <span class="msj__link" data-boton>Ver qué se envió</span>
                 </div>
               </div>
             </li>
@@ -394,8 +399,8 @@
                 <p class="secundario tpaso__f">Si dice que no, te digo qué hacer.</p>
               </div>
               <div class="tpaso__hilo">
-                <p class="separador solo-pc" aria-hidden="true"><span>4 días después</span></p>
-                <p class="rama__l" id="rama-titulo">¿Y si tu EPS dice que no?</p>
+                <p class="separador solo-pc" aria-hidden="true"><span>5 días después</span></p>
+                <p class="rama__l" id="rama-titulo">¿Y si tu EPS dice que no, o no responde?</p>
                 <div class="rama__tabs" role="tablist" aria-labelledby="rama-titulo" data-pestanas>
                   <button type="button" role="tab" id="rama-tab-ap" aria-controls="rama-ap" aria-selected="true">La aprueba</button>
                   <button type="button" role="tab" id="rama-tab-neg" aria-controls="rama-neg" aria-selected="false" tabindex="-1">La niega</button>
@@ -453,10 +458,10 @@
               <div class="tpaso__hilo" aria-hidden="true">
                 <div class="msj">
                   <p class="msj__t">Tu EPS tiene estas fechas:</p>
-                  <span class="cupo cupo--elegido">Miércoles · 7:00 a. m.<span class="cupo__r"><svg viewBox="0 0 24 24" focusable="false"><use href="#i-chulo"/></svg></span></span>
+                  <span class="cupo cupo--elegido">Jueves · 7:00 a. m.<span class="cupo__r"><svg viewBox="0 0 24 24" focusable="false"><use href="#i-chulo"/></svg></span></span>
                   <span class="cupo">Viernes · 9:30 a. m.<span class="cupo__r"></span></span>
                   <button type="button" tabindex="-1" class="msj__btn" data-boton="baja">Confirmar fecha</button>
-                  <button type="button" tabindex="-1" class="msj__link" data-boton>No me sirve ninguna</button>
+                  <span class="msj__link" data-boton>No me sirve ninguna</span>
                 </div>
                 <p class="burbuja burbuja--persona">Confirmar fecha</p>
                 <div class="msj"><p class="msj__b">Agendé la cirugía de cataratas.</p></div>
@@ -535,20 +540,24 @@
           <!-- Celular: el botón primero -->
           <div class="prueba__cel">
             <a class="boton boton--solido prueba__cta" href="https://taremi.vercel.app" target="_blank" rel="noopener" data-prototipo>Probar el prototipo<span class="flecha" aria-hidden="true">↗</span><span class="oculto"> (se abre en otra pestaña)</span></a>
-            <p class="secundario prueba__nota">Cuando termines, vuelve con «atrás»: aquí te espero.</p>
+            <p class="secundario prueba__nota">Entra con «Iniciar sesión» y el código 123456. Cuando termines, vuelve con «atrás»: aquí te espero.</p>
           </div>
 
           <!-- Computador: el QR (crece con el espacio que deja la tarjeta, de 240 a 320) y el botón con borde abajo -->
           <div class="prueba__qr">
             <div class="qr">
               <div class="qr__img"><img src="img/marca/qr-prototipo.svg" alt="Código QR que abre el prototipo de Taremi" width="240" height="240"></div>
-              <p>Escanéalo con tu celular</p>
+              <div class="qr__tx">
+                <p>Escanéalo con tu celular</p>
+                <p class="qr__nota">Entra con «Iniciar sesión» y el código 123456.</p>
+              </div>
             </div>
             <a class="boton boton--borde" href="https://taremi.vercel.app" target="_blank" rel="noopener" data-prototipo>O ábrelo aquí<span class="flecha" aria-hidden="true">↗</span><span class="oculto"> (se abre en otra pestaña)</span></a>
           </div>
         </div>
 
         <div class="form-tarjeta" id="comentarios">
+          <h3 class="oculto">Cuéntame qué te pareció</h3>
           <!-- Una sola mascota: la burbuja no se mueve; cambian el gesto y la frase -->
           <div class="habla" id="habla" tabindex="-1">
             <svg class="mascota habla__masc" id="habla-masc" viewBox="0 0 200 200" aria-hidden="true" focusable="false" data-mascota>
@@ -561,44 +570,47 @@
               <circle cx="82.6" cy="94.4" r="3" fill="#FFFFFF"/><circle cx="122.6" cy="94.4" r="3" fill="#FFFFFF"/>
               <path d="M84 119C93 126 107 126 116 119" fill="none" stroke="#02171C" stroke-width="6" stroke-linecap="round"/>
             </svg>
-            <p class="burbuja habla__b" id="habla-frase" aria-live="polite">Dos preguntas rápidas: toca lo que aplique y envíalo al final.</p>
+            <p class="burbuja habla__b" id="habla-frase" aria-live="polite">Dos preguntas rápidas y me ayudas a mejorar.</p>
           </div>
 
           <!-- Contrato con la hoja: docs/Guia_Google_Sheets.md. Los value son el texto que llega -->
           <form class="form" id="formulario" novalidate>
-            <fieldset class="pregunta">
+            <fieldset class="pregunta" aria-describedby="ayuda-para">
               <legend class="titulo-3">¿Para quién haces trámites de salud?</legend>
+              <p class="secundario pregunta__ayuda" id="ayuda-para">Puedes marcar más de una.</p>
               <div class="pregunta__ops">
-                <button type="button" class="pildora" name="para" value="Para mí" aria-pressed="false">Para mí</button>
-                <button type="button" class="pildora" name="para" value="Para mi familia" aria-pressed="false">Para mi familia</button>
-                <button type="button" class="pildora" name="para" value="Por ahora, para nadie" aria-pressed="false" data-excluye>Por ahora, para nadie</button>
+                <button type="button" class="pildora" name="para" value="Para mí" aria-pressed="false"><span class="pildora__i" aria-hidden="true"></span>Para mí</button>
+                <button type="button" class="pildora" name="para" value="Para mi familia" aria-pressed="false"><span class="pildora__i" aria-hidden="true"></span>Para mi familia</button>
+                <button type="button" class="pildora" name="para" value="Por ahora, para nadie" aria-pressed="false" data-excluye><span class="pildora__i" aria-hidden="true"></span>Por ahora, para nadie</button>
               </div>
             </fieldset>
-            <fieldset class="pregunta">
-              <legend class="titulo-3">¿Qué se te complica más?</legend>
+            <fieldset class="pregunta" aria-describedby="ayuda-complica">
+              <legend class="titulo-3">¿Qué se te complica?</legend>
+              <p class="secundario pregunta__ayuda" id="ayuda-complica">Marca todas las que te pasen.</p>
               <div class="pregunta__ops">
-                <button type="button" class="pildora" name="complica" value="Conseguir la cita" aria-pressed="false">Conseguir la cita</button>
-                <button type="button" class="pildora" name="complica" value="Las autorizaciones" aria-pressed="false">Las autorizaciones</button>
-                <button type="button" class="pildora" name="complica" value="Reclamar los medicamentos" aria-pressed="false">Reclamar los medicamentos</button>
-                <button type="button" class="pildora" name="complica" value="Que se venza una orden" aria-pressed="false">Que se venza una orden</button>
-                <button type="button" class="pildora" name="complica" value="Acordarme de todo" aria-pressed="false">Acordarme de todo</button>
-                <button type="button" class="pildora" name="complica" value="Los papeles y las carpetas" aria-pressed="false">Los papeles y las carpetas</button>
-                <button type="button" class="pildora" name="complica" value="Perder tiempo en filas y llamadas" aria-pressed="false">Perder tiempo en filas y llamadas</button>
-                <button type="button" class="pildora" name="complica" value="Otra cosa" aria-pressed="false" data-otra>Otra cosa</button>
+                <button type="button" class="pildora" name="complica" value="Conseguir la cita" aria-pressed="false"><span class="pildora__i" aria-hidden="true"></span>Conseguir la cita</button>
+                <button type="button" class="pildora" name="complica" value="Las autorizaciones" aria-pressed="false"><span class="pildora__i" aria-hidden="true"></span>Las autorizaciones</button>
+                <button type="button" class="pildora" name="complica" value="Reclamar los medicamentos" aria-pressed="false"><span class="pildora__i" aria-hidden="true"></span>Reclamar los medicamentos</button>
+                <button type="button" class="pildora" name="complica" value="Que se venza una orden" aria-pressed="false"><span class="pildora__i" aria-hidden="true"></span>Que se venza una orden</button>
+                <button type="button" class="pildora" name="complica" value="Acordarme de todo" aria-pressed="false"><span class="pildora__i" aria-hidden="true"></span>Acordarme de todo</button>
+                <button type="button" class="pildora" name="complica" value="Los papeles y las carpetas" aria-pressed="false"><span class="pildora__i" aria-hidden="true"></span>Los papeles y las carpetas</button>
+                <button type="button" class="pildora" name="complica" value="Perder tiempo en filas y llamadas" aria-pressed="false"><span class="pildora__i" aria-hidden="true"></span>Perder tiempo en filas y llamadas</button>
+                <button type="button" class="pildora" name="complica" value="Otra cosa" aria-pressed="false" data-otra><span class="pildora__i" aria-hidden="true"></span>Otra cosa</button>
               </div>
             </fieldset>
 
             <!-- Plegados en los dos anchos (cambio de Lida); al volver del prototipo se abren solos -->
             <div class="pliegue">
-              <button type="button" class="pliegue__btn" id="pliegue-btn" aria-expanded="false" aria-controls="pliegue-campos">Escribirme algo más (opcional)<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button type="button" class="pliegue__btn" id="pliegue-btn" aria-expanded="false" aria-controls="pliegue-campos">Escríbeme algo más (opcional)<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               <div class="pliegue__campos cerrado" id="pliegue-campos">
                 <div class="entrada">
-                  <label for="comentario">¿Quieres contarme más? (opcional)</label>
+                  <label for="comentario">Tu comentario</label>
                   <textarea id="comentario" name="comentario" rows="3" placeholder="Lo que le cambiarías a Taremi, o lo que se te complica"></textarea>
                 </div>
                 <div class="entrada">
-                  <label for="correo">Tu correo (opcional, solo si quieres respuesta)</label>
-                  <input id="correo" name="correo" type="email" autocomplete="email" aria-describedby="correo-aviso">
+                  <label for="correo">Tu correo, si quieres que Lida te responda</label>
+                  <input id="correo" name="correo" type="email" autocomplete="email" aria-describedby="correo-nota correo-aviso">
+                  <p class="secundario entrada__nota" id="correo-nota">Lida solo lo usa para responderte. Puedes pedirle que lo borre.</p>
                   <p class="aviso" id="correo-aviso" role="status"></p>
                 </div>
               </div>
@@ -622,6 +634,12 @@
           <div class="resumen" id="resumen" hidden>
             <p class="etiqueta resumen__t">Esto le pasé</p>
             <div class="campos campos--resumen" id="resumen-campos"></div>
+          </div>
+
+          <!-- Después de enviar, un paso más: el prototipo si no lo abrió en esta visita; si ya, el LinkedIn de Lida -->
+          <div class="despues" id="despues" hidden>
+            <a class="boton boton--solido despues__cta" id="despues-prototipo" href="https://taremi.vercel.app" target="_blank" rel="noopener" data-prototipo hidden>Probar el prototipo<span class="flecha" aria-hidden="true">↗</span><span class="oculto"> (se abre en otra pestaña)</span></a>
+            <a class="despues__link" id="despues-linkedin" href="https://www.linkedin.com/in/lida-alfonso-ux-designer/" target="_blank" rel="noopener" hidden>Ver el LinkedIn de Lida<span class="flecha" aria-hidden="true">↗</span><span class="oculto"> (se abre en otra pestaña)</span></a>
           </div>
         </div>
       </div>
