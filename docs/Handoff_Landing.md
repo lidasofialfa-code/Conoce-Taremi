@@ -22,8 +22,12 @@ Una entrada por brief, la más reciente arriba: qué cambió, en qué archivos, 
   - Celular: la nota bajo el botón queda «Entra con «Iniciar sesión» y el código 123456. Cuando termines, vuelve con «atrás»: aquí te espero.».
   - El alto máximo de `.qr` suma la nota con `--nota-alto`: 24 px, o 48 px cuando la caja mide menos de 373 px (`@container`), porque ahí la línea se parte. Así el QR sigue en 266 a 1024 y en 320 a 1440. Ese corte depende de Figtree: si la fuente no carga, la línea puede partirse en otro ancho y el QR achicarse unos píxeles.
 
+- **Segundo cambio de Lida** (commit aparte; `styles.css`): el «+» hacía crecer la tarjeta del formulario, y en computador «O ábrelo aquí» quedaba debajo del borde de la pantalla. Ese botón va al fondo de la columna para alinearse con «Enviar respuestas», así que achicar el QR no lo subía. Se achicó el «+»: separación de 4 con el texto y el símbolo en 14 px (solo el símbolo, no la píldora), en una caja de 14 px de ancho.
+  - Resultado medido: a 1440 y a 1600, «¿Para quién…?» vuelve a una fila y «¿Qué se te complica?» pasa de 5 a 4 filas, las mismas que sin el ícono. La tarjeta queda 88 px más baja, el botón sube lo mismo y el QR pasa de 320 a 308. A 390, las filas son las mismas con y sin ícono. Al marcar, el texto no se mueve.
+  - Si en pantallas bajas el botón sigue sin verse, queda la opción de ponerlo justo debajo del QR, sin alinearlo con «Enviar respuestas». Eso cambia una decisión del Brief 05 y lo decide Lida.
+
 **Valores que no estaban en el brief**
-- Separación de 8 entre el «+»/«✓» y el texto de la píldora. El ícono mide `1em`, para que el texto no salte al cambiar.
+- El «+»/«✓» va en 14 px (el tamaño de la etiqueta en computador; no está en la escala de cuerpo), con 4 de separación y una caja de 14 px para que el texto no salte al cambiar.
 - La nota del correo lleva 4 de separación arriba, como las ayudas.
 - Puntos de la portada: margen `-11px -18px -11px 0` para que la línea siga midiendo 22 px y el punto visible del último quede al borde. El último lleva `justify-items: end` y 18 px de relleno, así queda al borde tanto marcado (28 px) como sin marcar (8 px).
 - Separación de 24 sobre el bloque `#despues`. El enlace al LinkedIn usa el estilo del botón del pliegue (teal, 700, subrayado, 44 de alto).

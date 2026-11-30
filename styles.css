@@ -163,7 +163,7 @@ a:focus-visible { border-radius: var(--r-8); }
 
 /* Píldora de opción (componente «Opción») */
 .pildora {
-  display: inline-flex; align-items: center; justify-content: center; gap: var(--e-8);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--e-4);
   min-height: 36px; padding: 0 16px; position: relative;
   border: 0; border-radius: var(--r-pildora);
   background: var(--blanco); color: var(--tinta);
@@ -172,7 +172,8 @@ a:focus-visible { border-radius: var(--r-8); }
   transition: background-color var(--t-100) var(--curva), transform var(--t-100) var(--curva);
 }
 /* «+» sin marcar, «✓» marcada (solo de la landing); el estado lo anuncia aria-pressed */
-.pildora__i { flex: none; width: 1em; text-align: center; }
+/* Solo el símbolo va en 14 (el tamaño de la etiqueta en computador); el ancho fijo evita que el texto salte al cambiar */
+.pildora__i { flex: none; width: 14px; font-size: 14px; text-align: center; }
 .pildora__i::before { content: "+"; }
 .pildora[aria-pressed="true"] .pildora__i::before { content: "✓"; }
 .pildora::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
