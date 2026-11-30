@@ -85,6 +85,22 @@ Una entrada por brief, la más reciente arriba: qué cambió, en qué archivos, 
   - No cambiaron los tamaños de letra ni de las píldoras.
   - Medido a 1280 × 800, con la sección arriba de la pantalla: la etiqueta queda en y = 96, bajo la barra, y la tarjeta termina en y = 796. Con el comentario abierto ya no cabe (termina en 1018).
 - Revisión en local, a 390, 1024 y 1280: los pasos 1 → 6 se iluminan en orden, sin desborde ni errores en la consola.
+- **QR que llena la columna y botones alineados, en computador** (commit aparte). Esto reemplaza el QR fijo de 240 del punto anterior:
+  - Las dos columnas miden lo mismo: se quitó `align-items: start` de la cuadrícula, así que manda el alto de la tarjeta.
+  - La columna izquierda es flex: textos arriba, la caja del QR en medio (`flex: 1`, `min-height: 0`) y «O ábrelo aquí» abajo con `margin-top: auto`. La columna lleva el mismo relleno de abajo que la tarjeta (32), y así los dos botones quedan alineados.
+  - El QR va en un envoltorio `.qr__img` con `container-type: size` y mide `clamp(240px, min(100cqw, 100cqh), 320px)`: cuadrado, llena la caja, entre 240 y 320.
+  - La caja crece solo hasta que el QR llega a su tope. Ese tope es 320, o el ancho útil de la caja si es menor: `.prueba__qr` es contenedor de ancho y la caja tiene `max-height` con `100cqw`. Lo que sobra va entre la caja y el botón.
+  - «Escanéalo con tu celular» sigue debajo, dentro de la caja. No cambiaron la tarjeta ni el alto de la sección.
+  - Medido con el comentario cerrado y abierto:
+
+    | Ancho | Cerrado | Abierto |
+    | --- | --- | --- |
+    | 1024 | 266 (lo limita el ancho de la columna) | 266 |
+    | 1100 | 260 | 297 |
+    | 1280 y 1440 | 306 | 320 |
+
+    En los cuatro anchos, «O ábrelo aquí» y «Enviar respuestas» terminan a la misma altura, no queda espacio vacío dentro de la caja y no hay desborde. A 1280 la sección sigue midiendo 860.
+  - Usa consultas de contenedor (Chrome 105+, Safari 16+). En un navegador más viejo el QR no se dimensiona bien.
 
 ## Brief 04 · Construir la página nueva, parte 1: base, portada y secciones 2 y 3 (30 nov 2026)
 

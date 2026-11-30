@@ -1044,18 +1044,29 @@ button.msj__btn--borde.toca, button.msj__link.toca { --onda: rgba(2,23,28,.16); 
 
 @media (min-width: 1024px) {
   .prueba__in {
-    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-64); align-items: start;
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-64);
     padding-top: var(--s-96); padding-bottom: var(--s-64);
   }
   .prueba__cel { display: none; }
-  .prueba__qr { display: flex; flex-direction: column; align-items: flex-start; gap: var(--e-24); margin-top: var(--s-32); }
+  /* Cambio de Lida: las dos columnas miden lo mismo (manda el alto de la tarjeta).
+     La izquierda es una columna flex: textos arriba, «O ábrelo aquí» abajo (alineado con
+     «Enviar respuestas»: mismo relleno de abajo que la tarjeta) y la caja del QR en medio. */
+  .prueba__izq { display: flex; flex-direction: column; padding-bottom: var(--s-32); }
+  .prueba__qr { flex: 1; min-height: 0; container-type: inline-size; display: flex; flex-direction: column; align-items: flex-start; gap: var(--e-24); margin-top: var(--s-32); }
+  .prueba__qr .boton { margin-top: auto; }
   .qr {
+    /* Crece hasta que el QR llega a su tope: 320, o el ancho de la caja si es menor
+       (QR + texto 28 + separación 12 + relleno 2 × 24); lo que sobre va entre la caja y el botón */
+    flex: 1 1 auto; min-height: 0;
+    max-height: calc(min(320px, 100cqw - 2 * var(--e-24)) + 28px + var(--e-12) + 2 * var(--e-24));
+    align-self: stretch;
     display: flex; flex-direction: column; align-items: center; gap: var(--e-12);
-    max-width: 100%; padding: var(--e-24);
+    padding: var(--e-24);
     border-radius: var(--r-24); background: var(--blanco); box-shadow: var(--borde);
   }
-  /* 240 px (cambio de Lida: toda la sección cabe en 800 px de alto); la caja se ajusta al QR */
-  .qr img { width: 240px; max-width: 100%; height: auto; }
+  /* El QR llena el espacio de la caja, cuadrado, entre 240 y 320 */
+  .qr__img { flex: 1 1 auto; align-self: stretch; min-height: 240px; display: grid; place-items: center; container-type: size; }
+  .qr img { width: clamp(240px, min(100cqw, 100cqh), 320px); height: auto; aspect-ratio: 1; }
   .qr p { font-size: 18px; line-height: 28px; font-weight: 700; text-align: center; }
   .form-tarjeta { margin-top: 0; padding: var(--s-32); }
   .resumen { margin-top: var(--s-32); }
