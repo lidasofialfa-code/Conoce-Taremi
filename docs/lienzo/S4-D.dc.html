@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Sección 4 · D · Hilo y línea · computador</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&amp;family=Outfit:wght@700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Figtree,system-ui,sans-serif;color:#02171C}
+a{color:#0B5C64}a:hover{color:#02171C}
+.banda{background:#EDF3F6;min-height:100vh}
+.sec{max-width:1200px;margin:0 auto;padding:48px 16px 64px;box-sizing:border-box}
+.etq{margin:0;font-size:13px;line-height:18px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0B5C64}
+.t1{margin:12px 0 0;font:700 32px/38px Outfit,sans-serif;letter-spacing:-.01em;max-width:760px}
+.intro{margin:16px 0 0;font-size:18px;line-height:28px;max-width:560px}
+.hilo{display:flex;flex-direction:column;gap:12px;max-width:420px}
+.tm{position:relative;align-self:flex-start;box-sizing:border-box;width:100%;max-width:380px;padding:16px;background:#FFFFFF;border-radius:16px 16px 16px 4px;box-shadow:0 12px 28px rgba(3,14,27,.10);display:flex;flex-direction:column;gap:10px}
+.tm.err{box-shadow:inset 0 0 0 1.5px #99090E,0 12px 28px rgba(3,14,27,.10)}
+.tm.conm{margin-left:0}
+.masc{position:absolute;left:-52px;top:-6px}
+.yo{align-self:flex-end;margin:0;padding:12px 16px;border-radius:16px 16px 4px 16px;background:#BAF1F6;font-size:16px;line-height:22px;box-shadow:inset 0 0 0 .5px rgba(2,23,28,.12),0 12px 28px rgba(3,14,27,.10)}
+.wt{margin:0;font-size:16px;line-height:22px;font-weight:700}
+.err-t{color:#99090E;display:flex;align-items:center;gap:8px}
+.wb{margin:0;font-size:16px;line-height:22px}
+.wd{margin:0;font-size:15px;line-height:21px;color:#3F5357}
+.campos{display:flex;flex-direction:column;border-radius:16px;box-shadow:inset 0 0 0 .5px rgba(2,23,28,.12)}
+.campo{display:flex;flex-direction:column;gap:2px;padding:10px 14px}
+.campo+.campo{box-shadow:inset 0 .5px 0 rgba(2,23,28,.12)}
+.campo-k{font-size:13px;line-height:18px;color:#3F5357}
+.campo-v{font-size:15px;line-height:20px}
+.btn-p{display:grid;place-items:center;min-height:44px;border-radius:999px;background:#02171C;color:#FFFFFF;font-weight:700;font-size:15px}
+.btn-s{display:grid;place-items:center;min-height:44px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #02171C;font-weight:700;font-size:15px}
+.link-u{align-self:center;display:grid;place-items:center;min-height:36px;font-size:15px;font-weight:700;color:#0B5C64;text-decoration:underline;text-underline-offset:3px}
+.est{display:flex;flex-direction:column;gap:12px;padding:12px;border-radius:16px;box-shadow:inset 0 0 0 1.5px #04781B}
+.est-l{display:flex;align-items:center;gap:8px;font-size:13px;line-height:18px;font-weight:700;color:#04781B}
+.est-ok{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#04781B;color:#FFFFFF}
+.est-ok svg{width:12px;height:12px}
+.pasos{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pasos::before,.pasos::after{content:"";position:absolute;top:11px;left:16.667%;height:2px}
+.pasos::before{right:16.667%;background:rgba(2,23,28,.12)}
+.pasos::after{width:calc(66.667% * var(--avance,0));background:#02171C}
+.paso{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pd{display:grid;place-items:center;width:24px;height:24px;box-sizing:border-box;border-radius:50%;background:#FFFFFF;border:2px solid rgba(2,23,28,.12);font-size:13px;font-weight:700;color:#3F5357}
+.paso.done .pd{background:#02171C;border-color:#02171C;color:#FFFFFF}
+.paso.now .pd{border-color:#02171C;color:#02171C}
+.pl{font-size:13px;line-height:18px;font-weight:700;text-align:center}
+.paso.todo .pl{color:#3F5357}
+.est-doc{display:block;padding-top:12px;box-shadow:inset 0 .5px 0 rgba(2,23,28,.12)}
+.fdoc{display:flex;align-items:center;gap:12px;min-height:44px}
+.fdoc-ic{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#FFECF2}
+.fdoc-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fdoc-v{font-size:15px;line-height:20px}
+.fdoc-k{font-size:13px;line-height:18px;color:#3F5357}
+.fdoc-ch{color:#3F5357;display:grid}
+.slot{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 16px;border-radius:16px;box-shadow:inset 0 0 0 .5px rgba(2,23,28,.12);font-size:16px}
+.slot.sel{background:#FFECF2;box-shadow:inset 0 0 0 1.5px #02171C;font-weight:700}
+.slot-r{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(2,23,28,.3);color:transparent}
+.slot.sel .slot-r{background:#02171C;box-shadow:none;color:#FFFFFF}
+.barra{display:block;height:6px;border-radius:3px;background:#EEF2F3;overflow:hidden}
+.barra i{display:block;width:0;height:100%;background:#04781B}
+.grp{margin:4px 0 0;font-size:13px;line-height:18px;color:#3F5357}
+.chks{display:flex;flex-direction:column;gap:6px}
+.chk{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:12px;box-shadow:inset 0 0 0 .5px rgba(2,23,28,.12);font-size:15px;line-height:20px}
+.chk-b{flex:none;width:20px;height:20px;border-radius:6px;box-shadow:inset 0 0 0 1.5px rgba(2,23,28,.45)}
+.sep{margin:12px 0;display:flex;justify-content:center}
+.sep span{padding:4px 12px;border-radius:999px;background:rgba(2,23,28,.06);font-size:13px;line-height:18px;font-weight:700;color:#3F5357}
+.rama{display:flex;flex-wrap:wrap;gap:8px}
+.rama button{font:inherit;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#FFFFFF;box-shadow:inset 0 0 0 .5px rgba(2,23,28,.12);font-size:15px;color:#02171C;cursor:pointer}
+.rama button[aria-pressed="true"]{background:#02171C;color:#FFFFFF;font-weight:700;box-shadow:none}
+.rama button:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(83,219,232,.45)}
+.rama-l{margin:0 0 8px;font-size:15px;line-height:22px;color:#3F5357}
+@media (min-width:1024px){
+.sec{padding:96px 96px 128px}
+.etq{font-size:14px;line-height:20px}
+.t1{font-size:56px;line-height:62px}
+}
+
+.hilo-g{display:flex;flex-direction:column;gap:12px}
+.a-grid{display:flex;flex-direction:column;gap:32px;margin-top:40px}
+.lista{display:none}
+.ph{display:flex;gap:12px;align-items:flex-start;margin:24px 0 4px}
+.ph:first-child{margin-top:0}
+.ph-n{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#02171C;color:#FFFFFF;font-weight:700;font-size:15px}
+.ph-tx{display:flex;flex-direction:column;gap:2px}
+.ph-tx b{font-size:18px;line-height:24px}
+.ph-tx span{font-size:15px;line-height:21px;color:#3F5357}
+.hilo{padding-left:52px;max-width:432px;box-sizing:border-box}
+.ph{margin-left:-52px}
+@media (min-width:1024px){
+.a-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;margin-top:64px;align-items:start}
+.lista{display:flex;flex-direction:column;gap:4px;position:sticky;top:96px;margin:0;padding:0;list-style:none}
+.lista li{display:flex;gap:16px;align-items:flex-start;padding:16px 0;opacity:.45}
+.lista li.on{opacity:1}
+.lista li .ph-n{background:#FFFFFF;color:#02171C;box-shadow:inset 0 0 0 1.5px #02171C}
+.lista li.on .ph-n{background:#02171C;color:#FFFFFF;box-shadow:none}
+.lista li b{display:block;font:700 24px/30px Figtree,sans-serif}
+.lista li span.f{display:block;margin-top:4px;font-size:18px;line-height:28px;color:#3F5357}
+.ph{display:none}
+.hilo{padding-left:56px;max-width:460px}
+.sep.paso-sep{margin-top:40px}
+}
+
+.hilo-g{display:flex;flex-direction:column;gap:12px}
+.b-lin{position:relative;display:flex;flex-direction:column;gap:24px;margin:40px 0 0;padding:0 0 0 44px;list-style:none}
+.b-lin::before{content:"";position:absolute;left:15px;top:16px;bottom:16px;width:2px;background:rgba(2,23,28,.2)}
+.b-m{position:relative}
+.b-n{position:absolute;left:-44px;top:0;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#02171C;color:#FFFFFF;font-weight:700;font-size:15px}
+.b-t{margin:4px 0 0;font:700 20px/26px Figtree,sans-serif}
+.b-f{margin:4px 0 0;font-size:16px;line-height:24px;color:#3F5357}
+.b-fr{position:relative;margin-top:16px;height:300px;overflow:hidden;border-radius:24px;background:#FFFFFF;box-shadow:inset 0 0 0 .5px rgba(2,23,28,.12)}
+.b-fr-in{position:absolute;left:16px;right:16px;top:20px;display:flex;flex-direction:column;gap:12px}
+.b-fr .tm{box-shadow:inset 0 0 0 .5px rgba(2,23,28,.12),0 12px 28px rgba(3,14,27,.10)}
+.b-fr .tm.err{box-shadow:inset 0 0 0 1.5px #99090E}
+.b-fr .masc{display:none}
+.b-rama{margin-top:16px;padding:16px;border-radius:24px;box-shadow:inset 0 0 0 1.5px #99090E;background:#FFFFFF}
+.b-rama-t{margin:0;font:700 18px/24px Figtree,sans-serif;color:#99090E}
+.b-rama-f{margin:4px 0 12px;font-size:15px;line-height:22px;color:#3F5357}
+.b-rama .tm{max-width:none;box-shadow:inset 0 0 0 .5px rgba(2,23,28,.12)}
+.b-rama .tm.err{box-shadow:inset 0 0 0 1.5px #99090E}
+@media (min-width:1024px){
+.b-lin{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;padding:56px 0 0;margin-top:64px}
+.b-lin::before{left:16px;right:16px;top:15px;bottom:auto;width:auto;height:2px}
+.b-n{left:0;top:-56px}
+.b-fr{height:360px}
+.b-fr-in{left:12px;right:12px}
+.b-fr .tm{padding:12px}
+.b-rama{grid-column:3 / span 3;margin-top:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.b-rama-h{grid-column:1 / -1}
+.b-rama-f{margin-bottom:0}
+}
+
+.solo-pc{display:none}
+.solo-cel{display:block}
+/* línea de la lista (computador) */
+.lista{gap:0}
+.lista li{position:relative;opacity:1;color:#3F5357}
+.lista li .ph-n{background:#FFFFFF;color:#3F5357;box-shadow:inset 0 0 0 2px rgba(2,23,28,.2)}
+.lista li:not(:last-child)::after{content:"";position:absolute;left:15px;top:48px;bottom:-16px;width:2px;background:rgba(2,23,28,.2)}
+.lista li.hecho::after{background:#02171C}
+.lista li.hecho,.lista li.on{color:#02171C}
+.lista li.hecho .ph-n,.lista li.on .ph-n{background:#02171C;color:#FFFFFF;box-shadow:none}
+.lista li.on b{font-weight:700}
+.lista li.hecho b,.lista li.todo b{font-weight:400}
+.lista li.on .ph-n{box-shadow:0 0 0 6px rgba(83,219,232,.35)}
+/* línea de tiempo (celular) */
+.b-lin::before{display:none}
+.b-m:not(:last-child)::after,.b-rama::after{content:"";position:absolute;left:-29px;top:32px;bottom:-24px;width:2px;background:rgba(2,23,28,.2)}
+.b-rama::after{top:-24px}
+.b-m.hecho::after{background:#02171C}
+.b-n{background:#FFFFFF;color:#3F5357;box-shadow:inset 0 0 0 2px rgba(2,23,28,.2)}
+.b-m.hecho .b-n,.b-m.on .b-n{background:#02171C;color:#FFFFFF;box-shadow:none}
+.b-m.on .b-n{box-shadow:0 0 0 6px rgba(83,219,232,.35)}
+.b-m.todo .b-t{color:#3F5357}
+.b-rama{position:relative}
+@media (min-width:1024px){
+.solo-pc{display:block}
+.solo-cel{display:none}
+}
+
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));box-shadow:inset 0 -1px 0 rgba(2,23,28,.12);margin-bottom:8px}
+.tabs button{position:relative;font:inherit;min-height:48px;padding:0 8px;border:0;background:none;font-size:16px;line-height:22px;color:#3F5357;cursor:pointer}
+.tabs button[aria-selected="true"]{color:#02171C;font-weight:700}
+.tabs button[aria-selected="true"]::after{content:"";position:absolute;left:4px;right:4px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:#02171C}
+.tabs button:hover{color:#02171C}
+.tabs button:focus-visible{outline:none;box-shadow:inset 0 0 0 3px rgba(83,219,232,.45);border-radius:8px}
+.rama-l{margin:8px 0 0}
+/* celular: línea de tiempo con los mensajes completos, sin tarjeta ni recorte */
+.b-hilo{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.b-hilo .masc{display:none}
+.b-hilo .tm{max-width:none}
+.b-hilo .sep{margin:4px 0}
+.b-lin{gap:40px}
+.b-m:not(:last-child)::after{bottom:-40px}
+@media (min-width:1024px){.tabs{max-width:380px}}
+</style>
+</helmet>
+<div class="banda"><section class="sec"><p class="etq">Un trámite completo</p><h2 class="t1">La autorización de Marta, de principio a fin.</h2><p class="intro">Sonia tocó «Prepárala conmigo». Esto es lo que hago después, hasta que Marta se opera.</p><div class="solo-pc"><div class="a-grid"><ol class="lista" aria-label="Los pasos"><li class="hecho"><span class="ph-n"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span><b>Te muestro qué voy a enviar</b><span class="f">Nada sale sin tu sí.</span></span></li><li class="hecho"><span class="ph-n"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span><b>La radico en tu EPS</b><span class="f">Y te digo cuánto tiene para responder.</span></span></li><li class="on" aria-current="step"><span class="ph-n">3</span><span><b>Tu EPS responde</b><span class="f">Si dice que no, te digo qué hacer.</span></span></li><li class="todo"><span class="ph-n">4</span><span><b>Agendamos la cirugía</b><span class="f">El día antes, te digo qué llevar.</span></span></li><li class="todo"><span class="ph-n">5</span><span><b>Cierro el trámite</b><span class="f">Todo queda en la Bóveda.</span></span></li></ol><div class="hilo"><div class="tm conm"><p class="wt">Revisa que esté bien antes de enviar.</p><p class="wd">La radico en el portal de tu EPS.</p><span class="campos"><span class="campo"><span class="campo-k">Paciente</span><span class="campo-v">Marta</span></span><span class="campo"><span class="campo-k">Servicio</span><span class="campo-v">Cirugía de cataratas</span></span><span class="campo"><span class="campo-k">Adjuntos</span><span class="campo-v">Orden, historia clínica y exámenes previos</span></span></span><span class="btn-p">Confirmar y enviar</span><span class="btn-s">Revisar documentos</span><span class="link-u">Ahora no</span></div><p class="yo">Confirmar y enviar</p><div class="tm "><p class="wt">Radiqué la autorización en tu EPS.</p><span class="est"><span class="est-l"><span class="est-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Radicada en el portal de tu EPS</span><span class="pasos" style="--avance:0.5"><span class="paso done"><span class="pd"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="pl">Radicada</span></span><span class="paso now"><span class="pd">2</span><span class="pl">En revisión</span></span><span class="paso todo"><span class="pd">3</span><span class="pl">Aprobada</span></span></span></span><p class="wd">Radicado #45892 · Orden, historia clínica y exámenes previos</p><p class="wd">Tienen que responder en 1 semana.<br>Si no responden, te digo qué hacer.</p><span class="link-u">Ver qué se envió</span></div><p class="sep"><span>4 días después</span></p><p class="rama-l">¿Y si tu EPS dice que no?</p><div class="tabs" role="tablist" aria-label="Qué responde tu EPS"><button type="button" role="tab" aria-selected="{{ apOn }}" onClick="{{ verAp }}">La aprueba</button><button type="button" role="tab" aria-selected="{{ negOn }}" onClick="{{ verNeg }}">La niega</button><button type="button" role="tab" aria-selected="{{ estOn }}" onClick="{{ verEst }}">No responde</button></div><div role="tabpanel" class="hilo-g"><sc-if value="{{ apOn }}" hint-placeholder-val="{{ true }}"><div class="hilo-g"><div class="tm conm"><svg class="masc" viewBox="0 0 200 200" width="40" height="40" aria-hidden="true"><defs><radialGradient id="mD1" gradientUnits="userSpaceOnUse" cx="70" cy="55" r="150"><stop offset="0" stop-color="#A6F0F6"></stop><stop offset=".55" stop-color="#53DBE8"></stop><stop offset="1" stop-color="#27B3C4"></stop></radialGradient></defs><path d="M36 104C20 94 12 78 16 60" fill="none" stroke="url(#mD1)" stroke-width="15" stroke-linecap="round"></path><path d="M164 104C180 94 188 78 184 60" fill="none" stroke="url(#mD1)" stroke-width="15" stroke-linecap="round"></path><path d="M100 26C130 24 166 48 170 86C174 130 148 172 104 178C60 184 26 154 20 110C15 64 52 30 100 26Z" fill="url(#mD1)"></path><ellipse cx="68" cy="56" rx="22" ry="12" transform="rotate(-24 68 56)" fill="#FFFFFF" opacity=".42"></ellipse><ellipse cx="66" cy="114" rx="7.3" ry="4.7" fill="#F2B4C7" opacity=".8"></ellipse><ellipse cx="134" cy="114" rx="7.3" ry="4.7" fill="#F2B4C7" opacity=".8"></ellipse><path d="M72 98C76 90 86 90 90 98" fill="none" stroke="#02171C" stroke-width="6" stroke-linecap="round"></path><path d="M110 98C114 90 124 90 128 98" fill="none" stroke="#02171C" stroke-width="6" stroke-linecap="round"></path><path d="M84 119C93 128 107 128 116 119" fill="none" stroke="#02171C" stroke-width="6" stroke-linecap="round"></path></svg><p class="wt">Tu EPS aprobó la autorización.</p><span class="est"><span class="est-l"><span class="est-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Aprobada por tu EPS</span><span class="pasos" style="--avance:1.0"><span class="paso done"><span class="pd"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="pl">Radicada</span></span><span class="paso done"><span class="pd"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="pl">En revisión</span></span><span class="paso done"><span class="pd"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="pl">Aprobada</span></span></span><span class="est-doc"><span class="fdoc"><span class="fdoc-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg></span><span class="fdoc-tx"><span class="fdoc-v">Autorización de servicios</span><span class="fdoc-k">En la Bóveda de Marta</span></span><span class="fdoc-ch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></span></span></span><span class="link-u">Ver la autorización</span></div><div class="tm "><p class="wb">Ahora hay que elegir la fecha de la cirugía.<br>Busco las fechas disponibles en tu EPS.</p><span class="btn-p">Buscar fechas</span></div></div></sc-if><sc-if value="{{ negOn }}" hint-placeholder-val="{{ false }}"><div class="hilo-g"><div class="tm err"><p class="wt err-t"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"></path><path d="M12 10v4.5M12 17.5h.01"></path></svg>Tu EPS negó la autorización.</p><p class="wb">Dice que faltó la justificación médica, pero sí estaba. <b>No fue culpa tuya.</b></p><p class="wb">Puedo pedir que reconsideren, con la justificación de la historia clínica.</p><span class="btn-p">Pedir que reconsideren</span></div></div></sc-if><sc-if value="{{ estOn }}" hint-placeholder-val="{{ false }}"><div class="hilo-g"><div class="tm err"><p class="wt err-t"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"></path><path d="M12 10v4.5M12 17.5h.01"></path></svg>Tu EPS no respondió a tiempo.</p><p class="wb">El plazo era ayer. <b>La demora es de tu EPS, no tuya.</b></p><p class="wb">Puedo poner una queja ante la Superintendencia de Salud con el radicado #45892.</p><span class="btn-p">Prepara la queja conmigo</span><span class="link-u">Esperar dos días más</span></div></div></sc-if></div><div class="tm "><p class="wt">Tu EPS tiene estas fechas:</p><span class="slot sel"><span class="slot-w">Miércoles · 7:00 a. m.</span><span class="slot-r"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></span><span class="slot"><span class="slot-w">Viernes · 9:30 a. m.</span><span class="slot-r"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></span><span class="btn-p">Confirmar fecha</span><span class="link-u">No me sirve ninguna</span></div><p class="yo">Confirmar fecha</p><div class="tm conm"><p class="wb">Agendé la cirugía de cataratas.</p></div><p class="sep"><span>1 semana después</span></p><div class="tm "><p class="wb">Mañana es la cirugía de Marta, a las 7:00 a. m.</p></div><div class="tm "><p class="wt">Qué llevar</p><span class="barra"><i></i></span><p class="grp">En tu celular</p><span class="chks"><span class="chk"><span class="chk-b"></span><span>Autorización de tu EPS</span></span></span><p class="grp">Llévalo en físico</p><span class="chks"><span class="chk"><span class="chk-b"></span><span>Cédula de Marta</span></span></span><p class="grp">Preparación</p><span class="chks"><span class="chk"><span class="chk-b"></span><span>En ayunas: sin comer desde las 11:00 p. m.</span></span><span class="chk"><span class="chk-b"></span><span>Ir con un acompañante</span></span></span><p class="wd">Lo dice la orden del médico.</p></div><p class="sep"><span>Al día siguiente</span></p><p class="yo">Ya se la hicieron</p><div class="tm conm"><svg class="masc" viewBox="0 0 200 200" width="40" height="40" aria-hidden="true"><defs><radialGradient id="mD2" gradientUnits="userSpaceOnUse" cx="70" cy="55" r="150"><stop offset="0" stop-color="#A6F0F6"></stop><stop offset=".55" stop-color="#53DBE8"></stop><stop offset="1" stop-color="#27B3C4"></stop></radialGradient></defs><path d="M36 104C20 94 12 78 16 60" fill="none" stroke="url(#mD2)" stroke-width="15" stroke-linecap="round"></path><path d="M164 104C180 94 188 78 184 60" fill="none" stroke="url(#mD2)" stroke-width="15" stroke-linecap="round"></path><path d="M100 26C130 24 166 48 170 86C174 130 148 172 104 178C60 184 26 154 20 110C15 64 52 30 100 26Z" fill="url(#mD2)"></path><ellipse cx="68" cy="56" rx="22" ry="12" transform="rotate(-24 68 56)" fill="#FFFFFF" opacity=".42"></ellipse><ellipse cx="66" cy="114" rx="7.3" ry="4.7" fill="#F2B4C7" opacity=".8"></ellipse><ellipse cx="134" cy="114" rx="7.3" ry="4.7" fill="#F2B4C7" opacity=".8"></ellipse><path d="M72 98C76 90 86 90 90 98" fill="none" stroke="#02171C" stroke-width="6" stroke-linecap="round"></path><path d="M110 98C114 90 124 90 128 98" fill="none" stroke="#02171C" stroke-width="6" stroke-linecap="round"></path><path d="M84 119C93 128 107 128 116 119" fill="none" stroke="#02171C" stroke-width="6" stroke-linecap="round"></path></svg><p class="wt">Cerré el trámite de la cirugía.</p><span class="est"><span class="est-l"><span class="est-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Resuelto</span><span class="est-doc"><span class="fdoc"><span class="fdoc-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span><span class="fdoc-tx"><span class="fdoc-v">Quedó en la Bóveda</span><span class="fdoc-k">Orden, autorización y cirugía</span></span><span class="fdoc-ch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></span></span></span></div><div class="tm "><p class="wb">Si le dieron una orden de control, tráemela y la organizo.</p></div></div></div></div><div class="solo-cel"><ol class="b-lin"><li class="b-m hecho"><span class="b-n"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><h3 class="b-t">Te muestro qué voy a enviar</h3><p class="b-f">Nada sale sin tu sí.</p><div class="b-hilo"><div class="tm "><p class="wt">Revisa que esté bien antes de enviar.</p><p class="wd">La radico en el portal de tu EPS.</p><span class="campos"><span class="campo"><span class="campo-k">Paciente</span><span class="campo-v">Marta</span></span><span class="campo"><span class="campo-k">Servicio</span><span class="campo-v">Cirugía de cataratas</span></span><span class="campo"><span class="campo-k">Adjuntos</span><span class="campo-v">Orden, historia clínica y exámenes previos</span></span></span><span class="btn-p">Confirmar y enviar</span><span class="btn-s">Revisar documentos</span><span class="link-u">Ahora no</span></div><p class="yo">Confirmar y enviar</p></div></li><li class="b-m hecho"><span class="b-n"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><h3 class="b-t">La radico en tu EPS</h3><p class="b-f">Y te digo cuánto tiene para responder.</p><div class="b-hilo"><div class="tm "><p class="wt">Radiqué la autorización en tu EPS.</p><span class="est"><span class="est-l"><span class="est-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Radicada en el portal de tu EPS</span><span class="pasos" style="--avance:0.5"><span class="paso done"><span class="pd"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="pl">Radicada</span></span><span class="paso now"><span class="pd">2</span><span class="pl">En revisión</span></span><span class="paso todo"><span class="pd">3</span><span class="pl">Aprobada</span></span></span></span><p class="wd">Radicado #45892 · Orden, historia clínica y exámenes previos</p><p class="wd">Tienen que responder en 1 semana.<br>Si no responden, te digo qué hacer.</p><span class="link-u">Ver qué se envió</span></div></div></li><li class="b-m on" aria-current="step"><span class="b-n">3</span><h3 class="b-t">Tu EPS responde</h3><p class="b-f">Si dice que no, te digo qué hacer.</p><div class="b-hilo"><p class="rama-l">¿Y si tu EPS dice que no?</p><div class="tabs" role="tablist" aria-label="Qué responde tu EPS"><button type="button" role="tab" aria-selected="{{ apOn }}" onClick="{{ verAp }}">La aprueba</button><button type="button" role="tab" aria-selected="{{ negOn }}" onClick="{{ verNeg }}">La niega</button><button type="button" role="tab" aria-selected="{{ estOn }}" onClick="{{ verEst }}">No responde</button></div><div role="tabpanel" class="hilo-g"><sc-if value="{{ apOn }}" hint-placeholder-val="{{ true }}"><div class="hilo-g"><div class="tm conm"><p class="wt">Tu EPS aprobó la autorización.</p><span class="est"><span class="est-l"><span class="est-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Aprobada por tu EPS</span><span class="pasos" style="--avance:1.0"><span class="paso done"><span class="pd"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="pl">Radicada</span></span><span class="paso done"><span class="pd"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="pl">En revisión</span></span><span class="paso done"><span class="pd"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="pl">Aprobada</span></span></span><span class="est-doc"><span class="fdoc"><span class="fdoc-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg></span><span class="fdoc-tx"><span class="fdoc-v">Autorización de servicios</span><span class="fdoc-k">En la Bóveda de Marta</span></span><span class="fdoc-ch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></span></span></span><span class="link-u">Ver la autorización</span></div><div class="tm "><p class="wb">Ahora hay que elegir la fecha de la cirugía.<br>Busco las fechas disponibles en tu EPS.</p><span class="btn-p">Buscar fechas</span></div></div></sc-if><sc-if value="{{ negOn }}" hint-placeholder-val="{{ false }}"><div class="hilo-g"><div class="tm err"><p class="wt err-t"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"></path><path d="M12 10v4.5M12 17.5h.01"></path></svg>Tu EPS negó la autorización.</p><p class="wb">Dice que faltó la justificación médica, pero sí estaba. <b>No fue culpa tuya.</b></p><p class="wb">Puedo pedir que reconsideren, con la justificación de la historia clínica.</p><span class="btn-p">Pedir que reconsideren</span></div></div></sc-if><sc-if value="{{ estOn }}" hint-placeholder-val="{{ false }}"><div class="hilo-g"><div class="tm err"><p class="wt err-t"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"></path><path d="M12 10v4.5M12 17.5h.01"></path></svg>Tu EPS no respondió a tiempo.</p><p class="wb">El plazo era ayer. <b>La demora es de tu EPS, no tuya.</b></p><p class="wb">Puedo poner una queja ante la Superintendencia de Salud con el radicado #45892.</p><span class="btn-p">Prepara la queja conmigo</span><span class="link-u">Esperar dos días más</span></div></div></sc-if></div></div></li><li class="b-m todo"><span class="b-n">4</span><h3 class="b-t">Agendamos la cirugía</h3><p class="b-f">El día antes, te digo qué llevar.</p><div class="b-hilo"><div class="tm "><p class="wt">Tu EPS tiene estas fechas:</p><span class="slot sel"><span class="slot-w">Miércoles · 7:00 a. m.</span><span class="slot-r"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></span><span class="slot"><span class="slot-w">Viernes · 9:30 a. m.</span><span class="slot-r"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></span><span class="btn-p">Confirmar fecha</span><span class="link-u">No me sirve ninguna</span></div><p class="yo">Confirmar fecha</p><div class="tm conm"><p class="wb">Agendé la cirugía de cataratas.</p></div><p class="sep"><span>1 semana después</span></p><div class="tm "><p class="wb">Mañana es la cirugía de Marta, a las 7:00 a. m.</p></div><div class="tm "><p class="wt">Qué llevar</p><span class="barra"><i></i></span><p class="grp">En tu celular</p><span class="chks"><span class="chk"><span class="chk-b"></span><span>Autorización de tu EPS</span></span></span><p class="grp">Llévalo en físico</p><span class="chks"><span class="chk"><span class="chk-b"></span><span>Cédula de Marta</span></span></span><p class="grp">Preparación</p><span class="chks"><span class="chk"><span class="chk-b"></span><span>En ayunas: sin comer desde las 11:00 p. m.</span></span><span class="chk"><span class="chk-b"></span><span>Ir con un acompañante</span></span></span><p class="wd">Lo dice la orden del médico.</p></div></div></li><li class="b-m todo"><span class="b-n">5</span><h3 class="b-t">Cierro el trámite</h3><p class="b-f">Todo queda en la Bóveda.</p><div class="b-hilo"><p class="sep"><span>Al día siguiente</span></p><p class="yo">Ya se la hicieron</p><div class="tm conm"><p class="wt">Cerré el trámite de la cirugía.</p><span class="est"><span class="est-l"><span class="est-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Resuelto</span><span class="est-doc"><span class="fdoc"><span class="fdoc-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span><span class="fdoc-tx"><span class="fdoc-v">Quedó en la Bóveda</span><span class="fdoc-k">Orden, autorización y cirugía</span></span><span class="fdoc-ch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></span></span></span></div><div class="tm "><p class="wb">Si le dieron una orden de control, tráemela y la organizo.</p></div></div></li></ol></div></section></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3300}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { rama: 'ap' }; }
+  renderVals(){
+    var r = this.state.rama;
+    var v = {
+      apOn: r === 'ap', negOn: r === 'neg', estOn: r === 'est',
+      verAp: () => this.setState({ rama: 'ap' }),
+      verNeg: () => this.setState({ rama: 'neg' }),
+      verEst: () => this.setState({ rama: 'est' })
+    };
+    return v;
+  }
+}
+</script>
+</body>
+</html>

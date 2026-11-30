@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Sección 5 · estados de la píldora y el botón</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&amp;family=Outfit:wght@700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Figtree,system-ui,sans-serif;color:#02171C;background:#FAFBFC}
+a{color:#0B5C64}a:hover{color:#02171C}
+.s4fin{background:#EDF3F6;padding:16px;text-align:center;font-size:13px;line-height:18px;color:#3F5357}
+.sec{max-width:1200px;margin:0 auto;padding:64px 16px 48px;box-sizing:border-box}
+.etq{margin:0;font-size:13px;line-height:18px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0B5C64}
+.t1{margin:12px 0 0;font:700 32px/38px Outfit,sans-serif;letter-spacing:-.01em}
+.t3{margin:0;font-size:20px;line-height:26px;font-weight:700}
+.cuerpo{margin:16px 0 0;font-size:18px;line-height:28px;max-width:560px}
+.sec2{margin:4px 0 0;font-size:16px;line-height:24px;color:#3F5357}
+.nota{margin:12px 0 0;font-size:16px;line-height:24px;color:#3F5357}
+.card{box-sizing:border-box;background:#FFFFFF;border-radius:24px;box-shadow:inset 0 0 0 .5px rgba(2,23,28,.12);padding:24px}
+.preg+.preg{margin-top:24px}
+.lista{display:flex;flex-wrap:wrap;column-gap:8px;row-gap:0;margin-top:12px}
+.pil{position:relative;display:inline-flex;align-items:center;min-height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pil input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pil span{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:36px;min-width:64px;padding:0 16px;border:.5px solid rgba(2,23,28,.5);border-radius:999px;background:#FFFFFF;font-size:16px;line-height:24px;transition:transform 100ms cubic-bezier(.2,0,0,1),background-color 100ms cubic-bezier(.2,0,0,1)}
+@media (hover:hover) and (pointer:fine){.pil:hover span{background:#E3F9FB}}
+.pil:active span{background:#E3F9FB;transform:scale(.96)}
+.pil input:checked+span{background:#02171C;border-color:transparent;color:#FFFFFF;font-weight:700}
+.pil:active input:checked+span{background:#0B5C64}
+.pil input:focus-visible+span{box-shadow:0 0 0 3px rgba(83,219,232,.45)}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:52px;padding:12px 24px;border:0;border-radius:999px;background:#02171C;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:18px;line-height:24px;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 100ms cubic-bezier(.2,0,0,1),background-color 100ms cubic-bezier(.2,0,0,1)}
+a.boton,a.boton:hover{color:#FFFFFF}
+.boton:active{background:#0B5C64;transform:scale(.97)}
+.boton:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(83,219,232,.45)}
+.ancho{width:100%}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.campo+.campo{margin-top:16px}
+.campo label{display:block;font-weight:700;font-size:16px;line-height:24px}
+.campo textarea,.campo input{display:block;box-sizing:border-box;width:100%;min-height:44px;margin-top:8px;padding:8px 12px;border:1.5px solid #3F5357;border-radius:8px;background:#FFFFFF;color:#02171C;font:inherit;font-size:16px;line-height:24px}
+.campo textarea{resize:vertical}
+.campo ::placeholder{color:#3F5357;opacity:1}
+.priv{margin:16px 0;font-size:16px;line-height:24px;color:#3F5357}
+.qr{display:none}
+.qr img{display:block;width:160px;height:160px}
+.qr p{margin:0;font-size:16px;line-height:24px;color:#3F5357;max-width:200px}
+.qr b{display:block;color:#02171C;font-size:18px;line-height:24px;margin-bottom:4px}
+.habla{display:flex;align-items:flex-end;gap:12px}
+.habla svg{flex:none}
+.tm{box-sizing:border-box;max-width:380px;padding:16px;background:#FFFFFF;border-radius:16px 16px 16px 4px;box-shadow:0 12px 28px rgba(3,14,27,.10)}
+.tm p{margin:0;font-size:18px;line-height:26px}
+.tm p+p{margin-top:4px;font-size:16px;line-height:24px;color:#3F5357}
+@keyframes salta{0%,100%{transform:translateY(0)}20%{transform:translateY(-14px)}40%{transform:translateY(0)}60%{transform:translateY(-8px)}80%{transform:translateY(0)}}
+.celebra{animation:salta 1.2s cubic-bezier(.23,1,.32,1) 1}
+@media (prefers-reduced-motion:reduce){.celebra{animation:none}.pil span,.boton{transition:none}.pil:active span,.boton:active{transform:none}}
+.pie{position:relative;overflow:hidden;background:radial-gradient(90% 38% at 100% 100%,rgba(143,200,245,.32) 0%,rgba(143,200,245,0) 70%),linear-gradient(0deg,#BAF1F6 0%,#D6F6F9 20%,#FAFBFC 46%)}
+.pie .silueta{position:absolute;right:-150px;bottom:-170px;width:380px;height:380px;opacity:.7;transform:rotate(-18deg)}
+.pie-in{position:relative;max-width:1200px;margin:0 auto;box-sizing:border-box;padding:40px 16px 32px;display:flex;flex-direction:column;gap:16px}
+.pie-tx p{margin:0;font-size:16px;line-height:24px;max-width:520px}
+.pie-tx ul{display:flex;gap:24px;margin:8px 0 0;padding:0;list-style:none}
+.pie-tx a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:3px}
+.pie-m{align-self:flex-end;display:flex;align-items:flex-end;gap:12px}
+.pie-m .pm{width:120px;height:120px}
+.pie-m.sin svg.pm{visibility:hidden}
+.marca{font-size:13px;line-height:18px;color:#3F5357;text-align:center;padding:8px 16px;background:#FFF7EC}
+@media (min-width:1024px){
+.sec{padding:96px 96px 64px}
+.etq{font-size:14px;line-height:20px}
+.t1{font-size:56px;line-height:62px}
+.t3{font-size:24px;line-height:30px}
+.ancho{width:auto}
+.qr{display:flex;align-items:center;gap:20px}
+.pie .silueta{right:-160px;bottom:-330px;width:720px;height:720px}
+.pie-in{flex-direction:row;align-items:center;justify-content:space-between;padding:48px 96px 40px}
+.pie-m .pm{width:176px;height:176px}
+}
+
+.est{max-width:1200px;margin:0 auto;padding:48px 32px;box-sizing:border-box}
+.fila{display:flex;flex-wrap:wrap;gap:32px;margin-top:24px}
+.it{display:flex;flex-direction:column;gap:12px;align-items:flex-start;width:150px}
+.it small{font-size:13px;line-height:18px;color:#3F5357}
+.it b{font-size:15px;line-height:20px}
+.ps{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:36px;min-width:64px;padding:0 16px;border:.5px solid rgba(2,23,28,.5);border-radius:999px;background:#FFFFFF;font-size:16px;line-height:24px}
+.ps.hov{background:#E3F9FB}
+.ps.pre{background:#E3F9FB;transform:scale(.96)}
+.ps.mar{background:#02171C;border-color:transparent;color:#FFFFFF;font-weight:700}
+.ps.mpre{background:#0B5C64;border-color:transparent;color:#FFFFFF;font-weight:700;transform:scale(.96)}
+.ps.foc{box-shadow:0 0 0 3px rgba(83,219,232,.45)}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:999px;background:#02171C;color:#FFFFFF;font-weight:700;font-size:18px;line-height:24px;box-sizing:border-box}
+.bt.pre{background:#0B5C64;transform:scale(.97)}
+.bt.env{opacity:1}
+.regla{margin:24px 0 0;font-size:16px;line-height:24px;color:#3F5357;max-width:820px}
+</style>
+</helmet>
+<div><div class="est"><p class="etq">Estados · píldora «Opción» y botón</p><h2 class="t1" style="font-size:40px;line-height:46px">Presionado: un paso hacia el teal.</h2>
+<div class="fila">
+<div class="it"><span class="ps ">Para mí</span><b>Reposo</b><small>Borde 0,5 en tinta al 50 %</small></div>
+<div class="it"><span class="ps hov">Para mí</span><b>Cursor encima</b><small>Solo con mouse. Fondo #E3F9FB</small></div>
+<div class="it"><span class="ps pre">Para mí</span><b>Presionada</b><small>Mientras el dedo está encima: #E3F9FB y escala .96, 100 ms</small></div>
+<div class="it"><span class="ps mar">Para mí</span><b>Marcada</b><small>Tinta, texto blanco en negrilla (sin cambio)</small></div>
+<div class="it"><span class="ps mpre">Para mí</span><b>Marcada y presionada</b><small>Teal #0B5C64, escala .96</small></div>
+<div class="it"><span class="ps foc">Para mí</span><b>Foco de teclado</b><small>Anillo turquesa (sin cambio)</small></div>
+</div>
+<div class="fila">
+<div class="it"><span class="bt">Enviar</span><b>Botón · reposo</b><small>Tinta</small></div>
+<div class="it"><span class="bt pre">Enviar</span><b>Botón · presionado</b><small>Teal y escala .97, 100 ms</small></div>
+<div class="it"><span class="bt env">Enviando…</span><b>Botón · enviando</b><small>Texto «Enviando…», sin cambio de color</small></div>
+</div>
+<p class="regla">Regla para llevar a la app: lo claro se presiona hacia #E3F9FB; lo sólido en tinta se presiona hacia el teal. Con movimiento reducido cambia el color, no la escala. El cursor encima no existe en celular: allí la única pista de que se toca es la frase «Toca las que apliquen» y el cambio al presionar.</p></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 620}}'>
+class Component extends DCLogic {
+  renderVals(){ return {}; }
+}
+</script>
+</body>
+</html>
