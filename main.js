@@ -203,8 +203,13 @@
     var cierre = seccion.querySelector('.problema__cierre');
     var computador = window.matchMedia('(min-width: 1024px)');
     var ARRIBA = 76 + 16;   /* alto de la barra + un respiro */
-    /* Celular: px bajados desde el arranque [frase 1, frase 2, frase 3, filas, cierre] */
-    var TRAMOS = [0, 110, 220, 360, 380];   /* el cierre casi junto con las filas, para verlos juntos */
+    /* Celular: px bajados desde el arranque para cada frase */
+    var TRAMOS = [0, 110, 220];
+    /* Celular: las filas y el cierre salen cuando ese grupo («Por hacer» + filas + cierre)
+       queda centrado en lo visible bajo la barra; las filas, 20 px antes que el cierre.
+       Siempre con al menos 60 px después de la tercera frase, para ver el desorden. */
+    var ANTES_FILAS = 20, MINIMO_DESPUES = 60;
+    var ordenado = seccion.querySelector('.ordenado');
     /* Computador: px que se sigue bajando después de que la tercera frase cruza la mitad */
     var ORDENA = 64, CIERRA = 128;
     var pedido = false;
@@ -212,8 +217,12 @@
     function pasoCelular() {
       var bajado = ARRIBA - titulo.getBoundingClientRect().top;
       var paso = 0;
-      for (var i = 0; i < 4; i++) { if (bajado >= TRAMOS[i]) paso = i + 1; }
-      return { paso: paso, cierra: bajado >= TRAMOS[4] };
+      for (var i = 0; i < 3; i++) { if (bajado >= TRAMOS[i]) paso = i + 1; }
+      var centroGrupo = (ordenado.getBoundingClientRect().top + cierre.getBoundingClientRect().bottom) / 2;
+      var centroVisible = (76 + window.innerHeight) / 2;
+      var puede = bajado >= TRAMOS[2] + MINIMO_DESPUES;
+      if (paso === 3 && puede && centroGrupo <= centroVisible + ANTES_FILAS) paso = 4;
+      return { paso: paso, cierra: puede && centroGrupo <= centroVisible };
     }
     function pasoComputador() {
       var mitad = window.innerHeight / 2;
