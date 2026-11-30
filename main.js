@@ -188,32 +188,38 @@
   })();
 
   /* ---------- Sección 2 · El problema: todo por umbrales de scroll ----------
-     Cada frase se resalta al llegar a la mitad de la pantalla (y su papel se levanta).
-     Con la tercera ya resaltada, al seguir bajando: filas ordenadas y después el cierre.
-     Es reversible y no depende del tiempo. */
+     Arranca cuando el título de la sección llega arriba, bajo la barra (cambio de Lida:
+     así se alcanza a ver el desorden antes de que se ordene). Desde ahí, cada tramo
+     que se baja resalta una frase y levanta su papel; después se ordenan las filas y,
+     si ya está en pantalla, entra el cierre. Es reversible y no depende del tiempo. */
   (function problema() {
     var seccion = document.getElementById('el-problema');
     if (!seccion) return;
-    var frases = seccion.querySelectorAll('[data-frase]');
+    var titulo = document.getElementById('problema-titulo');
     var cierre = seccion.querySelector('.problema__cierre');
-    var ORDENA = 64, CIERRA = 128;   /* px que se sigue bajando después de la tercera frase */
+    var computador = window.matchMedia('(min-width: 1024px)');
+    var ARRIBA = 76 + 16;   /* alto de la barra + un respiro */
     var pedido = false;
+
+    /* px que se bajan desde el arranque: [frase 1, frase 2, frase 3, filas, cierre] */
+    function tramos() {
+      return computador.matches ? [0, 60, 120, 200, 260] : [0, 110, 220, 360, 440];
+    }
 
     function calcular() {
       pedido = false;
       if (quieto()) { seccion.setAttribute('data-paso', '5'); return; }
-      var mitad = window.innerHeight / 2;
+      var bajado = ARRIBA - titulo.getBoundingClientRect().top;
+      var t = tramos();
       var paso = 0;
-      frases.forEach(function (f, i) { if (f.getBoundingClientRect().top < mitad) paso = i + 1; });
-      if (paso === 3) {
-        var y = frases[2].getBoundingClientRect().top;
+      for (var i = 0; i < 4; i++) { if (bajado >= t[i]) paso = i + 1; }
+      if (paso === 4) {
         /* El cierre entra solo si ya está en pantalla (en celular va debajo de los papeles) */
         var cierreTop = cierre ? cierre.getBoundingClientRect().top : 0;
-        if (y < mitad - CIERRA && cierreTop < window.innerHeight - 64) paso = 5;
-        else if (y < mitad - ORDENA) paso = 4;
-        /* Respaldo: si ya no se puede bajar más, se completa */
-        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) paso = 5;
+        if (bajado >= t[4] && cierreTop < window.innerHeight - 64) paso = 5;
       }
+      /* Respaldo: si ya no se puede bajar más, se completa */
+      if (paso > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) paso = 5;
       if (seccion.getAttribute('data-paso') !== String(paso)) seccion.setAttribute('data-paso', String(paso));
     }
     function pedir() { if (!pedido) { pedido = true; requestAnimationFrame(calcular); } }
@@ -221,6 +227,7 @@
     window.addEventListener('scroll', pedir, { passive: true });
     window.addEventListener('resize', pedir);
     if (movReducido.addEventListener) movReducido.addEventListener('change', pedir);
+    if (computador.addEventListener) computador.addEventListener('change', pedir);
     calcular();
   })();
 
