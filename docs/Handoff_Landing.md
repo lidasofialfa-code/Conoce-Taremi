@@ -2,6 +2,56 @@
 
 Una entrada por brief, la más reciente arriba: qué cambió, en qué archivos, qué se quitó y qué quedó pendiente.
 
+## Brief 05 · Construir la página nueva, parte 2: secciones 4 y 5 (30 nov 2026)
+
+**Qué cambió, por parte**
+- **Parte 1 · Sección 4** (`index.html`, `styles.css`, `main.js`): hay un solo hilo (`ol.tramite__pasos`) para los dos anchos. En celular es la línea de tiempo: cada paso lleva su número, su título (`h3`), su frase y sus mensajes sobre el fondo. En computador el mismo hilo va en la columna derecha, continuo. Los títulos quedan ocultos a la vista pero los lee el lector de pantalla, y la lista fija de la izquierda (`sticky`) es solo visual (`aria-hidden`). Así no hay hilo duplicado ni dos juegos de pestañas.
+  - El paso actual se calcula por scroll: es el último cuya parte cruzó la mitad de la pantalla. Lleva `aria-current="step"` y vuelve atrás al subir. El tramo oscuro de la línea crece con `transform` y el halo aparece con `opacity`.
+  - Rama del «no»: `tablist` con flechas, Inicio y Fin, foco itinerante y `aria-selected`. Arranca en «La aprueba».
+  - Íconos y mascota que celebra quedan como `<symbol>` en los `defs` del final.
+  - Vigía de mascotas: un `IntersectionObserver` sobre todas las `[data-mascota]` (las dos de la sección 4 y la de la burbuja de la sección 5). Si varias están a la vista, solo se ve la de más abajo. Las de la sección 4 saltan dos veces la primera vez que se ven.
+- **Parte 2 · Sección 5:** en celular el orden es título → botón a todo el ancho → «vuelve con atrás» → tarjeta. En computador, dos columnas: QR en su caja con «Escanéalo con tu celular» debajo, «O ábrelo aquí» y la tarjeta.
+  - Las píldoras son el componente `.pildora` del Brief 04 (botones con `aria-pressed`, `name` y `value`).
+  - El comentario y el correo van plegados en celular y abiertos en computador.
+  - El envío, la trampa, la validación, los avisos y las exclusiones se copiaron tal cual de `docs/version-anterior/main.js`. Solo cambia el texto del botón («Enviar respuestas»): el envío lee el valor de las píldoras desde `aria-pressed` en vez de casillas.
+  - La burbuja mantiene el mismo `<svg>` (para que el vigía la siga) y cambia su dibujo. Al volver usa `visibilitychange` y `pageshow`: si existe la marca, la gasta (la borra de `sessionStorage`), saluda y abre el comentario. Pasa una vez por carga y nunca después de enviar.
+  - Después de enviar, «Esto le pasé» usa el mismo componente `.campos` de la sección 4.
+- **Parte 3:** revisión y esta entrada.
+
+**Envío de prueba:** se hizo **un** envío real desde la página en local («Para mí» y el comentario «Prueba del Brief 05, borrar»). La hoja respondió `{"ok":true}` y salió «Esto le pasé» sin el correo. **Lida: borra esa fila de la hoja.**
+
+**Valores del lienzo pasados a la retícula y a los tokens**
+- Sección 4: rellenos de 48/64 en celular y 96/128 en computador, como las secciones 2 y 3. Separación de 32 entre la frase y el hilo en celular (en el lienzo, 40). Separación de 48 entre pasos de la línea de tiempo (en el lienzo, 40).
+- Mascotas de la sección 4: miden 56 (en el lienzo, 40), como pide `CLAUDE.md`. Por eso el hilo de computador tiene `padding-left` de 72 (en el lienzo, 56) y ancho máximo de 476 (en el lienzo, 460). La mascota va en `left: -72px; top: -8px` (en el lienzo, −52 y −6).
+- Mascotas de la sección 4: se usó el dibujo «celebra» de `S5-D-gestos` (ojos y boca un poco distintos a los de `S4-D`), para que el gesto sea uno solo en toda la página.
+- La lista fija va a `top: 96px`, como en el lienzo.
+- Sección 5: la columna izquierda medía 439 px fijos. Ahora es `5fr` contra `7fr`, con separación de 64. El QR mide 320 con `max-width: 100%`: a 1280 mide 320, pero **a 1024 se achica a 266** para no desbordar. Caja del QR con relleno de 24 (en el lienzo, 20 20 24). Margen de 32 sobre el QR (en el lienzo, 40). Rellenos de la sección: 64/48 en celular y 96/64 en computador, como en el lienzo.
+- «Esto le pasé» en computador: dos columnas `2fr` y `3fr` (en el lienzo, 200 px fijos). Usa los tamaños de `.campos` de la sección 4 (valor 15/20; en el lienzo, 16/24).
+- Fragmentos de la sección 4 (separaciones de 10, 6 y 2, radio 12, letras de 13 y 15): se dejaron como en el lienzo, igual que en el Brief 04, porque son copias de los componentes de la app.
+
+**Decisiones que no estaban en el brief ni en `CLAUDE.md`**
+- Los paneles de la rama del «no» **no** van con `aria-hidden`: si las pestañas son de verdad, su contenido tiene que poder leerse. Los «botones» dibujados siguen siendo `span` y van ocultos; el estado aprobado también.
+- Con movimiento reducido, la sección 4 sigue cambiando de paso con el scroll, pero sin transición (es lo que pide el brief), y las mascotas no saltan. La sección 5 cambia la frase y el dibujo, sin saludo ni saltos.
+- Si al enviar el correo no es válido y el pliegue está cerrado, se abre para mostrar el aviso.
+
+**Revisión (en local, con Chrome)**
+- A 390, 768, 1024 y 1280: sin desborde horizontal, sin errores en la consola y las cinco secciones seguidas, sin huecos entre ellas.
+- Sección 4: la lista (computador) y la línea (celular) avanzan al bajar y vuelven al subir. Las pestañas funcionan con clic, flechas, Inicio y Fin. Al cambiar de pestaña, la mascota de la aprobación se va con su panel.
+- Sección 5: las píldoras con exclusión, la ayuda de «Otra cosa» y los avisos «Marca una opción o escríbeme algo.» y «Revisa tu correo…» funcionan. Mientras envía, el botón dice «Enviando…» con `aria-disabled`. El aviso «No pude guardarlo…» no se forzó: su código es el mismo de la versión anterior.
+- Regreso del prototipo: se tocó «Probar el prototipo» de verdad y se abrió la pestaña del prototipo. **En Chrome manejado por la extensión, la landing nunca pasó a «oculta»**, así que `visibilitychange` no se pudo probar ahí. Se probaron los otros dos caminos reales:
+  - En celular, recargando: la burbuja pasa a «¿Ya volviste?», saluda y abre el comentario.
+  - En computador, saliendo al prototipo en la misma pestaña y volviendo con «atrás»: la burbuja pasa a «¿Ya volviste?» y saluda.
+  - **Falta probar a mano** el caso de otra pestaña en un celular real.
+- Movimiento reducido: se probó forzándolo en una copia de la página, a 390 y 1280: transiciones en 0 s, mascotas sin `salta` ni `saluda`, y «Listo, se lo pasé a Lida…» sin saltos. En esa copia la respuesta `ok: true` fue simulada; no salió nada a la hoja.
+- No se probó con lector de pantalla ni con movimiento reducido activado en el sistema.
+
+**Pendiente**
+- **Borrar la fila de prueba** de la hoja (Lida).
+- «Ya se la hicieron» llega sin la pregunta que la antecede en la app. Se usó lo que trae el lienzo.
+- A 768, la sección 4 y la tarjeta del formulario usan la maqueta de celular a todo el ancho: los mensajes llegan a ~690 px. Conviene mirarlo en el Brief 06 (en la sección 2 se limitó a 374).
+- A 1024 el QR mide 266 px en vez de 320.
+- La pasada de animaciones (Brief 06) y la vista previa y la publicación (Brief 07).
+
 ## Brief 04 · Construir la página nueva, parte 1: base, portada y secciones 2 y 3 (30 nov 2026)
 
 **Qué cambió, por parte**
