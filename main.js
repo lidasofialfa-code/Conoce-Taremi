@@ -333,6 +333,27 @@
     window.addEventListener('resize', pedir);
     calcular();
 
+    /* Qué llevar (cambio de Lida): cada fila se marca y se desmarca; la barra se
+       llena según las marcadas y, con todas, el título pasa a «Todo listo».
+       No se guarda nada: al recargar vuelve vacía. */
+    var llevar = seccion.querySelector('[data-llevar]');
+    if (llevar) {
+      var filasLlevar = llevar.querySelectorAll('.llevar__i');
+      var barraLlevar = llevar.querySelector('.progreso');
+      var tituloLlevar = document.getElementById('llevar-titulo');
+      llevar.addEventListener('click', function (e) {
+        var fila = e.target.closest('.llevar__i');
+        if (!fila) return;
+        fila.setAttribute('aria-pressed', fila.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+        var marcadas = llevar.querySelectorAll('.llevar__i[aria-pressed="true"]').length;
+        var todas = marcadas === filasLlevar.length;
+        barraLlevar.style.setProperty('--lleno', String(marcadas / filasLlevar.length));
+        barraLlevar.classList.toggle('completo', todas);
+        var titulo = todas ? 'Todo listo' : 'Qué llevar';
+        if (tituloLlevar.textContent !== titulo) tituloLlevar.textContent = titulo;
+      });
+    }
+
     /* Rama del «no»: pestañas de verdad (clic, flechas, Inicio y Fin) */
     var tabs = seccion.querySelectorAll('[data-pestanas] [role="tab"]');
     function elegir(tab, conFoco) {

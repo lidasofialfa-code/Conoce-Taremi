@@ -449,27 +449,36 @@
                 <h3 class="titulo-3">Agendamos la cirugía</h3>
                 <p class="secundario tpaso__f">El día antes, te digo qué llevar.</p>
               </div>
-              <div class="tpaso__hilo" aria-hidden="true">
-                <div class="msj">
+              <!-- Aquí aria-hidden va por mensaje: «Qué llevar» es la única pieza del hilo que se usa (cambio de Lida) -->
+              <div class="tpaso__hilo">
+                <div class="msj" aria-hidden="true">
                   <p class="msj__t">Tu EPS tiene estas fechas:</p>
                   <span class="cupo cupo--elegido">Miércoles · 7:00 a. m.<span class="cupo__r"><svg viewBox="0 0 24 24" focusable="false"><use href="#i-chulo"/></svg></span></span>
                   <span class="cupo">Viernes · 9:30 a. m.<span class="cupo__r"></span></span>
                   <span class="msj__btn">Confirmar fecha</span>
                   <span class="msj__link">No me sirve ninguna</span>
                 </div>
-                <p class="burbuja burbuja--persona">Confirmar fecha</p>
-                <div class="msj"><p class="msj__b">Agendé la cirugía de cataratas.</p></div>
-                <p class="separador"><span>1 semana después</span></p>
-                <div class="msj"><p class="msj__b">Mañana es la cirugía de Marta, a las 7:00 a. m.</p></div>
-                <div class="msj">
-                  <p class="msj__t">Qué llevar</p>
-                  <span class="progreso"><i></i></span>
-                  <p class="llevar__g">En tu celular</p>
-                  <span class="llevar"><span class="llevar__i"><i></i>Autorización de tu EPS</span></span>
-                  <p class="llevar__g">Llévalo en físico</p>
-                  <span class="llevar"><span class="llevar__i"><i></i>Cédula de Marta</span></span>
-                  <p class="llevar__g">Preparación</p>
-                  <span class="llevar"><span class="llevar__i"><i></i>En ayunas: sin comer desde las 11:00 p. m.</span><span class="llevar__i"><i></i>Ir con un acompañante</span></span>
+                <p class="burbuja burbuja--persona" aria-hidden="true">Confirmar fecha</p>
+                <div class="msj" aria-hidden="true"><p class="msj__b">Agendé la cirugía de cataratas.</p></div>
+                <p class="separador" aria-hidden="true"><span>1 semana después</span></p>
+                <div class="msj" aria-hidden="true"><p class="msj__b">Mañana es la cirugía de Marta, a las 7:00 a. m.</p></div>
+                <!-- Lista interactiva: no se guarda nada; al recargar vuelve vacía -->
+                <div class="msj" data-llevar>
+                  <p class="msj__t" id="llevar-titulo" aria-live="polite">Qué llevar</p>
+                  <span class="progreso" aria-hidden="true"><i></i></span>
+                  <p class="llevar__g" id="llevar-g1">En tu celular</p>
+                  <div class="llevar" role="group" aria-labelledby="llevar-g1">
+                    <button type="button" class="llevar__i" aria-pressed="false"><i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chulo"/></svg></i>Autorización de tu EPS</button>
+                  </div>
+                  <p class="llevar__g" id="llevar-g2">Llévalo en físico</p>
+                  <div class="llevar" role="group" aria-labelledby="llevar-g2">
+                    <button type="button" class="llevar__i" aria-pressed="false"><i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chulo"/></svg></i>Cédula de Marta</button>
+                  </div>
+                  <p class="llevar__g" id="llevar-g3">Preparación</p>
+                  <div class="llevar" role="group" aria-labelledby="llevar-g3">
+                    <button type="button" class="llevar__i" aria-pressed="false"><i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chulo"/></svg></i>En ayunas: sin comer desde las 11:00 p. m.</button>
+                    <button type="button" class="llevar__i" aria-pressed="false"><i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chulo"/></svg></i>Ir con un acompañante</button>
+                  </div>
                   <p class="msj__d">Lo dice la orden del médico.</p>
                 </div>
               </div>

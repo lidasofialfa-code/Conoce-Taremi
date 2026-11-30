@@ -52,6 +52,17 @@ Una entrada por brief, la más reciente arriba: qué cambió, en qué archivos, 
 - A 1024 el QR mide 266 px en vez de 320.
 - La pasada de animaciones (Brief 06) y la vista previa y la publicación (Brief 07).
 
+**Cambios de Lida después del cierre (fuera del brief; commit aparte)**
+- **«Qué llevar» interactiva (sección 4, paso 4),** como el componente del prototipo:
+  - Cada fila es un `<button>` con `aria-pressed`. Un toque la marca (casilla en `--verde` con chulo blanco) y otro la desmarca.
+  - La barra se llena en `--turquesa` según las filas marcadas y pasa a `--verde` con todas. Se anima con `transform: scaleX` desde la izquierda, a partir de la variable `--lleno`, en 300 ms.
+  - Con todas marcadas, el título pasa de «Qué llevar» a «Todo listo». El título va con `aria-live="polite"`, para que se anuncie el cambio.
+  - No se guarda nada: al recargar, la lista vuelve vacía. Con movimiento reducido no hay transición ni escala al presionar.
+- Es la única excepción a «los fragmentos van con `aria-hidden`»: en el paso 4, `aria-hidden` ya no va en el contenedor del hilo sino en cada uno de los otros mensajes. Las filas van en tres `role="group"`, nombrados por «En tu celular», «Llévalo en físico» y «Preparación». La barra sigue oculta para el lector de pantalla.
+- Estado presionado: como un botón claro (`--acento-suave` y escala .97), y fondo al pasar el cursor solo con mouse.
+- Revisión en local, a 1280: el foco llega a las filas con Tab, el anillo se ve y los estados cambian bien (25 % en turquesa, 100 % en verde con «Todo listo», y de vuelta al desmarcar). Sin errores en la consola. No se probó con lector de pantalla.
+- Archivos: `index.html`, `styles.css` y `main.js`.
+
 ## Brief 04 · Construir la página nueva, parte 1: base, portada y secciones 2 y 3 (30 nov 2026)
 
 **Qué cambió, por parte**
