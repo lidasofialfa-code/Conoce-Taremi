@@ -250,3 +250,211 @@ a:focus-visible { border-radius: var(--r-8); }
   .pie__in { flex-direction: row; align-items: center; justify-content: space-between; padding: var(--s-48) var(--margen) 40px; }
   .pie__enlaces { margin-top: 0; }
 }
+
+/* ---------- Mascota ---------- */
+.mascota { flex: none; width: 56px; height: 56px; overflow: visible; }
+.mascota .brazo-hola { transform-box: view-box; transform-origin: 160px 108px; }
+.mascota.saluda .brazo-hola { animation: saluda 1.2s var(--curva) 1; }
+@keyframes saluda { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-16deg); } 50% { transform: rotate(8deg); } 75% { transform: rotate(-12deg); } }
+
+/* ---------- Piezas de interfaz compartidas (filas de Inicio, burbujas) ----------
+   Tamaños internos tomados de los componentes del prototipo (ver Handoff). */
+.fila {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; gap: var(--e-12);
+  width: 100%; min-height: 72px; padding: var(--e-12) 14px;
+  border-radius: var(--r-16);
+  background: linear-gradient(120deg, var(--tinte) 0%, var(--tinte) 18%, var(--blanco) 72%);
+  box-shadow: var(--borde), var(--sombra);
+  color: var(--tinta);
+}
+.fila--marta { --tinte: var(--marta-tinte); --persona: var(--marta); }
+.fila--sofia { --tinte: var(--sofia-tinte); --persona: var(--sofia); }
+.fila--mateo { --tinte: var(--mateo-tinte); --persona: var(--mateo); }
+.fila__avatar {
+  flex: none; display: grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--persona); font-size: 15px; font-weight: 700;
+}
+.fila__txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; text-align: left; }
+.fila__txt b { font-size: 17px; line-height: 22px; }
+.fila__txt span { font-size: 15px; line-height: 20px; color: var(--texto-2); }
+.etq {
+  flex: none; align-self: flex-start;
+  padding: 2px 10px; border-radius: var(--r-pildora);
+  font-size: 13px; line-height: 20px; font-weight: 700;
+}
+.etq--urgente { background: var(--rojo); color: var(--blanco); }
+.etq--pendiente { background: var(--pendiente); color: var(--pendiente-texto); }
+
+.burbuja {
+  max-width: 380px; padding: var(--e-16);
+  border-radius: var(--r-burbuja-taremi);
+  background: var(--blanco); box-shadow: var(--sombra);
+  font-size: 16px; line-height: 22px;
+}
+.burbuja--persona {
+  align-self: flex-end;
+  padding: var(--e-12) var(--e-16);
+  border-radius: var(--r-burbuja-persona);
+  background: var(--seleccion);
+  box-shadow: var(--borde), var(--sombra);
+}
+.burbuja__boton {
+  position: relative; overflow: hidden;
+  display: grid; place-items: center;
+  min-height: 44px; border-radius: var(--r-pildora);
+  background: var(--tinta); color: var(--blanco);
+  font-weight: 700; font-size: 15px;
+}
+.escribiendo {
+  align-self: flex-start; display: flex; gap: 5px; padding: var(--e-16) 18px;
+  border-radius: var(--r-burbuja-taremi); background: var(--blanco); box-shadow: var(--sombra);
+}
+.escribiendo i { width: 8px; height: 8px; border-radius: 50%; background: var(--texto-2); animation: punto-escribe 1s ease-in-out infinite; }
+.escribiendo i:nth-child(2) { animation-delay: .15s; }
+.escribiendo i:nth-child(3) { animation-delay: .3s; }
+@keyframes punto-escribe { 0%,60%,100% { opacity: .35; transform: none; } 30% { opacity: 1; transform: translateY(-4px); } }
+
+/* ---------- Sección 1 · Portada ---------- */
+.portada {
+  position: relative; overflow: hidden;
+  background: var(--degradado-portada);
+  padding-top: var(--alto-barra);
+}
+/* Posición del lienzo a 390 px (left 150, top −100, 420 px) pasada al borde derecho */
+.bola--portada { width: 420px; height: 409px; right: -180px; top: -100px; }
+.portada__in {
+  position: relative; z-index: 1;
+  display: grid; gap: 40px;
+  padding-top: var(--s-32); padding-bottom: var(--s-64);
+}
+.portada__titulo { margin-top: var(--e-12); }
+.portada__bajada { margin-top: 20px; max-width: 520px; }
+.portada__ctas { display: flex; flex-direction: column; align-items: center; gap: var(--e-4); margin-top: 28px; }
+.portada__cta { width: 100%; }
+.portada__cta .flecha { display: none; }
+.portada__ver {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 0 var(--e-8);
+  font-weight: 700; font-size: 18px; color: var(--teal);
+  text-decoration: underline; text-underline-offset: 4px;
+  transition: background-color var(--t-100) var(--curva), transform var(--t-100) var(--curva);
+}
+.portada__nota { margin-top: var(--e-16); color: var(--texto-2); }
+
+.portada__demo { position: relative; display: flex; flex-direction: column; gap: 20px; align-self: start; min-width: 0; }
+.portada__lista { display: flex; flex-direction: column; gap: var(--e-8); }
+.portada__cuenta { margin-bottom: var(--e-4); font-size: 16px; line-height: 22px; font-weight: 700; color: var(--texto-2); }
+.portada__filas { display: grid; }
+.portada__filas .fila { grid-area: 1 / 1; transition: opacity .8s cubic-bezier(.33,0,.2,1), visibility 0s; }
+.portada__filas .fila:not(.activa) {
+  opacity: 0; visibility: hidden;
+  transition: opacity .8s cubic-bezier(.33,0,.2,1), visibility 0s .8s;
+}
+
+.portada__chat {
+  position: relative;
+  display: flex; flex-direction: column; gap: var(--e-12);
+  padding-left: 68px; min-height: 430px;
+  transition: opacity var(--t-300) var(--curva), transform var(--t-300) var(--curva);
+}
+.portada__chat.sale { opacity: 0; transform: translateY(-8px); }
+.portada__chat .mascota { position: absolute; left: 0; top: 0; }
+.portada__chat .burbuja { display: flex; flex-direction: column; gap: 10px; }
+.portada__chat .burbuja--persona { display: block; }
+
+/* Entradas de mensajes */
+.entra { animation: entra var(--t-300) var(--curva-enfatica) both; }
+.entra-persona { animation: entra-persona var(--t-300) var(--curva-enfatica) both; }
+@keyframes entra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes entra-persona { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+
+/* Toques: se encoge y suelta una onda (como en el lienzo; se revisa en el Brief 06) */
+.toca { animation: presiona .5s cubic-bezier(.33,0,.2,1); }
+.toca::after {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%;
+  background: var(--onda, rgba(255,255,255,.45));
+  animation: onda .7s cubic-bezier(.33,0,.2,1) forwards; pointer-events: none;
+}
+.fila.toca { --onda: rgba(2,23,28,.16); }
+.usado { opacity: .5; transition: opacity .4s; }
+@keyframes presiona { 0%,100% { transform: scale(1); } 35% { transform: scale(.96); } }
+@keyframes onda { 0% { opacity: 1; transform: scale(.2); } 100% { opacity: 0; transform: scale(3.2); } }
+
+/* Losartán: tarjeta que se actualiza en su sitio */
+.entregas { display: flex; gap: var(--e-8); }
+.entregas i { position: relative; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; }
+.entregas .hecha { background: var(--tinta); }
+.entregas .actual { background: var(--tinta); box-shadow: 0 0 0 4px var(--seleccion); }
+.entregas .actual::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: var(--verde); opacity: 0; transition: opacity .4s var(--curva);
+}
+.entregas .falta { box-shadow: inset 0 0 0 1.5px rgba(2,23,28,.3); }
+.entregas svg { position: relative; }
+.entregas .actual svg { transform: scale(0); }
+.reclamada .entregas .actual { box-shadow: none; }
+.reclamada .entregas .actual::before { opacity: 1; }
+.reclamada .entregas .actual svg { animation: pop .4s var(--curva-enfatica) .15s both; }
+@keyframes pop { 0% { transform: scale(.3); } 70% { transform: scale(1.2); } 100% { transform: scale(1); } }
+.cambia { animation: cambia .5s cubic-bezier(.33,0,.2,1) both; }
+@keyframes cambia { from { opacity: 0; } to { opacity: 1; } }
+.recoge {
+  display: grid; grid-template-rows: 1fr;
+  transition: grid-template-rows var(--t-200) var(--curva), opacity var(--t-100), margin var(--t-200) var(--curva);
+}
+.recoge > div { overflow: hidden; min-height: 0; }
+.reclamada .recoge { grid-template-rows: 0fr; opacity: 0; margin-top: -10px; }
+
+/* Control de Sofía: horarios */
+.horario {
+  display: flex; justify-content: space-between; align-items: center;
+  min-height: 44px; padding: 0 14px; border-radius: 12px;
+  box-shadow: inset 0 0 0 .5px rgba(2,23,28,.5); font-size: 15px;
+}
+.horario i { width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(2,23,28,.5); }
+.horario--elegido { box-shadow: var(--borde-elegido); background: var(--sofia-tinte); font-weight: 700; }
+.horario--elegido i { background: var(--tinta); box-shadow: none; }
+
+/* Puntos de los tres momentos: fuera del chat, siempre visibles */
+.portada__puntos { display: flex; gap: var(--e-4); margin-top: var(--e-8); margin-left: -12px; }
+.punto {
+  display: grid; place-items: center;
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--r-pildora);
+  background: transparent; cursor: pointer;
+}
+.punto i { display: block; width: 8px; height: 8px; border-radius: 4px; background: rgba(2,23,28,.3); }
+.punto[aria-pressed="true"] i { width: 28px; background: var(--tinta); }
+
+@media (min-width: 1024px) {
+  /* Posición del lienzo a 1280 px (left 660, top −230, 990 px) pasada al borde derecho */
+  .bola--portada { width: 990px; height: 963px; right: -370px; top: -230px; }
+  .portada__in {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: center; gap: var(--s-64);
+    padding-top: var(--s-64); padding-bottom: var(--s-96);
+  }
+  .portada__ctas { flex-direction: row; flex-wrap: wrap; gap: var(--e-12); }
+  .portada__cta { width: auto; }
+  .portada__cta .flecha { display: inline; }
+  .portada__ver {
+    min-height: 52px; padding: 0 28px; border-radius: var(--r-pildora);
+    box-shadow: var(--borde-elegido); color: var(--tinta); text-decoration: none;
+  }
+  .portada__ver:focus-visible { box-shadow: var(--borde-elegido), var(--foco); }
+  .portada__ver:active { background: var(--acento-suave); transform: scale(.97); }
+  .portada__ver svg { display: none; }
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .portada__ver:hover { background: var(--acento-suave); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entra, .entra-persona, .toca, .toca::after, .cambia, .escribiendo i,
+  .mascota.saluda .brazo-hola, .reclamada .entregas .actual svg { animation: none !important; }
+  .reclamada .entregas .actual svg { transform: none; }
+  .portada__filas .fila, .portada__chat, .recoge, .entregas .actual::before, .usado { transition: none !important; }
+  .portada__ver:active { transform: none; }
+}

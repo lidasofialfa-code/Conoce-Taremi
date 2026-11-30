@@ -24,12 +24,166 @@
   /* ---------- Barra: botón visible cuando el de la portada sale por arriba ---------- */
   var ctaPortada = document.getElementById('portada-cta');
   if (ctaPortada && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (entradas) {
-      var en = entradas[0];
-      var salioPorArriba = !en.isIntersecting && en.boundingClientRect.top < 0;
+    var vigiaCta = new IntersectionObserver(function (entradas) {
+      var en = entradas[entradas.length - 1];
+      /* Fuera de la vista y en la mitad de arriba = salió por arriba (bajo la barra cuenta como fuera) */
+      var salioPorArriba = !en.isIntersecting && en.boundingClientRect.top < window.innerHeight / 2;
       barra.classList.toggle('con-boton', salioPorArriba);
-    }, { rootMargin: '-76px 0px 0px 0px' }).observe(ctaPortada);
+    }, { rootMargin: '-76px 0px 0px 0px' });
+    vigiaCta.observe(ctaPortada);
   } else {
     barra.classList.add('con-boton');
   }
+
+  /* ---------- Mascota (SVG en línea, gesto «hola») ---------- */
+  function mascotaHola(saluda) {
+    return '<svg class="mascota' + (saluda ? ' saluda' : '') + '" viewBox="0 0 200 200" aria-hidden="true" focusable="false">' +
+      '<path d="M34 118C18 126 14 142 24 150" fill="none" stroke="url(#mascota-degradado)" stroke-width="15" stroke-linecap="round"/>' +
+      '<path class="brazo-hola" d="M164 104C180 94 188 78 184 60" fill="none" stroke="url(#mascota-degradado)" stroke-width="15" stroke-linecap="round"/>' +
+      '<path d="M100 26C130 24 166 48 170 86C174 130 148 172 104 178C60 184 26 154 20 110C15 64 52 30 100 26Z" fill="url(#mascota-degradado)"/>' +
+      '<ellipse cx="68" cy="56" rx="22" ry="12" transform="rotate(-24 68 56)" fill="#FFFFFF" opacity=".42"/>' +
+      '<ellipse cx="66" cy="114" rx="7.3" ry="4.7" fill="#F2B4C7" opacity=".8"/><ellipse cx="134" cy="114" rx="7.3" ry="4.7" fill="#F2B4C7" opacity=".8"/>' +
+      '<circle cx="80" cy="97" r="9" fill="#02171C"/><circle cx="120" cy="97" r="9" fill="#02171C"/>' +
+      '<circle cx="82.6" cy="94.4" r="3" fill="#FFFFFF"/><circle cx="122.6" cy="94.4" r="3" fill="#FFFFFF"/>' +
+      '<path d="M84 119C93 126 107 126 116 119" fill="none" stroke="#02171C" stroke-width="6" stroke-linecap="round"/></svg>';
+  }
+
+  /* ---------- Sección 1 · Portada: la fila que conversa ---------- */
+  (function portada() {
+    var seccion = document.getElementById('portada');
+    var chat = document.getElementById('portada-chat');
+    if (!seccion || !chat) return;
+    var filas = seccion.querySelectorAll('[data-fila]');
+    var puntos = seccion.querySelectorAll('[data-punto]');
+    var cuenta = document.getElementById('portada-cuenta');
+
+    var CHULO = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    var momentos = [
+      { /* Cirugía de Marta */
+        taremi: '<p><b>Hay que radicarla a más tardar mañana.</b> Yo la radico; tú solo revisas y confirmas.</p>' +
+                '<span class="burbuja__boton" data-boton>Prepárala conmigo</span>',
+        persona: 'Prepárala conmigo',
+        cierre: 'Voy a enviar 3 documentos: la orden, la historia clínica y los exámenes previos.'
+      },
+      { /* Losartán: una sola tarjeta que se actualiza en su sitio */
+        taremi: '<p data-titulo><b>Entrega 2 de 3</b></p>' +
+                '<div class="entregas" aria-hidden="true"><i class="hecha">' + CHULO + '</i><i class="actual">' + CHULO + '</i><i class="falta"></i></div>' +
+                '<p data-frase>Disponible en la farmacia de tu EPS.</p>' +
+                '<div class="recoge"><div><span class="burbuja__boton" data-boton>Marcar como reclamada</span></div></div>',
+        persona: 'Ya la reclamé',
+        cierre: 'Con la entrega 3 se acaba la fórmula. ¿Te pido desde ya el control para renovarla?'
+      },
+      { /* Control de Sofía */
+        taremi: '<p><b>Estos son los horarios más cercanos</b></p>' +
+                '<span class="horario">Lunes · 9:00 a. m.<i aria-hidden="true"></i></span>' +
+                '<span class="horario horario--elegido">Lunes · 3:00 p. m.<i aria-hidden="true"></i></span>' +
+                '<span class="burbuja__boton" data-boton>Confirmar cita</span>',
+        persona: 'Me sirve la del lunes a las 3:00 p. m.',
+        cierre: 'Agendé el control de Sofía. Te aviso un día antes.'
+      }
+    ];
+
+    var actual = 0, timers = [], automatico = true, visible = true, pendiente = false, yaSaludo = false;
+
+    function limpiar() { timers.forEach(clearTimeout); timers = []; }
+    function luego(ms, fn) { timers.push(setTimeout(fn, ms)); }
+    function nodo(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstChild; }
+
+    function marcarFila(k) {
+      filas.forEach(function (f, i) { f.classList.toggle('activa', i === k); });
+      puntos.forEach(function (p, i) { p.setAttribute('aria-pressed', i === k ? 'true' : 'false'); });
+      cuenta.textContent = (k + 1) + ' de 3';
+    }
+
+    function tocar(el) {
+      if (!el) return;
+      el.classList.remove('toca'); void el.offsetWidth; el.classList.add('toca');
+      setTimeout(function () { el.classList.remove('toca'); }, 700);
+    }
+
+    /* Cada paso del momento. «anima» = false para dejarlo quieto (movimiento reducido) */
+    function pasoTaremi(k, anima) {
+      var m = momentos[k];
+      var saluda = anima && !yaSaludo;
+      if (saluda) yaSaludo = true;
+      var masc = nodo(mascotaHola(saluda));
+      var b = nodo('<div class="burbuja' + (anima ? ' entra' : '') + '">' + m.taremi + '</div>');
+      if (anima) masc.classList.add('entra');
+      chat.appendChild(masc);
+      chat.appendChild(b);
+    }
+    function pasoPersona(k, anima) {
+      var b = chat.querySelector('.burbuja');
+      var boton = b && b.querySelector('[data-boton]');
+      if (k === 1) {
+        /* Losartán: cambian título y frase en el mismo instante; el botón se recoge */
+        b.classList.add('reclamada');
+        b.querySelector('[data-titulo]').outerHTML = '<p data-titulo' + (anima ? ' class="cambia"' : '') + '><b>Segunda entrega recibida</b></p>';
+        b.querySelector('[data-frase]').outerHTML = '<p data-frase' + (anima ? ' class="cambia"' : '') + '>Puedes reclamar la tercera en un mes.</p>';
+      } else if (boton) {
+        boton.classList.add('usado');
+      }
+      chat.appendChild(nodo('<p class="burbuja burbuja--persona' + (anima ? ' entra-persona' : '') + '">' + momentos[k].persona + '</p>'));
+    }
+    function pasoCierre(k, anima) {
+      chat.appendChild(nodo('<div class="burbuja' + (anima ? ' entra' : '') + '"><p>' + momentos[k].cierre + '</p></div>'));
+    }
+
+    function irA(k) {
+      limpiar();
+      actual = k;
+      pendiente = false;
+      marcarFila(k);
+      chat.classList.remove('sale');
+      chat.innerHTML = '';
+
+      if (quieto()) {
+        pasoTaremi(k, false); pasoPersona(k, false); pasoCierre(k, false);
+        return;
+      }
+      var escribiendo;
+      luego(450, function () { tocar(filas[k]); });
+      luego(800, function () { pasoTaremi(k, true); });
+      luego(2000, function () { tocar(chat.querySelector('[data-boton]')); });
+      luego(2350, function () { pasoPersona(k, true); });
+      luego(2800, function () {
+        escribiendo = nodo('<div class="escribiendo entra" aria-hidden="true"><i></i><i></i><i></i></div>');
+        chat.appendChild(escribiendo);
+      });
+      luego(3600, function () {
+        if (escribiendo) escribiendo.remove();
+        pasoCierre(k, true);
+      });
+      luego(6800, function () {
+        if (!automatico) return;
+        if (!visible) { pendiente = true; return; }
+        siguiente();
+      });
+    }
+
+    function siguiente() {
+      var k = (actual + 1) % 3;
+      chat.classList.add('sale');
+      marcarFila(k);          /* la fila se funde con la siguiente (0,8 s) */
+      luego(600, function () { irA(k); });
+    }
+
+    /* Elegir a mano detiene la rotación */
+    puntos.forEach(function (p, i) {
+      p.addEventListener('click', function () { automatico = false; irA(i); });
+    });
+    /* El foco dentro de la portada también la detiene */
+    seccion.addEventListener('focusin', function () { automatico = false; });
+
+    /* Fuera de pantalla no se cambia de momento (no anuncia nada mientras se lee otra cosa) */
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) {
+        visible = e[0].isIntersecting;
+        if (visible && pendiente && automatico && !quieto()) siguiente();
+      }).observe(seccion);
+    }
+
+    irA(0);
+  })();
 })();

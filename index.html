@@ -46,6 +46,53 @@
   <main id="principal">
     <!-- PORTADA -->
     <section id="portada" class="portada" aria-labelledby="portada-titulo">
+      <div class="bola bola--portada" aria-hidden="true">
+        <svg viewBox="0 0 200 200" focusable="false"><use href="#bola-forma"></use></svg>
+      </div>
+
+      <div class="contenedor portada__in">
+        <div class="portada__texto">
+          <p class="etiqueta">Prototipo · proyecto de diseño UX/UI</p>
+          <h1 id="portada-titulo" class="display portada__titulo">Te ayudo con los trámites de salud de tu familia.</h1>
+          <p class="cuerpo portada__bajada">Órdenes, citas, autorizaciones y medicamentos. Los reúno, te aviso qué toca primero y hago el trámite contigo.</p>
+          <div class="portada__ctas">
+            <a id="portada-cta" class="boton boton--solido portada__cta" href="https://taremi.vercel.app" target="_blank" rel="noopener" data-prototipo>Probar el prototipo<span class="flecha" aria-hidden="true">↗</span><span class="oculto"> (se abre en otra pestaña)</span></a>
+            <a class="portada__ver" href="#el-problema">Ver cómo funciona<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></a>
+          </div>
+          <p class="secundario portada__nota">Prototipo para probar en el navegador. No se descarga.</p>
+        </div>
+
+        <div class="portada__demo">
+          <div class="portada__lista">
+            <p class="portada__cuenta">Por hacer · <span id="portada-cuenta">1 de 3</span></p>
+            <div class="portada__filas">
+              <div class="fila fila--marta activa" data-fila="0">
+                <span class="fila__avatar" aria-hidden="true">MA</span>
+                <span class="fila__txt"><b>Cirugía de cataratas</b><span>Radicar la autorización</span></span>
+                <span class="etq etq--urgente">Urgente</span>
+              </div>
+              <div class="fila fila--marta" data-fila="1">
+                <span class="fila__avatar" aria-hidden="true">MA</span>
+                <span class="fila__txt"><b>Losartán 50 mg</b><span>Reclamar la entrega 2 de 3</span></span>
+                <span class="etq etq--pendiente">Pendiente</span>
+              </div>
+              <div class="fila fila--sofia" data-fila="2">
+                <span class="fila__avatar" aria-hidden="true">SF</span>
+                <span class="fila__txt"><b>Control pediátrico</b><span>Agendar la cita</span></span>
+                <span class="etq etq--pendiente">Pendiente</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="portada__chat" id="portada-chat" aria-live="polite"></div>
+
+          <div class="portada__puntos" role="group" aria-label="Elegir un pendiente">
+            <button class="punto" type="button" aria-pressed="true" aria-label="Cirugía de cataratas" data-punto="0"><i></i></button>
+            <button class="punto" type="button" aria-pressed="false" aria-label="Losartán 50 mg" data-punto="1"><i></i></button>
+            <button class="punto" type="button" aria-pressed="false" aria-label="Control pediátrico" data-punto="2"><i></i></button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- EL PROBLEMA -->
