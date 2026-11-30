@@ -562,7 +562,7 @@
       if (p.hasAttribute('data-otra')) comentario.setAttribute('placeholder', marca ? AYUDA_OTRA : ayuda);
     });
 
-    /* Pliegue del comentario (solo se ve el botón en celular) */
+    /* Pliegue del comentario (en los dos anchos) */
     function abrir(si) {
       pliegueBtn.setAttribute('aria-expanded', si ? 'true' : 'false');
       pliegue.classList.toggle('cerrado', !si);

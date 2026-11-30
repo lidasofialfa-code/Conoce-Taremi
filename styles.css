@@ -1054,12 +1054,10 @@ button.msj__btn--borde.toca, button.msj__link.toca { --onda: rgba(2,23,28,.16); 
     max-width: 100%; padding: var(--e-24);
     border-radius: var(--r-24); background: var(--blanco); box-shadow: var(--borde);
   }
-  /* 320 px, salvo que la columna no alcance (a 1024 se achica para no desbordar) */
-  .qr img { width: 320px; max-width: 100%; height: auto; }
+  /* 240 px (cambio de Lida: toda la sección cabe en 800 px de alto); la caja se ajusta al QR */
+  .qr img { width: 240px; max-width: 100%; height: auto; }
   .qr p { font-size: 18px; line-height: 28px; font-weight: 700; text-align: center; }
   .form-tarjeta { margin-top: 0; padding: var(--s-32); }
-  .pliegue__btn { display: none; }
-  .pliegue__campos, .pliegue__campos.cerrado { display: block; margin-top: 0; }
   .resumen { margin-top: var(--s-32); }
   .campos--resumen .campo { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--e-16); align-items: baseline; }
 }

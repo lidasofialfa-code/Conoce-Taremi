@@ -49,7 +49,7 @@ Una entrada por brief, la más reciente arriba: qué cambió, en qué archivos, 
 - **Borrar la fila de prueba** de la hoja (Lida).
 - «Ya se la hicieron» llega sin la pregunta que la antecede en la app. Se usó lo que trae el lienzo.
 - A 768, la sección 4 y la tarjeta del formulario usan la maqueta de celular a todo el ancho: los mensajes llegan a ~690 px. Conviene mirarlo en el Brief 06 (en la sección 2 se limitó a 374).
-- A 1024 el QR mide 266 px en vez de 320.
+- ~~A 1024 el QR mide 266 px en vez de 320.~~ Resuelto: el QR ahora mide 240 (ver los cambios de Lida, abajo).
 - La pasada de animaciones (Brief 06) y la vista previa y la publicación (Brief 07).
 
 **Cambios de Lida después del cierre (fuera del brief; commit aparte)**
@@ -71,6 +71,20 @@ Una entrada por brief, la más reciente arriba: qué cambió, en qué archivos, 
   - Con movimiento reducido no hay onda ni escala, y el salto va sin animación.
   - La onda de «Esperar dos días más» y de los botones con borde es oscura, como la de las filas de la portada. Los enlaces-botón tienen relleno lateral de 8 y radio 8, para recortar la onda.
   - Revisión en local, a 1280 y 390: los tres botones principales bajan (entre 166 y 276 px) y bloquean su mensaje con los secundarios. Al subir, el mensaje se desbloquea. «Pedir que reconsideren» queda bloqueado sin bajar, también después de subir. El foco no se mueve, no hay desborde ni errores en la consola. No se probó con movimiento reducido activado.
+- **Seis pasos en la sección 4** (commit aparte): «Qué llevar» tiene su propio paso.
+  - Paso 4: «Agendamos la cirugía · Te muestro las fechas de tu EPS». Va de «Tu EPS tiene estas fechas» a «Agendé la cirugía de cataratas».
+  - Paso 5: «Te recuerdo qué llevar · El día antes, con lo que pide la orden». Empieza en el separador «1 semana después» y abarca «Mañana es la cirugía…» y la lista «Qué llevar».
+  - Paso 6: «Cierro el trámite». Empieza en «Al día siguiente».
+  - Se cambiaron la lista de computador, la línea de celular y los títulos del lector. La lógica que ilumina los pasos y la de los botones del hilo no cambió: cuentan los pasos que hay.
+  - Ahora el paso 4 vuelve a tener `aria-hidden` en todo su hilo, y la excepción por mensaje pasó al paso 5, donde está «Qué llevar».
+  - La lista fija de computador mide 564 px de alto con seis pasos y cabe bajo la barra.
+- **Sección 5 más compacta en computador** (mismo commit), para que quepa en una pantalla de 800 px de alto:
+  - El QR mide 240 (antes 320) y la caja se ajusta a él. Con eso, a 1024 ya no se achica.
+  - El comentario y el correo van plegados bajo «Escribirme algo más (opcional)» también en computador, y se quitó la regla que los abría. Al volver del prototipo se abren solos en los dos anchos (la lógica ya era la misma).
+  - El comentario tiene `rows="3"`. Es un atributo del HTML, así que **también cambió en celular** (antes, 4).
+  - No cambiaron los tamaños de letra ni de las píldoras.
+  - Medido a 1280 × 800, con la sección arriba de la pantalla: la etiqueta queda en y = 96, bajo la barra, y la tarjeta termina en y = 796. Con el comentario abierto ya no cabe (termina en 1018).
+- Revisión en local, a 390, 1024 y 1280: los pasos 1 → 6 se iluminan en orden, sin desborde ni errores en la consola.
 
 ## Brief 04 · Construir la página nueva, parte 1: base, portada y secciones 2 y 3 (30 nov 2026)
 
