@@ -630,10 +630,12 @@ a:focus-visible { border-radius: var(--r-8); }
   .hago__in { padding-top: var(--s-96); padding-bottom: var(--s-128); }
   .carril { margin: var(--s-64) 0 0; overflow: visible; }
   .carril__lista { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-24); padding: 0; }
-  .tarjeta { border-radius: 32px; }
+  /* Brief 07: la tarjeta mide lo que mide su contenido (en cada fila manda la más alta) */
+  .tarjeta { min-height: 0; border-radius: 32px; }
   .tarjeta__tx { padding: var(--s-32) var(--s-32) 0; }
   .tarjeta__frase { font-size: 18px; line-height: 28px; }
-  .fr { left: 50%; right: auto; width: calc(100% - 2 * var(--s-32)); top: var(--s-32); transform: translateX(-50%); }
+  .tarjeta__fr { padding: var(--s-32) var(--s-32); }
+  .fr { position: static; width: 100%; margin: 0 auto; }
   .pista { display: none; }
 }
 
