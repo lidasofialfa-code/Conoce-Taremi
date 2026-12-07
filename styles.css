@@ -1054,8 +1054,7 @@ button.msj__link.toca { --onda: rgba(2,23,28,.16); }
 .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 .form__pie { margin-top: var(--e-24); padding-top: var(--e-16); box-shadow: inset 0 .5px 0 rgba(2,23,28,.12); }
-.form__priv { color: var(--texto-2); }
-.form__enviar { width: 100%; margin-top: var(--e-16); }
+.form__enviar { width: 100%; }
 .form__enviar[aria-disabled="true"] { cursor: progress; }
 
 /* Avisos: vacíos siguen en la página (para que el lector los anuncie), sin alto ni margen */
@@ -1120,13 +1119,7 @@ button.msj__link.toca { --onda: rgba(2,23,28,.16); }
   .form-tarjeta { padding: var(--e-24); }
   .pregunta { margin-top: var(--e-16); }
   .prueba__izq { padding-bottom: var(--e-24); }
-  /* Pie en una fila: la nota a la izquierda, el botón a la derecha; el aviso debajo */
-  .form__pie {
-    margin-top: var(--e-16);
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--e-16); align-items: end;
-  }
-  .form__enviar { width: auto; margin-top: 0; }
-  .form__pie .aviso { grid-column: 1 / -1; }
+  .form__pie { margin-top: var(--e-16); }
   /* El QR baja hasta 160 */
   .qr__img { min-height: 160px; }
   .qr img { width: clamp(160px, min(100cqw, 100cqh), 320px); }

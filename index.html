@@ -605,7 +605,8 @@
               <div class="pliegue__campos cerrado" id="pliegue-campos">
                 <div class="entrada">
                   <label for="comentario">Tu comentario</label>
-                  <textarea id="comentario" name="comentario" rows="3" placeholder="Lo que le cambiarías a Taremi, o lo que se te complica"></textarea>
+                  <textarea id="comentario" name="comentario" rows="3" placeholder="Lo que le cambiarías a Taremi, o lo que se te complica" aria-describedby="comentario-nota"></textarea>
+                  <p class="secundario entrada__nota" id="comentario-nota">Solo lo lee Lida. No escribas datos de salud.</p>
                 </div>
                 <div class="entrada">
                   <label for="correo">Tu correo, si quieres que Lida te responda</label>
@@ -622,7 +623,6 @@
             </div>
 
             <div class="form__pie">
-              <p class="secundario form__priv">Solo lo lee Lida. No escribas datos de salud.</p>
               <!-- main.js lo vuelve «submit»: sin JS no recarga la página ni manda nada -->
               <button class="boton boton--solido form__enviar" type="button" id="enviar">Enviar respuestas</button>
               <p class="aviso" id="envio-aviso" role="status"></p>

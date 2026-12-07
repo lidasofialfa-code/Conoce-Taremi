@@ -2,6 +2,15 @@
 
 Una entrada por brief, la más reciente arriba: qué cambió, en qué archivos, qué se quitó y qué quedó pendiente.
 
+## Ajuste de Lida · nota de privacidad bajo el comentario (7 dic 2026)
+
+Pedido en el chat, sin brief. Antes, el 7 dic, se unieron las 9 subidas del 30 nov hechas desde la web de GitHub (código igual al commit «cambios de Lida del 30 nov»; solo sumaron `vista-previa.png` en la raíz) y se hizo push a `main`.
+
+- `index.html`: la nota «Solo lo lee Lida. No escribas datos de salud.» sale del pie del formulario y pasa debajo de «Tu comentario», dentro del pliegue (`#comentario-nota`, `.entrada__nota`). El `textarea` la anuncia con `aria-describedby`. Texto igual.
+- `styles.css`: se quita `.form__priv`. «Enviar respuestas» queda solo en el pie, a todo el ancho, en todas las alturas. Se quita la fila nota + botón del corte `max-height: 800px`; ahí solo queda el `margin-top: 16` del pie.
+- Medida a 1366 × 650: la tarjeta sigue en 626 (el pie mide 68, igual que antes), así que siguen faltando 52 px a 650 y sobrando 28 a 730.
+- Pendiente: lo mismo que el Brief 07. No se hizo push de este ajuste.
+
 ## Brief 07 · Pantallas bajas de computador (6 dic 2026)
 
 Antes de empezar se hizo un commit con los cambios pendientes de Lida (`index.html` con `og:image` → `vista-previa.jpg` de 2400 × 1254, `CLAUDE.md` v6.4, el brief y las dos vistas previas). `Claude outputs/` quedó sin commit.
