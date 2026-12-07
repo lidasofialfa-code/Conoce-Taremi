@@ -2,6 +2,38 @@
 
 Una entrada por brief, la más reciente arriba: qué cambió, en qué archivos, qué se quitó y qué quedó pendiente.
 
+## Brief 07 · Pantallas bajas de computador (6 dic 2026)
+
+Antes de empezar se hizo un commit con los cambios pendientes de Lida (`index.html` con `og:image` → `vista-previa.jpg` de 2400 × 1254, `CLAUDE.md` v6.4, el brief y las dos vistas previas). `Claude outputs/` quedó sin commit.
+
+**Corte de alto:** `@media (min-width: 1024px) and (max-height: 800px)`. Solo lo usa la parte 3; a 1440 × 900 no entra.
+
+**Qué cambió, por parte** (medidas en el navegador del panel, con script; «bajo la barra» = alto − 76)
+- **Parte 1 · Sección 2** (`styles.css`): en computador, `.problema__pap` va `position: sticky`, `top: calc(var(--alto-barra) + var(--e-24))` (100 px) y `align-self: start`, en todas las alturas. Mide 381, así que cabe a 650 (100 → 481) y no se tocó su espacio de arriba. `ORDENA` (64), `CIERRA` (128) y `LINEA_COMPUTADOR` (.6) no cambian. Los pasos dependen solo de la posición, así que el orden es el mismo bajando y subiendo.
+  - Borde de arriba de las piezas al entrar la burbuja: 1440 × 730, antes 89 → ahora 115; 1366 × 650, antes 33 (bajo la barra) → ahora 82; 1440 × 900, 183 → 100 (fija).
+  - Ojo, a 1366 × 650: la columna se suelta 24 px de scroll antes de que entre la burbuja, así que las filas quedan 6 px por debajo de la barra. Cumple, pero justo. Si hace falta más aire, bajar `CIERRA` a 96 adelanta la burbuja.
+- **Parte 2 · Sección 3** (`styles.css`, desde 1024): `.tarjeta` sin `min-height`, `.tarjeta__fr` con relleno `--s-32` y `.fr` en el flujo (`position: static`, centrado con `margin: 0 auto`, máx. 358). En el lienzo ningún fragmento está recortado a propósito y ninguno queda recortado.
+  - Filas: antes 600 y 600 → ahora 542 (498 y 542 de contenido; diferencia 44) y 502 (502 y 501). Vacío bajo el fragmento: antes 134 · 90 · 130 · 131 → ahora 76 (la que iguala a su pareja) · 32 · 32 · 33. Igual en las tres ventanas. A 1440 × 730 la fila más alta (542) cabe en los 654 bajo la barra.
+- **Parte 3 · Sección 5** (`styles.css`, `index.html`), solo en alturas bajas:
+  - Los tres pasos del brief: relleno de la tarjeta `--e-24`, `.pregunta` con margen `--e-16` y `.form__pie` con margen `--e-16`. Ahorran 40 px, que no bastaban (a 1440 × 730 faltaban 36).
+  - Por decisión de Lida, el pie va en una fila: la nota a la izquierda y «Enviar respuestas» a la derecha (ancho automático), alineados abajo, con 16 de separación. `#envio-aviso` va debajo, a todo el ancho (probado con un envío fallido falso).
+  - `.prueba__izq` baja su relleno de abajo de 32 a 24, igual que la tarjeta, para que «O ábrelo aquí» siga alineado con «Enviar respuestas».
+  - QR: el mínimo pasa a 160 (`.qr__img` y el `clamp` del `img`).
+  - **Texto nuevo de la nota** (`.form__priv`, en todas las pantallas, pedido de Lida): «Solo lo lee Lida. No escribas datos de salud.» Ocupa 2 líneas en la fila (48 px), y la fila mide lo mismo que el botón (52).
+  - Tarjeta del formulario: antes 730 en todas. Ahora: 1440 × 730, **626, sobran 28** (se ven los dos botones, con el pliegue cerrado); 1366 × 650, **626, faltan 52**; 1440 × 900, 706 (solo cambia por la nota más corta, que también afecta a esta altura).
+  - Después de enviar: el formulario se oculta, así que la fila no participa. El resumen y el botón «Probar el prototipo» se ven bien (envío falso, no se mandó nada a la hoja).
+
+**Revisión (parte 4)**
+- 1440 × 730, 1366 × 650, 1440 × 900 y 390 × 844: sin desborde horizontal y sin errores en la consola. En celular no cambia nada: el carrusel sigue con tarjetas de 600, `.problema__pap` sigue estático y el pie en bloque.
+- **Sección 4 (no se corrigió):** `.tramite__lista`, fija a `top: 96`, va de 96 a 660 (564 de alto). A 1366 × 650 se cortan **10 px** abajo; a 730, cabe.
+- **Portada (no se corrigió):** la caja del chat (`.portada__chat`) va de 266 a 696. A 1366 × 650 pasa **46 px** del borde de abajo; a 730, cabe. El botón «Probar el prototipo» (542–594) y la nota «No se descarga» (hasta 634) se ven en las dos. No se pudo comprobar si el contenido del chat llega hasta el fondo de la caja mientras anima: el panel estaba oculto y la animación no corría.
+- No se probó: Brave real a 1420 × 730, el recorrido con teclado ni el regreso real desde el prototipo.
+
+**Pendiente**
+- A 1366 × 650 faltan 52 px para ver la tarjeta del formulario completa. Lida decide (ver el brief).
+- Sección 4 y portada a 650 (arriba), para su propio brief.
+- Publicar en Vercel, en su propio brief.
+
 ## Brief 06 · Correcciones de la revisión (30 nov 2026)
 
 **Qué cambió, por parte**
