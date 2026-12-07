@@ -1,4 +1,4 @@
-Versión 6.3 · 30 nov 2026, 3:30 p. m.
+Versión 6.4 · 6 dic 2026, 11:30 p. m.
 
 # CLAUDE.md · Landing de Taremi
 
@@ -103,6 +103,8 @@ Los valores salen del Sistema de diseño de la fase 12 del prototipo. **No inven
 **Medidas:** espacios 4 · 8 · 12 · 16 · 24 dentro de los componentes; 32 · 48 · 64 · 96 · 128 entre secciones. Radios 8 · 16 · 24 y píldora; las tarjetas de la sección 3 van a 32 en computador y 24 en celular. Burbujas de Taremi: radio `16 16 16 4`; de la persona: `16 16 4 16`. Bordes 0,5 px `rgba(2,23,28,.12)` en reposo y 1,5 px al elegir. **Sombra solo en lo que flota** (filas de Inicio, burbujas de los hilos, papeles, la barra al bajar): `0 12px 28px rgba(3,14,27,.10)`. Todo lo demás, borde sin sombra.
 
 **Retícula:** se diseña primero a 390 px. Ancho máximo 1200, márgenes 16 en celular y 96 en escritorio. Cortes en 768 y 1024. Ningún ancho fijo en px que no quepa en 390.
+
+**Alto de la pantalla:** en computador, la página también se prueba en ventanas bajas: **1440 × 730** (portátil 16:10 con la escala de Windows al 200 % y barra de marcadores) y **1366 × 650** (portátil común de 1366 × 768). Ahí no puede quedar nada importante debajo de la barra ni fuera de la pantalla: ni un botón de acción ni lo que la animación está mostrando en ese momento. Lo que dependa del alto se ajusta con `@media (min-width: 1024px) and (max-height: …)` o con medidas en `svh`, no cambiando el diseño de las pantallas altas.
 
 **Movimiento:** 100 · 200 · 300 ms; curva normal `cubic-bezier(.2,0,0,1)` y enfática `cubic-bezier(.23,1,.32,1)`. Solo `opacity` y `transform`, con dos excepciones: el resaltador del monólogo anima `background-size` (es texto que salta de línea) y un botón que se recoge puede animar su alto. Lo que dependa del scroll se dispara por scroll, no por tiempo. Con `prefers-reduced-motion`, cada pieza en su estado final, sin animar. La pasada de animaciones de toda la página va en su propio brief.
 
