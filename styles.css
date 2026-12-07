@@ -1114,6 +1114,24 @@ button.msj__link.toca { --onda: rgba(2,23,28,.16); }
   .campos--resumen .campo { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--e-16); align-items: baseline; }
 }
 
+/* Brief 07 · pantallas bajas de computador: la tarjeta del formulario cabe bajo la barra
+   (con el pliegue cerrado) y «Enviar respuestas» y «O ábrelo aquí» se ven */
+@media (min-width: 1024px) and (max-height: 800px) {
+  .form-tarjeta { padding: var(--e-24); }
+  .pregunta { margin-top: var(--e-16); }
+  .prueba__izq { padding-bottom: var(--e-24); }
+  /* Pie en una fila: la nota a la izquierda, el botón a la derecha; el aviso debajo */
+  .form__pie {
+    margin-top: var(--e-16);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--e-16); align-items: end;
+  }
+  .form__enviar { width: auto; margin-top: 0; }
+  .form__pie .aviso { grid-column: 1 / -1; }
+  /* El QR baja hasta 160 */
+  .qr__img { min-height: 160px; }
+  .qr img { width: clamp(160px, min(100cqw, 100cqh), 320px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pliegue__btn svg { transition: none; }
 }
